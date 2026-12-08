@@ -37,6 +37,9 @@ var _sets: Dictionary = {}
 var _add: CanvasItemMaterial
 var _atlas_cache := {}
 var _dot: GradientTexture2D
+## 개발용 타이밍 계측(P1-01). slice_capture 의 timing 모드에서만 연결한다. 비어 있으면 아무 일도 하지 않는다.
+## probe.call(kind, info): kind = "path"(선택된 연출 경로) / "vfx"(화면 기준점) / "on_impact"(명중 콜백 호출)
+var probe := Callable()
 
 
 func _ready() -> void:
@@ -57,6 +60,17 @@ func _dot_tex() -> Texture2D:
 		_dot.width = 32
 		_dot.height = 32
 	return _dot
+
+
+## 계측: 연출의 화면 기준점. ref=true 가 그 마법의 기준점(첫 번째만 쓴다), false 는 선행 박자(참고용).
+func _tp(fn: String, point: String, ref := true) -> void:
+	if probe.is_valid():
+		probe.call("vfx", {"fn": fn, "point": point, "ref": ref})
+
+
+## 트윈 끝에 붙일 계측 콜백. 계측이 꺼져 있으면 빈 Callable (트윈에 아무것도 붙이지 않는다).
+func _tp_cb(fn: String, point: String, ref := true) -> Callable:
+	return _tp.bind(fn, point, ref) if probe.is_valid() else Callable()
 
 
 func cancel() -> void:
@@ -86,11 +100,17 @@ func play(key: String, origin: Vector2, target: Vector2, self_pos: Vector2, on_i
 	_pw = 1.0 if key == "guard" else (power_fusion if key.contains("_") else power_basic)
 	var hit := func():
 		if not _cancel and on_impact.is_valid():
+			if probe.is_valid():
+				probe.call("on_impact", {"key": key})
 			on_impact.call()
 	# 전용 프레임 세트가 등록된 마법은 그 프로파일대로 재생한다 (새 VFX 원본을 코드 수정 없이 끼우는 길)
 	if String(vfx_mode.get(key, "")) == "generic" and quality > 0 and not _load_set(key).is_empty():
+		if probe.is_valid():
+			probe.call("path", {"key": key, "path": "generic", "dir": String(vfx_dirs.get(key, ""))})
 		await _staged_generic(key, origin, target, self_pos, hit)
 		return
+	if probe.is_valid():
+		probe.call("path", {"key": key, "path": "bespoke" if key in BESPOKE else "fallback", "dir": ""})
 	match key:
 		"fireball": await _fireball_v11(origin, target, hit)
 		"flare": await _flare(key, origin, target, hit)
@@ -121,6 +141,7 @@ func play(key: String, origin: Vector2, target: Vector2, self_pos: Vector2, on_i
 			if _cancel:
 				return
 			cue.emit("release")
+			_tp("play:fallback", "burst_start")
 			hit.call()
 			_glow_burst(at, fallback_col, 460.0, 0.5, 0.45)
 			_ring(at, fallback_col.lightened(0.4), 180.0, 0.3, 7.0)
@@ -263,7 +284,7 @@ func _pillar(pos: Vector2, col: Color, w: float, h: float, dur: float) -> void:
 
 
 ## 바닥에서 솟는 암석 조각
-func _rocks(pos: Vector2, col: Color, n: int, spread: float, h: float, hold := 0.3) -> void:
+func _rocks(pos: Vector2, col: Color, n: int, spread: float, h: float, hold := 0.3, on_up := Callable()) -> void:
 	for k in n:
 		var poly := Polygon2D.new()
 		var bw := randf_range(34, 66)
@@ -291,6 +312,8 @@ func _rocks(pos: Vector2, col: Color, n: int, spread: float, h: float, hold := 0
 		var t := _tw()
 		t.tween_interval(0.03 * k)
 		t.tween_property(poly, "scale:y", 1.0, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		if k == 0 and on_up.is_valid():
+			t.tween_callback(on_up)      # 계측 전용: 첫 암석이 다 솟은 시점
 		t.tween_interval(hold)
 		t.tween_property(poly, "position:y", poly.position.y + bh * 0.5, 0.25)
 		t.parallel().tween_property(poly, "modulate:a", 0.0, 0.25)
@@ -397,7 +420,7 @@ func _charge(key: String, pos: Vector2, col: Color, dur: float, scl := 0.45) -> 
 
 
 ## 투사체: 아틀라스가 곡선으로 날아간다 + 꼬리
-func _projectile(key: String, from: Vector2, to: Vector2, col: Color, dur: float, scl := 0.8, arc := -60.0) -> void:
+func _projectile(key: String, from: Vector2, to: Vector2, col: Color, dur: float, scl := 0.8, arc := -60.0, on_arrive := Callable()) -> void:
 	if _cancel:
 		return
 	var s := _atlas(key, from, scl, 4, 10, dur, (to - from).angle())
@@ -421,6 +444,8 @@ func _projectile(key: String, from: Vector2, to: Vector2, col: Color, dur: float
 				trail.remove_point(0)
 	var t := _tw()
 	t.tween_method(step, 0.0, 1.0, dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	if on_arrive.is_valid():
+		t.tween_callback(on_arrive)      # 계측 전용: 투사체가 목표에 닿은 시점
 	t.tween_callback(trail.queue_free)
 	await _w(dur)
 
@@ -444,6 +469,7 @@ func _flare(key: String, _o: Vector2, tg: Vector2, hit: Callable) -> void:
 	_sigil(gp + Vector2(0, -4), Color(1.0, 0.5, 0.2, 0.8), 150.0, 0.6, 0.3)
 	await _w(0.24)
 	hit.call()
+	_tp("_flare", "explosion_start")
 	_atlas(key, tg, 1.9, 2, 15, 0.42)
 	_ring(gp, COL.fire, 300.0, 0.4, 16.0, 0.32)
 	_ring(tg, Color(1.0, 0.9, 0.6), 190.0, 0.3, 10.0)
@@ -458,23 +484,32 @@ func _flare(key: String, _o: Vector2, tg: Vector2, hit: Callable) -> void:
 func _wave(key: String, o: Vector2, tg: Vector2, hit: Callable) -> void:
 	var from := Vector2(o.x, ground_y - 60)
 	var to := Vector2(tg.x, ground_y - 60)
+	# P1-01 타이밍 수정: 명중 표시(피해 숫자·HP)를 첫 물결이 적에게 닿는 순간(0.30초)에 맞춘다.
+	# 이전에는 0.07초×3 + 0.16초를 차례로 기다렸고, 대기마다 프레임 단위로 올림되어
+	# 첫 물결이 닿은 뒤 약 0.117초(60Hz 7프레임) 지나서야 숫자가 떴다 (captures/slice/timing/timing_before.json).
+	var arrive := get_tree().create_timer(0.3 / speed)
 	for k in 3:
 		var s := _atlas(key, from, 0.9 + k * 0.25, 2 + k, 12, 0.34)
 		var t := _tw()
 		t.tween_property(s, "position", to, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		if k == 0 and probe.is_valid():
+			t.tween_callback(_tp_cb("_wave", "first_wave_contact"))
 		_ring(from.lerp(to, 0.3 * k), COL.water, 120.0, 0.3, 6.0, 0.3)
 		await _w(0.07)
-	await _w(0.16)
+	if not _cancel and arrive.time_left > 0.0:
+		await arrive.timeout
 	hit.call()
+	_tp("_wave", "splash_start", false)
 	_sparks(tg + Vector2(0, 40), COL.water, 1.2, true, 40)
 	_ring(Vector2(tg.x, ground_y), COL.water, 230.0, 0.4, 12.0, 0.3)
 	shake.emit(4.0)
 	hitstop.emit(0.04)
-	await _w(0.24)
+	await _w(0.31)      # 명중을 0.07초 당긴 만큼 뒤를 늘려 연출 전체 길이(0.61초)는 그대로 둔다
 
 
 ## 침식: 적 표면을 타고 흐르는 물줄기와 입자 (피해 없음, 방어 약화)
 func _erosion(key: String, tg: Vector2, hit: Callable) -> void:
+	_tp("_erosion", "water_flow_start", false)
 	_atlas(key, tg, 1.2, 0, 15, 0.6)
 	for k in 5:
 		var x := tg.x + randf_range(-90, 90)
@@ -483,6 +518,7 @@ func _erosion(key: String, tg: Vector2, hit: Callable) -> void:
 		_line(pts, Color(0.4, 0.75, 1.0, 0.8), 10.0, 0.5)
 		await _w(0.05)
 	hit.call()
+	_tp("_erosion", "splash_start")
 	_sparks(tg + Vector2(0, 60), COL.water, 0.6, false, 24)
 	tint.emit(COL.water, 0.12, 0.3)
 	await _w(0.3)
@@ -495,9 +531,11 @@ func _rock(key: String, tg: Vector2, hit: Callable) -> void:
 	_cracks(gp + Vector2(-190, 0), COL.earth, 5, 240.0)
 	shake.emit(3.0)
 	await _w(0.2)
-	_rocks(gp, COL.earth, 5, 110.0, 260.0, 0.22)
+	_tp("_rock", "rocks_emerge_start", false)
+	_rocks(gp, COL.earth, 5, 110.0, 260.0, 0.22, _tp_cb("_rock", "first_rock_full_height"))
 	await _w(0.1)
 	hit.call()
+	_tp("_rock", "impact_burst_start", false)
 	_atlas(key, tg + Vector2(0, 30), 1.3, 6, 15, 0.36)
 	_ring(gp, COL.earth, 240.0, 0.35, 12.0, 0.3)
 	_sparks(tg + Vector2(0, 70), COL.earth, 1.2, true, 34)
@@ -513,7 +551,10 @@ func _gust(key: String, o: Vector2, tg: Vector2, hit: Callable) -> void:
 		var y := o.y + (k - 1.5) * 34
 		_line(PackedVector2Array([Vector2(o.x, y), Vector2((o.x + tg.x) * 0.5, y + randf_range(-26, 26)), Vector2(tg.x + 60, y + randf_range(-10, 10))]), Color(0.6, 1.0, 0.9, 0.7), 14.0, 0.28)
 	var s := _atlas(key, o, 1.0, 3, 13, 0.24, 0.0)
-	_tw().tween_property(s, "position", tg, 0.2).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+	var tgs := _tw()
+	tgs.tween_property(s, "position", tg, 0.2).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+	if probe.is_valid():
+		tgs.tween_callback(_tp_cb("_gust", "gust_front_contact"))
 	await _w(0.2)
 	hit.call()
 	_ring(tg, COL.wind, 200.0, 0.3, 8.0)
@@ -533,6 +574,7 @@ func _purify(key: String, sp: Vector2, tg: Vector2, hit: Callable) -> void:
 		await _w(0.08)
 	await _w(0.06)
 	hit.call()
+	_tp("_purify", "target_pillar_start")
 	_pillar(Vector2(tg.x, ground_y), Color(1.0, 0.98, 0.85), 120.0, 480.0, 0.4)
 	_ring(tg, COL.light, 170.0, 0.3, 8.0)
 	_sparks(tg, COL.light, 0.9, true, 30)
@@ -545,10 +587,12 @@ func _purify(key: String, sp: Vector2, tg: Vector2, hit: Callable) -> void:
 ## 암흑 표식: 적에게 각인되는 저주 문양 (피해 없음)
 func _mark(key: String, tg: Vector2, hit: Callable) -> void:
 	tint.emit(COL.dark, 0.2, 0.5)
+	_tp("_mark", "sigil_start", false)
 	_sigil(tg, Color(0.75, 0.5, 1.0, 0.95), 120.0, 0.7)
 	_atlas(key, tg, 1.0, 0, 15, 0.6)
 	await _w(0.26)
 	hit.call()
+	_tp("_mark", "seal_burst_start")
 	_ring(tg, COL.dark, 40.0, 0.25, 14.0)
 	_sparks(tg, COL.dark, 0.5, false, 18)
 	await _w(0.36)
@@ -558,7 +602,7 @@ func _mark(key: String, tg: Vector2, hit: Callable) -> void:
 func _bolt(key: String, o: Vector2, tg: Vector2, hit: Callable) -> void:
 	await _charge(key, o, COL.dark, 0.14, 0.4)
 	_line(PackedVector2Array([o, tg]), Color(0.7, 0.45, 1.0, 0.5), 8.0, 0.2, false)
-	await _projectile(key, o, tg, COL.dark, 0.16, 0.7, 0.0)
+	await _projectile(key, o, tg, COL.dark, 0.16, 0.7, 0.0, _tp_cb("_bolt", "projectile_contact"))
 	hit.call()
 	_boom(key, tg, COL.dark, 1.0, 5.0)
 	_sigil(tg, Color(0.7, 0.45, 1.0, 0.6), 70.0, 0.3)
@@ -579,6 +623,7 @@ func _focused_flame(key: String, o: Vector2, tg: Vector2, hit: Callable) -> void
 	tint.emit(Color(1.0, 0.7, 0.3), 0.25, 0.8)
 	await _charge(key, o, Color(1.0, 0.8, 0.4), 0.3, 0.8)
 	var far := tg + (tg - o).normalized() * 500.0
+	_tp("_focused_flame", "beam_start")
 	var l1 := _line(PackedVector2Array([o, far]), Color(1.0, 0.5, 0.15, 0.9), 70.0, 0.55, false)
 	var l2 := _line(PackedVector2Array([o, far]), Color(1.0, 0.97, 0.8, 1.0), 24.0, 0.55, false)
 	l1.width = 4.0
@@ -602,6 +647,7 @@ func _focused_flame(key: String, o: Vector2, tg: Vector2, hit: Callable) -> void
 func _erosion_break(key: String, tg: Vector2, hit: Callable) -> void:
 	tint.emit(COL.water, 0.22, 0.9)
 	var gp := Vector2(tg.x, ground_y)
+	_tp("_erosion_break", "water_seep_start", false)
 	_atlas(key, tg, 1.5, 0, 9, 0.4)
 	for k in 6:
 		var x := tg.x + randf_range(-120, 120)
@@ -609,10 +655,12 @@ func _erosion_break(key: String, tg: Vector2, hit: Callable) -> void:
 	_ring(gp, COL.water, 220.0, 0.4, 8.0, 0.3)
 	await _w(0.38)
 	_cracks(gp, COL.earth, 7, 260.0)
-	_rocks(gp, COL.earth, 8, 170.0, 330.0, 0.3)
+	_tp("_erosion_break", "rocks_emerge_start", false)
+	_rocks(gp, COL.earth, 8, 170.0, 330.0, 0.3, _tp_cb("_erosion_break", "first_rock_full_height"))
 	shake.emit(6.0)
 	await _w(0.16)
 	hit.call()
+	_tp("_erosion_break", "impact_burst_start", false)
 	_atlas(key, tg, 2.0, 8, 15, 0.4)
 	_ring(gp, COL.earth, 340.0, 0.4, 16.0, 0.3)
 	_sparks(tg, COL.earth, 1.6, true, 44)
@@ -627,7 +675,7 @@ func _erosion_break(key: String, tg: Vector2, hit: Callable) -> void:
 func _black_flame(key: String, o: Vector2, tg: Vector2, hit: Callable) -> void:
 	tint.emit(Color(0.25, 0.05, 0.4), 0.42, 1.0)
 	await _charge(key, o, COL.dark, 0.26, 0.7)
-	await _projectile(key, o, tg, COL.dark, 0.3, 1.25, -110.0)
+	await _projectile(key, o, tg, COL.dark, 0.3, 1.25, -110.0, _tp_cb("_black_flame", "projectile_contact"))
 	hit.call()
 	_sigil(tg, Color(0.8, 0.5, 1.0, 0.9), 170.0, 0.7)
 	for k in 3:
@@ -660,6 +708,7 @@ func _inferno(key: String, o: Vector2, tg: Vector2, hit: Callable) -> void:
 	_tw().tween_property(core, "scale", Vector2(0.9, 0.9), 0.44)
 	await _w(0.46)
 	hit.call()
+	_tp("_inferno", "explosion_start")
 	tint.emit(Color(1.0, 0.5, 0.15), 0.4, 0.7)
 	flash.emit(Color(1.0, 0.95, 0.8), 0.6)
 	_atlas(key, tg, 3.4, 6, 15, 0.6)
@@ -679,14 +728,17 @@ func _sanctuary(key: String, sp: Vector2, hit: Callable) -> void:
 	tint.emit(COL.light, 0.22, 1.0)
 	var gp := Vector2(sp.x, ground_y)
 	_cracks(gp, COL.earth, 6, 200.0)
+	_tp("_sanctuary", "rocks_emerge_start", false)
 	_rocks(gp + Vector2(-170, 0), COL.earth, 3, 40.0, 280.0, 0.7)
 	_rocks(gp + Vector2(170, 0), COL.earth, 3, 40.0, 280.0, 0.7)
 	shake.emit(6.0)
 	await _w(0.3)
+	_tp("_sanctuary", "light_pillar_start", false)
 	_pillar(gp, COL.light, 300.0, 620.0, 0.8)
 	_atlas(key, sp, 1.8, 0, 15, 0.7)
 	await _w(0.16)
 	hit.call()
+	_tp("_sanctuary", "dome_start")
 	_dome(gp, Color(1.0, 0.88, 0.5), 260.0, 0.75)
 	_ring(gp, COL.light, 320.0, 0.5, 10.0, 0.3)
 	_sparks(gp + Vector2(0, -60), Color(1.0, 0.95, 0.6), 1.0, true, 50)
@@ -701,6 +753,9 @@ func _sanctuary(key: String, sp: Vector2, hit: Callable) -> void:
 # 여기서는 피해를 계산하지 않는다. hit 콜백이 확정된 이벤트를 화면에 반영할 뿐이다.
 
 const STAGED := ["fireball", "blade", "wall", "heal", "fire_wind"]
+## play() 의 match 에 전용 연출 분기가 있는 마법 (계측의 경로 표시용. 연출 선택에는 쓰지 않는다)
+const BESPOKE := ["fireball", "flare", "wave", "erosion", "wall", "rock", "gust", "blade", "heal", "purify", "mark", "bolt",
+	"fire_wind", "wind_fire", "water_earth", "dark_fire", "fire_fire", "earth_light", "guard"]
 const FB_DIR := "res://assets/renewal/fx/fireball/"
 const FB_SIZE := 448.0
 const CAM_HOME := Vector2(960, 330)
@@ -1031,6 +1086,8 @@ func _fireball_v11(o: Vector2, tg: Vector2, hit: Callable) -> void:
 			if trail.get_point_count() > 10:
 				trail.remove_point(0)
 		prev[0] = p
+		if v >= 1.0:
+			_tp("_fireball_v11", "projectile_contact")
 	book.rotation = (mid - o).angle()
 	var t2 := _tw()
 	t2.tween_method(step, 0.0, 1.0, dur_t).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
@@ -1043,6 +1100,7 @@ func _fireball_v11(o: Vector2, tg: Vector2, hit: Callable) -> void:
 
 	# 3) 명중: 확정된 이벤트를 화면에 반영 → 폭발 → 바닥 불 고리 → 잔불
 	hit.call()
+	_tp("_fireball_v11", "impact_burst_start", false)
 	if is_instance_valid(trail):
 		var tf := _tw()
 		tf.tween_property(trail, "modulate:a", 0.0, 0.12)
@@ -1151,6 +1209,8 @@ func _blade_v11(o: Vector2, tg: Vector2, hit: Callable) -> void:
 	t2.tween_property(c, "position", hp, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	t2.tween_property(c, "scale", Vector2(1.15, 1.35), 0.16)
 	t2.tween_property(gl, "position", hp, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	if probe.is_valid():
+		t2.chain().tween_callback(_tp_cb("_blade_v11", "projectile_contact"))
 	_line(PackedVector2Array([o, o.lerp(hp, 0.5) + Vector2(0, -10), hp]), Color(0.8, 1.0, 0.95, 0.5), 22.0, 0.22)
 	actor_light.emit("player", wind, 0.0, 0.16)
 	actor_light.emit("enemy", wind.lightened(0.3), 0.8, 0.16)
@@ -1201,9 +1261,10 @@ func _wall_v11(sp: Vector2, hit: Callable) -> void:
 	if _cancel:
 		return
 	cue.emit("release")
+	_tp("_wall_v11", "wall_rise_start", false)
 	clear_wall()
 	if _rock_tex == null:
-		_rocks(gp, earth, 6, 90.0, 230.0, 0.5)
+		_rocks(gp, earth, 6, 90.0, 230.0, 0.5, _tp_cb("_wall_v11", "wall_risen"))
 	else:
 		# 땅에서 솟는다: 잘라내기 영역 안에서 아래→위로 올라온다
 		var clip := Control.new()
@@ -1225,6 +1286,8 @@ func _wall_v11(sp: Vector2, hit: Callable) -> void:
 		_wall_node = holder
 		var tr := _tw()
 		tr.tween_property(spr, "position:y", -10.0, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		if probe.is_valid():
+			tr.tween_callback(_tp_cb("_wall_v11", "wall_risen"))      # 계측 전용: 방벽이 다 솟은 시점
 		tr.tween_property(spr, "position:y", 4.0, 0.08)
 	shake.emit(4.0)
 	_sparks(gp, earth, 0.9, true, 24)
@@ -1278,6 +1341,7 @@ func _heal_v11(sp: Vector2, hit: Callable) -> void:
 	camera.emit(1.03, sp + Vector2(120, 30), 0.3)
 	tint.emit(Color(0.03, 0.02, 0.0), 0.3, 1.1)
 	cue.emit("charge")
+	_tp("_heal_v11", "beam_start", false)
 	_sigil(gp, light, 150.0, 1.0, 0.28)
 	actor_light.emit("player", Color(1.0, 0.92, 0.6), 0.8, 0.3)
 	# 위에서 내려오는 빛기둥
@@ -1300,6 +1364,7 @@ func _heal_v11(sp: Vector2, hit: Callable) -> void:
 	if _cancel:
 		return
 	cue.emit("release")
+	_tp("_heal_v11", "helix_start", false)
 	# 몸을 감아 오르는 두 줄기 빛
 	for k in 2:
 		var ln := Line2D.new()
@@ -1328,6 +1393,7 @@ func _heal_v11(sp: Vector2, hit: Callable) -> void:
 	if _cancel:
 		return
 	hit.call()
+	_tp("_heal_v11", "heal_burst_start")
 	actor_light.emit("player", Color(1.0, 0.97, 0.75), 1.3, 0.0)
 	actor_light.emit("player", light, 0.0, 0.6)
 	_glow_burst(sp, Color(1.0, 0.95, 0.7), 420.0, 0.6, 0.5)
@@ -1379,6 +1445,7 @@ func _firestorm_v11(o: Vector2, tg: Vector2, hit: Callable) -> void:
 	if _cancel:
 		return
 	actor_light.emit("enemy", Color(1.0, 0.6, 0.28), 1.1, 0.25)
+	_tp("_firestorm_v11", "tornado_start", false)
 	camera.emit(1.07, gp + Vector2(-80, -190), 0.5)
 	# 회오리: 눌린 소용돌이 원반을 아래에서 위로 쌓아 빠르게 돌린다
 	var col_glow := _glow(gp + Vector2(0, -230), fire, 300.0, 0.0, 1.9)
@@ -1437,6 +1504,7 @@ func _firestorm_v11(o: Vector2, tg: Vector2, hit: Callable) -> void:
 		return
 	# 붕괴 → 폭발
 	hit.call()
+	_tp("_firestorm_v11", "explosion_start")
 	for h in discs:
 		if is_instance_valid(h):
 			var te := _tw()
@@ -1596,11 +1664,16 @@ func _staged_generic(key: String, o: Vector2, tg: Vector2, sp: Vector2, hit: Cal
 	for ph in prof["phases"]:
 		if not String(ph.get("anchor", "")).begins_with("caster"):
 			self_cast = false
+	var has_travel := false
+	for ph in prof["phases"]:
+		if String(ph.get("anchor", "")) == "interpolate_hand_to_target":
+			has_travel = true
 	var done := [false, false]   # [hit, release]
 	var do_hit := func(at: Vector2):
 		if done[0]:
 			return
 		done[0] = true
+		_tp("_staged_generic", "damage_event_burst_start", not has_travel)
 		if not done[1]:
 			done[1] = true
 			cue.emit("release")
@@ -1644,6 +1717,8 @@ func _staged_generic(key: String, o: Vector2, tg: Vector2, sp: Vector2, hit: Cal
 			var hp := tg + Vector2(hit_dx, -16)
 			book.rotation = (hp - o).angle()
 			t.parallel().tween_property(book, "position", hp, dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+			if probe.is_valid():
+				t.tween_callback(_tp_cb("_staged_generic", "projectile_contact"))
 			actor_light.emit("player", col, 0.0, dur)
 			actor_light.emit("enemy", col.lightened(0.2), 0.8, dur)
 		elif anchor == "target_hit_then_ground":

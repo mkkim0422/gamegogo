@@ -1,0 +1,137 @@
+{
+  "task": "P1-01",
+  "threshold_sec": 0.1,
+  "threshold_us": 100000,
+  "rule": "수정 전 표에서 abs(숫자−VFX) 또는 abs(HP 표시−VFX) 가 0.100초를 넘는 마법 (반올림 전 마이크로초 값으로 비교)",
+  "before_file": "timing_before.json",
+  "after_file": "timing_after.json",
+  "outlier_ids": [
+    "wave"
+  ],
+  "outliers": [
+    {
+      "id": "wave",
+      "type": "card",
+      "vfx_reference_point": "first_wave_contact",
+      "before": {
+        "gap_number_minus_vfx_us": 115549,
+        "gap_hp_minus_vfx_us": 116357,
+        "gap_number_minus_vfx": 0.115549,
+        "gap_hp_minus_vfx": 0.116357
+      },
+      "fixed": true,
+      "fix": "spell_fx._wave: 명중 표시를 첫 물결 도착(0.30초) 타이머에 맞춤. 이전에는 0.07초×3 + 0.16초 순차 대기. 뒤 대기 0.24→0.31초로 전체 길이 유지",
+      "after": {
+        "gap_number_minus_vfx_us": 15546,
+        "gap_hp_minus_vfx_us": 16429,
+        "gap_number_minus_vfx": 0.015546,
+        "gap_hp_minus_vfx": 0.016429
+      },
+      "still_over": false,
+      "reason": ""
+    }
+  ],
+  "fixed_ids": [
+    "wave"
+  ],
+  "over_in_after_but_not_before": [],
+  "reference_only_pre_beats_over_threshold": [
+    {
+      "id": "rock",
+      "point": "rocks_emerge_start",
+      "which": "number_minus_this_us",
+      "us": 117044
+    },
+    {
+      "id": "rock",
+      "point": "rocks_emerge_start",
+      "which": "hp_minus_this_us",
+      "us": 117653
+    },
+    {
+      "id": "heal",
+      "point": "beam_start",
+      "which": "number_minus_this_us",
+      "us": 550563
+    },
+    {
+      "id": "heal",
+      "point": "beam_start",
+      "which": "hp_minus_this_us",
+      "us": 550650
+    },
+    {
+      "id": "heal",
+      "point": "helix_start",
+      "which": "number_minus_this_us",
+      "us": 231849
+    },
+    {
+      "id": "heal",
+      "point": "helix_start",
+      "which": "hp_minus_this_us",
+      "us": 231936
+    },
+    {
+      "id": "fire_wind",
+      "point": "tornado_start",
+      "which": "number_minus_this_us",
+      "us": 536271
+    },
+    {
+      "id": "fire_wind",
+      "point": "tornado_start",
+      "which": "hp_minus_this_us",
+      "us": 537188
+    },
+    {
+      "id": "water_earth",
+      "point": "water_seep_start",
+      "which": "number_minus_this_us",
+      "us": 547356
+    },
+    {
+      "id": "water_earth",
+      "point": "water_seep_start",
+      "which": "hp_minus_this_us",
+      "us": 547423
+    },
+    {
+      "id": "water_earth",
+      "point": "rocks_emerge_start",
+      "which": "number_minus_this_us",
+      "us": 168091
+    },
+    {
+      "id": "water_earth",
+      "point": "rocks_emerge_start",
+      "which": "hp_minus_this_us",
+      "us": 168158
+    },
+    {
+      "id": "earth_light",
+      "point": "rocks_emerge_start",
+      "which": "number_minus_this_us",
+      "us": 482535
+    },
+    {
+      "id": "earth_light",
+      "point": "rocks_emerge_start",
+      "which": "hp_minus_this_us",
+      "us": 482607
+    },
+    {
+      "id": "earth_light",
+      "point": "light_pillar_start",
+      "which": "number_minus_this_us",
+      "us": 168937
+    },
+    {
+      "id": "earth_light",
+      "point": "light_pillar_start",
+      "which": "hp_minus_this_us",
+      "us": 169009
+    }
+  ],
+  "note_pre_beats": "기준점이 아닌 선행 박자(예고·응축·지속 구간)와 숫자·HP 사이의 간격이다. 초과 판정에는 쓰지 않았고 사람 확인용으로 남긴다"
+}

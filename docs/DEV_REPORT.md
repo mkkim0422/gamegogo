@@ -816,3 +816,132 @@ python automation/tools/aggregate_sim_p0_06.py --self-test
 - 표본 재실행 2개 조합(`D_rewards/simple/random`, `A/simple/build_fit`, 시드 0~59, `--metrics=1`): 회차 60줄과 턴 703줄·699줄이 `ms` 를 뺀 전 필드에서 저장된 원자료와 같았다. 나머지 16개 조합은 2회차에 다시 돌리지 않았다(1회차 원자료 그대로).
 - `--reward-policy=bogus`: `unknown reward policy: bogus (first|random|build_fit)` 출력 후 종료 코드 1.
 - 원자료 사본에서 `A__greedy__random__0_60.jsonl` 한 줄을 지우고 집계: `runs=1079/1080 ok=False`, "누락 1", 종료 코드 1. 사본과 재실행 출력은 확인 뒤 지웠다.
+
+## 13. P1-01 마법 18종 타이밍 계측: VFX 기준점 대 피해 숫자·HP 표시 (2026-12-09, 분기 `night/auto`)
+
+### 13.1 화면에서 보이는 것
+- **물의 파동(`wave`) 하나만 0.100초를 넘었고, 그것만 고쳤다.** 수정 전에는 첫 물결이 골렘에 닿은 뒤 7프레임(0.1155초) 동안 숫자도 HP 변화도 없다가 `-10` 과 `290 / 300` 이 떴다. 수정 후에는 첫 물결이 닿은 다음 프레임(0.0155초 뒤)에 `-10` 과 `290 / 300` 이 뜬다. 뒤따르는 물결 두 겹은 숫자가 뜬 뒤에 도착한다.
+- 캡처를 직접 열어 확인했다 (`captures/slice/timing/`, 1280×720):
+  - 수정 전: `shot_before_wave_01_b_vfx.png`(첫 물결이 골렘에 닿은 프레임 f28 — HP `300 / 300`, 숫자 없음) → `shot_before_wave_02_a_prev_frame.png`(f34 — 물결이 골렘을 덮었는데 아직 `300 / 300`) → `shot_before_wave_02_b_number+hp.png`(f35 — `-10`, `290 / 300`)
+  - 수정 후: `shot_after_wave_01_b_vfx.png`(f28 — 첫 물결 접촉, `300 / 300`) → `shot_after_wave_02_b_number+hp.png`(f29 — `-10`, `290 / 300`, 뒤 물결 두 겹은 아직 오는 중)
+  - `*_a_prev_frame.png` 는 각 프레임의 바로 앞 프레임이다. PNG 8장.
+- 나머지 17종은 연출을 바꾸지 않았다. 캡처도 찍지 않았다(초과 항목이 아니다) → **나머지 17종의 화면은 확인 안 됨**, 표의 숫자만 있다.
+
+### 13.2 실행 명령 (프로젝트 루트, 실제 창)
+```
+G="C:/tools/godot/Godot_v4.7.2-stable_win64_console.exe"
+# ① 타이밍 표 (진입점: scenes/slice.tscn → scripts/dev/slice_capture.gd 의 --mode=timing. 기본 출력 폴더 captures/slice/timing, --out=<폴더> 로 변경)
+"$G" --path . --resolution 1280x720 res://scenes/slice.tscn -- --mode=timing --label=before   # → timing_before.json, outliers.json (수정 전 코드에서 실행했다)
+"$G" --path . --resolution 1280x720 res://scenes/slice.tscn -- --mode=timing --label=after    # → timing_after.json, outliers.json 갱신 (timing_before.json 을 읽는다)
+# ② 초과 항목 화면 캡처 (표는 쓰지 않는다. 기준점·숫자·HP 가 찍힌 프레임과 그 직전 프레임을 PNG 로)
+"$G" --path . --resolution 1280x720 res://scenes/slice.tscn -- --mode=timing --label=after --shots=wave   # → shot_after_wave_*.png, shots_after.json
+# ③ 일부만 시험 (전후 표를 건드리지 않고 timing_partial.json 에 쓴다)
+"$G" --path . --resolution 1280x720 res://scenes/slice.tscn -- --mode=timing --ids=wave,heal
+# ④ 1x·2x·즉시·중간 스킵 동일성 (진입점: scenes/qa.tscn → scripts/dev/qa_capture.gd 의 --mode=equiv)
+"$G" --path . --resolution 1280x720 res://scenes/qa.tscn -- --out=captures/slice/timing/equiv --mode=equiv   # → captures/slice/timing/equiv/_qa_equiv.txt
+# ⑤ 검사
+"$G" --headless --path . --script res://tests/test_p1_01.gd
+```
+- 계측 오류(필수 시점 누락, 다른 대상·종류의 숫자/HP 가 섞임, 20초 타임아웃, headless 실행)가 하나라도 있으면 종료 코드 1 이다. 이번 전·후 실행은 둘 다 종료 코드 0, 계측 오류 0.
+- `timing_before.json` 은 `_wave` 를 고치기 전 코드로 만들었다. 지금 코드로 `--label=before` 를 다시 돌리면 수정된 `wave` 가 측정되어 수정 전 표가 덮어써진다(되돌리려면 git 에서 파일을 복구).
+- ④ 는 `qa_capture.gd` 가 시작할 때 `user://qa_save/` 폴더를 만든다(기존 동작, 실제 저장과 분리된 QA 폴더). equiv 는 저장 파일을 쓰지 않는다.
+
+### 13.3 조건
+| 항목 | 값 (`timing_*.json` 의 `conditions`) |
+|---|---|
+| 속도 · 효과 품질 | 1x (`speed_mode 0`) · 높음(2) |
+| 연출 목록 | 기본 `assets/renewal/presentation.json`, 덮어쓰기 없음 |
+| 실험 | 8개 전부 꺼짐 (`set_experiments({})`) |
+| 전투 | 용암 골렘(보스, HP 300, 방어 8), `RunState` 시드 11, 내 HP 를 70 / 120 으로 낮춤(회복이 실제로 오르게), 마법마다 새 전투에서 그 행동 하나만 |
+| 연출 난수 | `seed(20261209)` (입자·균열 모양) |
+| 창 · 화면 | 1280×720, vsync 켬, 60.0Hz, Intel Arc 130T, `gl_compatibility`, Godot 4.7.2 |
+| 시계 | 세 지점 모두 같은 콜백에서 `Time.get_ticks_usec()` 와 `Engine.get_process_frames()` 를 찍는다. 원점 = `battle_screen._animate` 가 그 행동의 연출을 시작한 순간 |
+| 손패 | 카드는 그 카드를 1번 칸에 직접. 융합은 레시피의 `a → b` 원소 카드를 1·2번 칸에 놓고 기존 `on_fuse(0)` 경로로 실행 |
+
+### 13.4 무엇을 어디서 쟀는가
+- **VFX 기준점** (`spell_fx.gd` 의 `_tp`): 피해·회복을 전달하는 박자가 대상에 닿는 첫 프레임으로 정했다. 투사체·물결·돌풍은 이동 트윈이 끝난 순간(명중 콜백과 무관한 트윈 콜백), 암석은 첫 암석이 다 솟은 순간(트윈 콜백), 폭발·광선·빛기둥·보호막은 그 그림을 만드는 줄. 시전자 쪽 응축, 예고(바닥 문양·균열), 지속 구간의 시작은 기준점이 아니라 `vfx_marks` 에 참고용으로만 남겼다.
+- **명중 콜백** (`on_impact`): `SpellFx.play()` 의 `hit` 에서 따로 찍었다(`on_impact` 열, `gap_on_impact_minus_vfx`).
+- **숫자**: `battle_screen.float_text` 가 글자를 화면 층에 올린 순간. `_apply_player_impact` 의 `-N`(적 피해) 과 `회복 +N`(아군 회복) 만 숫자 열에 쓰고, `방어 +N`·`노출 N`·`약점!` 등은 `aux_texts` 에 남겼다.
+- **HP 표시**: `battle_screen._set_bar` 에서 HP 라벨의 글자가 실제로 바뀐 순간(전·후 표시값 기록). `RunState.execute()` 시각이나 잔상 바 보간 종료는 쓰지 않았다. 피해는 본체 바도 같은 호출에서 바뀐다. 회복은 라벨이 먼저 바뀌고 본체 바는 0.25초 동안 차오른다(라벨 기준으로 쟀다).
+- 실제 연출 경로: `blade` 만 `_staged_generic`(프레임 세트 `assets/renewal/fx/blade`), 나머지 17종은 전용 함수. 대체(fallback) 연출을 쓴 마법은 없다.
+- 계측은 `--mode=timing` 에서만 연결한다(`fx.probe`, `bt.timing_probe`). 연결하지 않으면 추가한 줄은 아무 일도 하지 않고, 트윈에 붙는 계측 콜백도 만들지 않는다.
+
+### 13.5 전후 표 (초, 괄호는 원점부터의 프레임. 원본: `captures/slice/timing/timing_before.json`, `timing_after.json`)
+간격 = 표시 시각 − VFX 기준점 시각. 양수 = UI 가 뒤따름. 표는 소수 4자리로 줄여 적었고, 판정은 JSON 의 마이크로초 정수(`*_us`)로 했다. 시각 열은 수정 전 실행 값이다.
+| id | 구분 | 경로 · 함수 · 기준점 | VFX | 숫자 | HP 표시 | 전: 숫자−VFX / HP−VFX | 후: 숫자−VFX / HP−VFX |
+|---|---|---|---|---|---|---|---|
+| `fireball` | 카드 | bespoke · `_fireball_v11` · `projectile_contact` | 0.5654 (f34) | 0.6029 (f36) | 0.6038 (f36) | +0.0374 / +0.0384 | +0.0382 / +0.0392 |
+| `flare` | 카드 | bespoke · `_flare` · `explosion_start` | 0.4200 (f25) | 0.4177 (f25) | 0.4185 (f25) | -0.0024 / -0.0015 | -0.0025 / -0.0013 |
+| **`wave`** | 카드 | bespoke · `_wave` · `first_wave_contact` | 0.4666 (f28) | 0.5821 (f35) | 0.5829 (f35) | **+0.1155 / +0.1164** | **+0.0155 / +0.0164** |
+| `erosion` | 카드 | bespoke · `_erosion` · `splash_start` | 0.5072 (f30) | null | null | null / null | null / null |
+| `gust` | 카드 | bespoke · `_gust` · `gust_front_contact` | 0.5325 (f32) | 0.5498 (f33) | 0.5543 (f33) | +0.0173 / +0.0218 | +0.0170 / +0.0188 |
+| `blade` | 카드 | generic · `_staged_generic` · `projectile_contact` | 0.4485 (f26) | 0.4655 (f27) | 0.4663 (f27) | +0.0170 / +0.0178 | +0.0172 / +0.0181 |
+| `wall` | 카드 | bespoke · `_wall_v11` · `wall_risen` | 0.3513 (f21) | null | null | null / null | null / null |
+| `rock` | 카드 | bespoke · `_rock` · `first_rock_full_height` | 0.5012 (f30) | 0.4998 (f30) | 0.5004 (f30) | -0.0014 / -0.0008 | -0.0025 / -0.0015 |
+| `heal` | 카드 | bespoke · `_heal_v11` · `heal_burst_start` | 0.5512 (f33) | 0.5511 (f33) | 0.5511 (f33) | -0.0001 / -0.0001 | -0.0002 / -0.0001 |
+| `purify` | 카드 | bespoke · `_purify` · `target_pillar_start` | 0.4860 (f29) | 0.4850 (f29) | 0.4859 (f29) | -0.0010 / -0.0001 | -0.0011 / -0.0001 |
+| `mark` | 카드 | bespoke · `_mark` · `seal_burst_start` | 0.4415 (f26) | null | null | null / null | null / null |
+| `bolt` | 카드 | bespoke · `_bolt` · `projectile_contact` | 0.4640 (f28) | 0.4811 (f29) | 0.4815 (f29) | +0.0171 / +0.0175 | +0.0170 / +0.0180 |
+| `fire_wind` | 융합 | bespoke · `_firestorm_v11` · `explosion_start` | 1.2375 (f74) | 1.2352 (f74) | 1.2361 (f74) | -0.0023 / -0.0014 | -0.0022 / -0.0014 |
+| `wind_fire` | 융합 | bespoke · `_focused_flame` · `beam_start` | 0.7179 (f43) | 0.7188 (f43) | 0.7198 (f43) | +0.0009 / +0.0019 | +0.0011 / +0.0022 |
+| `water_earth` | 융합 | bespoke · `_erosion_break` · `first_rock_full_height` | 0.8999 (f54) | 0.9516 (f57) | 0.9517 (f57) | +0.0517 / +0.0518 | +0.0520 / +0.0520 |
+| `dark_fire` | 융합 | bespoke · `_black_flame` · `projectile_contact` | 0.9660 (f58) | 0.9840 (f59) | 0.9851 (f59) | +0.0180 / +0.0191 | +0.0179 / +0.0190 |
+| `fire_fire` | 융합 | bespoke · `_inferno` · `explosion_start` | 0.8698 (f52) | 0.8674 (f52) | 0.8684 (f52) | -0.0025 / -0.0014 | -0.0026 / -0.0016 |
+| `earth_light` | 융합 | bespoke · `_sanctuary` · `dome_start` | 0.7191 (f43) | 0.7189 (f43) | 0.7190 (f43) | -0.0001 / -0.0001 | -0.0002 / -0.0001 |
+
+- `null` 3종의 사유(JSON 의 `number_null_reason`·`hp_null_reason`): `wall` 은 방어만(`방어 +26` 글자만 뜸), `erosion`·`mark` 는 노출 부여만(`노출 6` / `노출 8`·`저주`). 피해·회복 숫자가 없고 HP 표시가 바뀌지 않는다.
+- 같은 프레임인데 간격이 −0.0001 ~ −0.0026 초로 나오는 행은, 한 프레임 안에서 숫자를 띄우는 줄이 기준점을 찍는 줄보다 먼저 실행되기 때문이다. 화면에는 같은 프레임에 그려진다.
+- 수정 후 18종의 간격 최댓값(절댓값)은 `water_earth` 0.0520초.
+
+### 13.6 초과 목록 (`captures/slice/timing/outliers.json`)
+| id | 수정 전 숫자−VFX / HP−VFX | 수정 | 수정 후 | 남은 초과 |
+|---|---|---|---|---|
+| `wave` | +0.115549 / +0.116357 | 함 | +0.015546 / +0.016429 | 없음 |
+
+- 수정 전 `wave` 는 시험 실행 3번(부분 측정 +0.1172, 전체 +0.1155, 캡처 실행 +0.1177)에서 모두 7프레임이었다.
+- 원인: `_wave` 가 0.07초 × 3 + 0.16초를 차례로 기다린 뒤 명중을 불렀다. 대기마다 프레임 단위로 올림되어(60Hz 에서 5+5+5+10 = 25프레임) 첫 물결의 이동 트윈(0.30초 = 18프레임)보다 7프레임 늦었다.
+- 수정(`scripts/fx/spell_fx.gd` 의 `_wave` 만): 연출 시작 때 0.30초 타이머를 하나 만들고 그것이 끝날 때 명중을 부른다. 뒤 대기를 0.24 → 0.31초로 늘려 연출 전체 길이(명목 0.61초)는 그대로다. 물결 그림·속도, 다른 마법, 공통 대기(`_w`)·표시 경로는 건드리지 않았다.
+- 수정 후에 새로 0.100초를 넘은 마법은 없다(`over_in_after_but_not_before` = 빈 목록).
+
+### 13.7 기준점이 아닌 선행 박자 (판정에 쓰지 않음, 사람 확인용)
+기준점을 "피해·회복을 전달하는 박자"로 잡았기 때문에, 그보다 먼저 대상 위에 보이는 연출과 숫자 사이의 시차는 초과로 세지 않았다. 다만 눈에는 "이미 맞고 있는데 숫자가 늦다"로 읽힐 수 있어 수정 전 값을 남긴다(`outliers.json` 의 `reference_only_pre_beats_over_threshold`):
+| id | 선행 박자 | 숫자까지 |
+|---|---|---|
+| `fire_wind` | 회오리가 적 위에서 돌기 시작 (`tornado_start`) | 0.536초 뒤 (폭발 때 숫자) |
+| `water_earth` | 물이 적에게 스며들기 시작 / 암석이 솟기 시작 | 0.547초 / 0.168초 뒤 |
+| `heal` | 빛기둥 시작 / 감아 오르는 빛 시작 | 0.551초 / 0.232초 뒤 |
+| `earth_light` | 암석이 솟기 시작 / 빛기둥 시작 | 0.483초 / 0.169초 뒤 |
+| `rock` | 암석이 솟기 시작 | 0.117초 뒤 (다 솟은 프레임에 숫자) |
+
+이 박자들에 숫자를 맞추면 반대로 폭발·보호막 같은 큰 박자에서 숫자가 안 뜨게 된다. 어느 박자에 숫자를 붙일지는 연출 설계 결정이라 이번에는 바꾸지 않았다. `purify` 의 빛 파동 고리가 적에게 닿는 시각은 재지 않았다(확인 안 됨).
+
+### 13.8 합격 기준 대조
+| # | 기준 | ok | 근거 |
+|---|---|---|---|
+| 1 | 18종 타이밍 표 생성 | **true** | 실제 창(1280×720)에서 전·후 실행 모두 종료 코드 0. 각 JSON 에 중복 없는 18개 id = 실험을 끈 `GameData` 카드 12 + 융합 6. 필수 시점 누락 0(계측 오류 0), `null` 3종에 사유 있음 (`test_p1_01.gd` 로 검사) |
+| 2 | 초과 목록과 수정 범위 일치 | **true** | 수정 전 표에서 abs > 100000µs 인 id = `wave` 하나 = `outliers.json`. 연출 타이밍을 바꾼 곳은 `_wave` 뿐. 수정 후 +0.0155 / +0.0164초. 보류 없음 |
+| 3 | 1x·2x·즉시·중간 스킵 결과 동일 | **true** | 이번 실행 17 passed, 0 failed, 종료 코드 0, `ERROR`·`SCRIPT ERROR`·`Parse Error` 0건 (`captures/slice/timing/run_equiv.log`, `equiv/_qa_equiv.txt`). `_wave` 수정 뒤에 실행했고 소리 기록에 `wave` 가 2회 있다 |
+| 4 | 기존 테스트 4종 통과 | **true** | 13.9 표 |
+| 5 | 재실행 명령 기록 | **true** | 13.2 |
+
+### 13.9 테스트 (2026-12-09, 최종 코드, 로그: `captures/slice/timing/logs/`)
+명령: `"C:/tools/godot/Godot_v4.7.2-stable_win64_console.exe" --headless --path . --script res://tests/<파일>.gd`
+| 항목 | 결과 | 종료 코드 | SCRIPT ERROR / Parse Error / ERROR |
+|---|---|---|---|
+| test_runner | 1,110 / 1,110 | 0 | 0 |
+| test_v1 | 7,063 / 7,063 | 0 | 0 |
+| test_exp | 2,933 / 2,933 | 0 | 0 |
+| test_v13 | 1,494 / 1,494 | 0 | 0 |
+| test_p1_01 (신규) | 333 / 333 | 0 | 0 |
+| test_p0_01 / p0_02 / p0_03 / p0_05 / p0_06 | 143 / 171 / 32 / 55 / 101 전부 통과 (종료 정리 코드를 넣기 전 상태에서 실행) | 0 | 0 |
+| `qa_capture` equiv (실제 창) | 17 / 17 | 0 | 0 |
+
+`test_p1_01.gd` 는 계측 콜백이 기본으로 끊겨 있는지, 전후 표의 구조(18종·null 사유·간격 재계산·HP 전후 값이 엔진 결과와 같은지), `outliers.json` 이 수정 전 표의 초과 집합과 같은지, 수정 대상이 그 집합 안인지를 본다. 표 자체는 headless 에서 다시 만들 수 없어 저장된 JSON 을 읽는다.
+
+### 13.10 확인하지 못한 것 / 사람 확인 필요
+- 측정은 이 PC 한 대, 60Hz, 1280×720, 1x, 품질 높음, 용암 골렘 한 가지뿐이다. 2x, 품질 낮음·끔, 1080p, 다른 적(명중 위치가 다름), 낮은 프레임에서는 재지 않았다.
+- 전·후 표는 각각 한 번 실행한 값이다. 수정 후 전체 실행은 3번 돌렸고 `wave` 는 +0.0155 ~ +0.0174초였다(표는 마지막 실행). 캡처 실행 5번에서는 +0.0163 ~ +0.0203초였다. 통계 처리는 하지 않았다.
+- 시각은 스크립트가 그 줄을 실행한 때다. 모니터에 실제로 빛이 나온 시각(표시 지연)은 재지 않았다. 같은 프레임에 그려지는지는 `wave` 의 PNG 로만 확인했다.
+- 소리와 명중의 시차는 재지 않았다.
+- 종료 직전 `ERROR: N resources still in use at exit` 가 timing 실행 2번에서 나왔다(표를 쓴 뒤 종료 단계). 종료 전에 전투 화면을 놓아 주게 고친 뒤 전체 1번·캡처 3번에서는 나오지 않았다. 원인을 끝까지 확인하지는 못했다.
+- `needs_human`: 고친 `wave` 가 실제 플레이에서 한 타격으로 읽히는지, 13.7 의 선행 박자들이 어색한지, 타격감·소리·몰입·조작감. 구매 가치·재플레이 의향·매 턴 고민의 재미·성장 체감·조합 발견의 성취감·경쟁작 대비는 이번 표와 동등성 QA 로 판정하지 않는다.

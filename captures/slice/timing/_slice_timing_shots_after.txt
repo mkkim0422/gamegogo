@@ -1,0 +1,2 @@
+wave         card    bespoke  first_wave_contact       vfx 0.4669(f28) 숫자 0.4851(f29) HP 0.4856(f29) | 숫자-VFX +0.018159  HP-VFX +0.018627
+shots: PNG 4장 (shot_after_wave_01_a_prev_frame.png, shot_after_wave_01_b_vfx.png, shot_after_wave_02_a_prev_frame.png, shot_after_wave_02_b_number+hp.png)

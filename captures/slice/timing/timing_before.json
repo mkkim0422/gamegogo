@@ -1,0 +1,2402 @@
+{
+  "task": "P1-01",
+  "label": "before",
+  "generated": "2026-12-09T05:53:52",
+  "conditions": {
+    "speed": "1x (speed_mode 0)",
+    "quality": 2,
+    "presentation": "기본 (assets/renewal/presentation.json, 덮어쓰기 없음)",
+    "experiments": {
+      "resonance": false,
+      "recipe": "",
+      "golem_break": false,
+      "fusion_roles": false,
+      "growth_relics": false,
+      "growth_rewards": false,
+      "card_roles": false,
+      "growth_relics_add": false
+    },
+    "run_seed": 11,
+    "vfx_seed": 20261209,
+    "window": [
+      1280,
+      720
+    ],
+    "vsync_mode": 1,
+    "screen_refresh_hz": 60.002857208252,
+    "adapter": "Intel(R) Arc(TM) 130T GPU (8GB)",
+    "display_driver": "Windows",
+    "rendering_method": "gl_compatibility",
+    "engine": "4.7.2-stable (official)",
+    "clock": "Time.get_ticks_usec (단조 시계), 프레임 = Engine.get_process_frames. 세 지점 모두 같은 콜백에서 찍는다",
+    "origin": "대상 행동의 연출 시작 (battle_screen._animate)",
+    "threshold_sec": 0.1,
+    "threshold_us": 100000,
+    "sign": "간격 = 숫자(또는 HP 표시) 시각 − VFX 기준점 시각. 양수 = UI 가 뒤따름"
+  },
+  "count": 18,
+  "ids": [
+    "fireball",
+    "flare",
+    "wave",
+    "erosion",
+    "gust",
+    "blade",
+    "wall",
+    "rock",
+    "heal",
+    "purify",
+    "mark",
+    "bolt",
+    "fire_wind",
+    "wind_fire",
+    "water_earth",
+    "dark_fire",
+    "fire_fire",
+    "earth_light"
+  ],
+  "instrumentation_errors": 0,
+  "fixes_in_this_build": {},
+  "rows": [
+    {
+      "id": "fireball",
+      "type": "card",
+      "name": "화염구",
+      "errors": [],
+      "fixture": {
+        "enemy": "lava_golem",
+        "tier": "boss",
+        "enemy_hp_start": 300,
+        "enemy_armor": 8,
+        "player_hp_start": 70,
+        "player_max_hp": 120,
+        "hand": [
+          "fireball",
+          "flare",
+          "wave",
+          "erosion",
+          "gust",
+          "blade"
+        ],
+        "picks": [
+          0
+        ],
+        "fuses": [],
+        "run_seed": 11,
+        "vfx_seed": 20261209,
+        "shown_player_hp": "70 / 120",
+        "shown_enemy_hp": "300 / 300"
+      },
+      "effect": "damage",
+      "engine": {
+        "damage": 12,
+        "heal": 0,
+        "guard_gain": 0,
+        "enemy_hp_after": 288,
+        "player_hp_after": 70,
+        "weak": false
+      },
+      "origin": {
+        "what": "battle_screen._animate 가 이 행동의 연출을 시작한 순간",
+        "frame_abs": 128,
+        "action_index": 0
+      },
+      "vfx_path": "bespoke",
+      "vfx_dir": "",
+      "vfx_fn": "_fireball_v11",
+      "vfx_reference_point": "projectile_contact",
+      "vfx": {
+        "t_us": 565437,
+        "t": 0.565437,
+        "frame": 34,
+        "frame_abs": 162,
+        "fn": "_fireball_v11",
+        "point": "projectile_contact",
+        "is_reference": true,
+        "number_minus_this_us": 37442,
+        "hp_minus_this_us": 38400
+      },
+      "vfx_marks": [
+        {
+          "t_us": 565437,
+          "t": 0.565437,
+          "frame": 34,
+          "frame_abs": 162,
+          "fn": "_fireball_v11",
+          "point": "projectile_contact",
+          "is_reference": true,
+          "number_minus_this_us": 37442,
+          "hp_minus_this_us": 38400
+        },
+        {
+          "t_us": 582083,
+          "t": 0.582083,
+          "frame": 35,
+          "frame_abs": 163,
+          "fn": "_fireball_v11",
+          "point": "projectile_contact",
+          "is_reference": false,
+          "number_minus_this_us": 20796,
+          "hp_minus_this_us": 21754
+        },
+        {
+          "t_us": 610129,
+          "t": 0.610129,
+          "frame": 36,
+          "frame_abs": 164,
+          "fn": "_fireball_v11",
+          "point": "impact_burst_start",
+          "is_reference": false,
+          "number_minus_this_us": -7250,
+          "hp_minus_this_us": -6292
+        }
+      ],
+      "on_impact": {
+        "t_us": 598869,
+        "t": 0.598869,
+        "frame": 36,
+        "frame_abs": 164
+      },
+      "aux_texts": [
+        {
+          "t_us": 603762,
+          "t": 0.603762,
+          "frame": 36,
+          "frame_abs": 164,
+          "text": "방어 -8"
+        },
+        {
+          "t_us": 604781,
+          "t": 0.604781,
+          "frame": 36,
+          "frame_abs": 164,
+          "text": "화상"
+        }
+      ],
+      "number": {
+        "t_us": 602879,
+        "t": 0.602879,
+        "frame": 36,
+        "frame_abs": 164,
+        "kind": "enemy_damage",
+        "target": "enemy",
+        "text": "-12"
+      },
+      "hp": {
+        "t_us": 603837,
+        "t": 0.603837,
+        "frame": 36,
+        "frame_abs": 164,
+        "target": "enemy",
+        "source": "HP 라벨 표시값 변경 (battle_screen._set_bar)",
+        "hp_before": 300,
+        "hp_after": 288,
+        "label_before": "300 / 300",
+        "label_after": "288 / 300",
+        "bar_changed_in_same_call": true
+      },
+      "gap_number_minus_vfx_us": 37442,
+      "gap_hp_minus_vfx_us": 38400,
+      "gap_on_impact_minus_vfx_us": 33432,
+      "gap_number_minus_vfx": 0.037442,
+      "gap_hp_minus_vfx": 0.0384,
+      "gap_on_impact_minus_vfx": 0.033432,
+      "gap_number_minus_vfx_frames": 2,
+      "gap_hp_minus_vfx_frames": 2
+    },
+    {
+      "id": "flare",
+      "type": "card",
+      "name": "화염 폭발",
+      "errors": [],
+      "fixture": {
+        "enemy": "lava_golem",
+        "tier": "boss",
+        "enemy_hp_start": 300,
+        "enemy_armor": 8,
+        "player_hp_start": 70,
+        "player_max_hp": 120,
+        "hand": [
+          "flare",
+          "fireball",
+          "wave",
+          "erosion",
+          "gust",
+          "blade"
+        ],
+        "picks": [
+          0
+        ],
+        "fuses": [],
+        "run_seed": 11,
+        "vfx_seed": 20261209,
+        "shown_player_hp": "70 / 120",
+        "shown_enemy_hp": "300 / 300"
+      },
+      "effect": "damage",
+      "engine": {
+        "damage": 16,
+        "heal": 0,
+        "guard_gain": 0,
+        "enemy_hp_after": 284,
+        "player_hp_after": 70,
+        "weak": false
+      },
+      "origin": {
+        "what": "battle_screen._animate 가 이 행동의 연출을 시작한 순간",
+        "frame_abs": 611,
+        "action_index": 0
+      },
+      "vfx_path": "bespoke",
+      "vfx_dir": "",
+      "vfx_fn": "_flare",
+      "vfx_reference_point": "explosion_start",
+      "vfx": {
+        "t_us": 420025,
+        "t": 0.420025,
+        "frame": 25,
+        "frame_abs": 636,
+        "fn": "_flare",
+        "point": "explosion_start",
+        "is_reference": true,
+        "number_minus_this_us": -2370,
+        "hp_minus_this_us": -1508
+      },
+      "vfx_marks": [
+        {
+          "t_us": 420025,
+          "t": 0.420025,
+          "frame": 25,
+          "frame_abs": 636,
+          "fn": "_flare",
+          "point": "explosion_start",
+          "is_reference": true,
+          "number_minus_this_us": -2370,
+          "hp_minus_this_us": -1508
+        }
+      ],
+      "on_impact": {
+        "t_us": 416667,
+        "t": 0.416667,
+        "frame": 25,
+        "frame_abs": 636
+      },
+      "aux_texts": [
+        {
+          "t_us": 418456,
+          "t": 0.418456,
+          "frame": 25,
+          "frame_abs": 636,
+          "text": "방어 -8"
+        },
+        {
+          "t_us": 419134,
+          "t": 0.419134,
+          "frame": 25,
+          "frame_abs": 636,
+          "text": "화상"
+        }
+      ],
+      "number": {
+        "t_us": 417655,
+        "t": 0.417655,
+        "frame": 25,
+        "frame_abs": 636,
+        "kind": "enemy_damage",
+        "target": "enemy",
+        "text": "-16"
+      },
+      "hp": {
+        "t_us": 418517,
+        "t": 0.418517,
+        "frame": 25,
+        "frame_abs": 636,
+        "target": "enemy",
+        "source": "HP 라벨 표시값 변경 (battle_screen._set_bar)",
+        "hp_before": 300,
+        "hp_after": 284,
+        "label_before": "300 / 300",
+        "label_after": "284 / 300",
+        "bar_changed_in_same_call": true
+      },
+      "gap_number_minus_vfx_us": -2370,
+      "gap_hp_minus_vfx_us": -1508,
+      "gap_on_impact_minus_vfx_us": -3358,
+      "gap_number_minus_vfx": -0.00237,
+      "gap_hp_minus_vfx": -0.001508,
+      "gap_on_impact_minus_vfx": -0.003358,
+      "gap_number_minus_vfx_frames": 0,
+      "gap_hp_minus_vfx_frames": 0
+    },
+    {
+      "id": "wave",
+      "type": "card",
+      "name": "물의 파동",
+      "errors": [],
+      "fixture": {
+        "enemy": "lava_golem",
+        "tier": "boss",
+        "enemy_hp_start": 300,
+        "enemy_armor": 8,
+        "player_hp_start": 70,
+        "player_max_hp": 120,
+        "hand": [
+          "wave",
+          "fireball",
+          "flare",
+          "erosion",
+          "gust",
+          "blade"
+        ],
+        "picks": [
+          0
+        ],
+        "fuses": [],
+        "run_seed": 11,
+        "vfx_seed": 20261209,
+        "shown_player_hp": "70 / 120",
+        "shown_enemy_hp": "300 / 300"
+      },
+      "effect": "damage",
+      "engine": {
+        "damage": 10,
+        "heal": 0,
+        "guard_gain": 0,
+        "enemy_hp_after": 290,
+        "player_hp_after": 70,
+        "weak": false
+      },
+      "origin": {
+        "what": "battle_screen._animate 가 이 행동의 연출을 시작한 순간",
+        "frame_abs": 1073,
+        "action_index": 0
+      },
+      "vfx_path": "bespoke",
+      "vfx_dir": "",
+      "vfx_fn": "_wave",
+      "vfx_reference_point": "first_wave_contact",
+      "vfx": {
+        "t_us": 466583,
+        "t": 0.466583,
+        "frame": 28,
+        "frame_abs": 1101,
+        "fn": "_wave",
+        "point": "first_wave_contact",
+        "is_reference": true,
+        "number_minus_this_us": 115549,
+        "hp_minus_this_us": 116357
+      },
+      "vfx_marks": [
+        {
+          "t_us": 466583,
+          "t": 0.466583,
+          "frame": 28,
+          "frame_abs": 1101,
+          "fn": "_wave",
+          "point": "first_wave_contact",
+          "is_reference": true,
+          "number_minus_this_us": 115549,
+          "hp_minus_this_us": 116357
+        },
+        {
+          "t_us": 583043,
+          "t": 0.583043,
+          "frame": 35,
+          "frame_abs": 1108,
+          "fn": "_wave",
+          "point": "splash_start",
+          "is_reference": false,
+          "number_minus_this_us": -911,
+          "hp_minus_this_us": -103
+        }
+      ],
+      "on_impact": {
+        "t_us": 581418,
+        "t": 0.581418,
+        "frame": 35,
+        "frame_abs": 1108
+      },
+      "aux_texts": [
+        {
+          "t_us": 582876,
+          "t": 0.582876,
+          "frame": 35,
+          "frame_abs": 1108,
+          "text": "방어 -8"
+        }
+      ],
+      "number": {
+        "t_us": 582132,
+        "t": 0.582132,
+        "frame": 35,
+        "frame_abs": 1108,
+        "kind": "enemy_damage",
+        "target": "enemy",
+        "text": "-10"
+      },
+      "hp": {
+        "t_us": 582940,
+        "t": 0.58294,
+        "frame": 35,
+        "frame_abs": 1108,
+        "target": "enemy",
+        "source": "HP 라벨 표시값 변경 (battle_screen._set_bar)",
+        "hp_before": 300,
+        "hp_after": 290,
+        "label_before": "300 / 300",
+        "label_after": "290 / 300",
+        "bar_changed_in_same_call": true
+      },
+      "gap_number_minus_vfx_us": 115549,
+      "gap_hp_minus_vfx_us": 116357,
+      "gap_on_impact_minus_vfx_us": 114835,
+      "gap_number_minus_vfx": 0.115549,
+      "gap_hp_minus_vfx": 0.116357,
+      "gap_on_impact_minus_vfx": 0.114835,
+      "gap_number_minus_vfx_frames": 7,
+      "gap_hp_minus_vfx_frames": 7
+    },
+    {
+      "id": "erosion",
+      "type": "card",
+      "name": "침식",
+      "errors": [],
+      "fixture": {
+        "enemy": "lava_golem",
+        "tier": "boss",
+        "enemy_hp_start": 300,
+        "enemy_armor": 8,
+        "player_hp_start": 70,
+        "player_max_hp": 120,
+        "hand": [
+          "erosion",
+          "fireball",
+          "flare",
+          "wave",
+          "gust",
+          "blade"
+        ],
+        "picks": [
+          0
+        ],
+        "fuses": [],
+        "run_seed": 11,
+        "vfx_seed": 20261209,
+        "shown_player_hp": "70 / 120",
+        "shown_enemy_hp": "300 / 300"
+      },
+      "effect": "expose",
+      "engine": {
+        "damage": 0,
+        "heal": 0,
+        "guard_gain": 0,
+        "enemy_hp_after": 300,
+        "player_hp_after": 70,
+        "weak": false
+      },
+      "origin": {
+        "what": "battle_screen._animate 가 이 행동의 연출을 시작한 순간",
+        "frame_abs": 1513,
+        "action_index": 0
+      },
+      "vfx_path": "bespoke",
+      "vfx_dir": "",
+      "vfx_fn": "_erosion",
+      "vfx_reference_point": "splash_start",
+      "vfx": {
+        "t_us": 507213,
+        "t": 0.507213,
+        "frame": 30,
+        "frame_abs": 1543,
+        "fn": "_erosion",
+        "point": "splash_start",
+        "is_reference": true,
+        "number_minus_this_us": null,
+        "hp_minus_this_us": null
+      },
+      "vfx_marks": [
+        {
+          "t_us": 169511,
+          "t": 0.169511,
+          "frame": 10,
+          "frame_abs": 1523,
+          "fn": "_erosion",
+          "point": "water_flow_start",
+          "is_reference": false,
+          "number_minus_this_us": null,
+          "hp_minus_this_us": null
+        },
+        {
+          "t_us": 507213,
+          "t": 0.507213,
+          "frame": 30,
+          "frame_abs": 1543,
+          "fn": "_erosion",
+          "point": "splash_start",
+          "is_reference": true,
+          "number_minus_this_us": null,
+          "hp_minus_this_us": null
+        }
+      ],
+      "on_impact": {
+        "t_us": 499570,
+        "t": 0.49957,
+        "frame": 30,
+        "frame_abs": 1543
+      },
+      "aux_texts": [
+        {
+          "t_us": 501293,
+          "t": 0.501293,
+          "frame": 30,
+          "frame_abs": 1543,
+          "text": "노출 6"
+        }
+      ],
+      "number": null,
+      "hp": null,
+      "number_null_reason": "상태 부여(expose)만 있는 마법: 피해·회복 숫자가 뜨지 않는다 (다른 글자는 aux_texts 에 기록)",
+      "hp_null_reason": "상태 부여(expose)만 있는 마법: 아군·적 HP 표시값이 바뀌지 않는다",
+      "gap_number_minus_vfx_us": null,
+      "gap_hp_minus_vfx_us": null,
+      "gap_on_impact_minus_vfx_us": -7643,
+      "gap_number_minus_vfx": null,
+      "gap_hp_minus_vfx": null,
+      "gap_on_impact_minus_vfx": -0.007643,
+      "gap_number_minus_vfx_frames": null,
+      "gap_hp_minus_vfx_frames": null
+    },
+    {
+      "id": "gust",
+      "type": "card",
+      "name": "돌풍",
+      "errors": [],
+      "fixture": {
+        "enemy": "lava_golem",
+        "tier": "boss",
+        "enemy_hp_start": 300,
+        "enemy_armor": 8,
+        "player_hp_start": 70,
+        "player_max_hp": 120,
+        "hand": [
+          "gust",
+          "fireball",
+          "flare",
+          "wave",
+          "erosion",
+          "blade"
+        ],
+        "picks": [
+          0
+        ],
+        "fuses": [],
+        "run_seed": 11,
+        "vfx_seed": 20261209,
+        "shown_player_hp": "70 / 120",
+        "shown_enemy_hp": "300 / 300"
+      },
+      "effect": "damage",
+      "engine": {
+        "damage": 12,
+        "heal": 0,
+        "guard_gain": 0,
+        "enemy_hp_after": 288,
+        "player_hp_after": 70,
+        "weak": true
+      },
+      "origin": {
+        "what": "battle_screen._animate 가 이 행동의 연출을 시작한 순간",
+        "frame_abs": 1949,
+        "action_index": 0
+      },
+      "vfx_path": "bespoke",
+      "vfx_dir": "",
+      "vfx_fn": "_gust",
+      "vfx_reference_point": "gust_front_contact",
+      "vfx": {
+        "t_us": 532501,
+        "t": 0.532501,
+        "frame": 32,
+        "frame_abs": 1981,
+        "fn": "_gust",
+        "point": "gust_front_contact",
+        "is_reference": true,
+        "number_minus_this_us": 17328,
+        "hp_minus_this_us": 21792
+      },
+      "vfx_marks": [
+        {
+          "t_us": 532501,
+          "t": 0.532501,
+          "frame": 32,
+          "frame_abs": 1981,
+          "fn": "_gust",
+          "point": "gust_front_contact",
+          "is_reference": true,
+          "number_minus_this_us": 17328,
+          "hp_minus_this_us": 21792
+        }
+      ],
+      "on_impact": {
+        "t_us": 549154,
+        "t": 0.549154,
+        "frame": 33,
+        "frame_abs": 1982
+      },
+      "aux_texts": [
+        {
+          "t_us": 553505,
+          "t": 0.553505,
+          "frame": 33,
+          "frame_abs": 1982,
+          "text": "약점!"
+        },
+        {
+          "t_us": 554224,
+          "t": 0.554224,
+          "frame": 33,
+          "frame_abs": 1982,
+          "text": "방어 -8"
+        },
+        {
+          "t_us": 555186,
+          "t": 0.555186,
+          "frame": 33,
+          "frame_abs": 1982,
+          "text": "방해"
+        }
+      ],
+      "number": {
+        "t_us": 549829,
+        "t": 0.549829,
+        "frame": 33,
+        "frame_abs": 1982,
+        "kind": "enemy_damage",
+        "target": "enemy",
+        "text": "-12"
+      },
+      "hp": {
+        "t_us": 554293,
+        "t": 0.554293,
+        "frame": 33,
+        "frame_abs": 1982,
+        "target": "enemy",
+        "source": "HP 라벨 표시값 변경 (battle_screen._set_bar)",
+        "hp_before": 300,
+        "hp_after": 288,
+        "label_before": "300 / 300",
+        "label_after": "288 / 300",
+        "bar_changed_in_same_call": true
+      },
+      "gap_number_minus_vfx_us": 17328,
+      "gap_hp_minus_vfx_us": 21792,
+      "gap_on_impact_minus_vfx_us": 16653,
+      "gap_number_minus_vfx": 0.017328,
+      "gap_hp_minus_vfx": 0.021792,
+      "gap_on_impact_minus_vfx": 0.016653,
+      "gap_number_minus_vfx_frames": 1,
+      "gap_hp_minus_vfx_frames": 1
+    },
+    {
+      "id": "blade",
+      "type": "card",
+      "name": "폭풍 칼날",
+      "errors": [],
+      "fixture": {
+        "enemy": "lava_golem",
+        "tier": "boss",
+        "enemy_hp_start": 300,
+        "enemy_armor": 8,
+        "player_hp_start": 70,
+        "player_max_hp": 120,
+        "hand": [
+          "blade",
+          "fireball",
+          "flare",
+          "wave",
+          "erosion",
+          "gust"
+        ],
+        "picks": [
+          0
+        ],
+        "fuses": [],
+        "run_seed": 11,
+        "vfx_seed": 20261209,
+        "shown_player_hp": "70 / 120",
+        "shown_enemy_hp": "300 / 300"
+      },
+      "effect": "damage",
+      "engine": {
+        "damage": 20,
+        "heal": 0,
+        "guard_gain": 0,
+        "enemy_hp_after": 280,
+        "player_hp_after": 70,
+        "weak": true
+      },
+      "origin": {
+        "what": "battle_screen._animate 가 이 행동의 연출을 시작한 순간",
+        "frame_abs": 2387,
+        "action_index": 0
+      },
+      "vfx_path": "generic",
+      "vfx_dir": "res://assets/renewal/fx/blade",
+      "vfx_fn": "_staged_generic",
+      "vfx_reference_point": "projectile_contact",
+      "vfx": {
+        "t_us": 448501,
+        "t": 0.448501,
+        "frame": 26,
+        "frame_abs": 2413,
+        "fn": "_staged_generic",
+        "point": "projectile_contact",
+        "is_reference": true,
+        "number_minus_this_us": 16971,
+        "hp_minus_this_us": 17832
+      },
+      "vfx_marks": [
+        {
+          "t_us": 448501,
+          "t": 0.448501,
+          "frame": 26,
+          "frame_abs": 2413,
+          "fn": "_staged_generic",
+          "point": "projectile_contact",
+          "is_reference": true,
+          "number_minus_this_us": 16971,
+          "hp_minus_this_us": 17832
+        },
+        {
+          "t_us": 464948,
+          "t": 0.464948,
+          "frame": 27,
+          "frame_abs": 2414,
+          "fn": "_staged_generic",
+          "point": "damage_event_burst_start",
+          "is_reference": false,
+          "number_minus_this_us": 524,
+          "hp_minus_this_us": 1385
+        }
+      ],
+      "on_impact": {
+        "t_us": 464958,
+        "t": 0.464958,
+        "frame": 27,
+        "frame_abs": 2414
+      },
+      "aux_texts": [
+        {
+          "t_us": 466024,
+          "t": 0.466024,
+          "frame": 27,
+          "frame_abs": 2414,
+          "text": "약점!"
+        },
+        {
+          "t_us": 466287,
+          "t": 0.466287,
+          "frame": 27,
+          "frame_abs": 2414,
+          "text": "방어 -8"
+        },
+        {
+          "t_us": 466565,
+          "t": 0.466565,
+          "frame": 27,
+          "frame_abs": 2414,
+          "text": "방해"
+        }
+      ],
+      "number": {
+        "t_us": 465472,
+        "t": 0.465472,
+        "frame": 27,
+        "frame_abs": 2414,
+        "kind": "enemy_damage",
+        "target": "enemy",
+        "text": "-20"
+      },
+      "hp": {
+        "t_us": 466333,
+        "t": 0.466333,
+        "frame": 27,
+        "frame_abs": 2414,
+        "target": "enemy",
+        "source": "HP 라벨 표시값 변경 (battle_screen._set_bar)",
+        "hp_before": 300,
+        "hp_after": 280,
+        "label_before": "300 / 300",
+        "label_after": "280 / 300",
+        "bar_changed_in_same_call": true
+      },
+      "gap_number_minus_vfx_us": 16971,
+      "gap_hp_minus_vfx_us": 17832,
+      "gap_on_impact_minus_vfx_us": 16457,
+      "gap_number_minus_vfx": 0.016971,
+      "gap_hp_minus_vfx": 0.017832,
+      "gap_on_impact_minus_vfx": 0.016457,
+      "gap_number_minus_vfx_frames": 1,
+      "gap_hp_minus_vfx_frames": 1
+    },
+    {
+      "id": "wall",
+      "type": "card",
+      "name": "대지 방벽",
+      "errors": [],
+      "fixture": {
+        "enemy": "lava_golem",
+        "tier": "boss",
+        "enemy_hp_start": 300,
+        "enemy_armor": 8,
+        "player_hp_start": 70,
+        "player_max_hp": 120,
+        "hand": [
+          "wall",
+          "fireball",
+          "flare",
+          "wave",
+          "erosion",
+          "gust"
+        ],
+        "picks": [
+          0
+        ],
+        "fuses": [],
+        "run_seed": 11,
+        "vfx_seed": 20261209,
+        "shown_player_hp": "70 / 120",
+        "shown_enemy_hp": "300 / 300"
+      },
+      "effect": "guard",
+      "engine": {
+        "damage": 0,
+        "heal": 0,
+        "guard_gain": 26,
+        "enemy_hp_after": 300,
+        "player_hp_after": 70,
+        "weak": false
+      },
+      "origin": {
+        "what": "battle_screen._animate 가 이 행동의 연출을 시작한 순간",
+        "frame_abs": 2835,
+        "action_index": 0
+      },
+      "vfx_path": "bespoke",
+      "vfx_dir": "",
+      "vfx_fn": "_wall_v11",
+      "vfx_reference_point": "wall_risen",
+      "vfx": {
+        "t_us": 351331,
+        "t": 0.351331,
+        "frame": 21,
+        "frame_abs": 2856,
+        "fn": "_wall_v11",
+        "point": "wall_risen",
+        "is_reference": true,
+        "number_minus_this_us": null,
+        "hp_minus_this_us": null
+      },
+      "vfx_marks": [
+        {
+          "t_us": 204550,
+          "t": 0.20455,
+          "frame": 12,
+          "frame_abs": 2847,
+          "fn": "_wall_v11",
+          "point": "wall_rise_start",
+          "is_reference": false,
+          "number_minus_this_us": null,
+          "hp_minus_this_us": null
+        },
+        {
+          "t_us": 351331,
+          "t": 0.351331,
+          "frame": 21,
+          "frame_abs": 2856,
+          "fn": "_wall_v11",
+          "point": "wall_risen",
+          "is_reference": true,
+          "number_minus_this_us": null,
+          "hp_minus_this_us": null
+        }
+      ],
+      "on_impact": {
+        "t_us": 384324,
+        "t": 0.384324,
+        "frame": 23,
+        "frame_abs": 2858
+      },
+      "aux_texts": [
+        {
+          "t_us": 388169,
+          "t": 0.388169,
+          "frame": 23,
+          "frame_abs": 2858,
+          "text": "방어 +26"
+        }
+      ],
+      "number": null,
+      "hp": null,
+      "number_null_reason": "방어 효과만 있는 마법: 피해·회복 숫자가 뜨지 않는다 (다른 글자는 aux_texts 에 기록)",
+      "hp_null_reason": "방어 효과만 있는 마법: 아군·적 HP 표시값이 바뀌지 않는다",
+      "gap_number_minus_vfx_us": null,
+      "gap_hp_minus_vfx_us": null,
+      "gap_on_impact_minus_vfx_us": 32993,
+      "gap_number_minus_vfx": null,
+      "gap_hp_minus_vfx": null,
+      "gap_on_impact_minus_vfx": 0.032993,
+      "gap_number_minus_vfx_frames": null,
+      "gap_hp_minus_vfx_frames": null
+    },
+    {
+      "id": "rock",
+      "type": "card",
+      "name": "바위 충격",
+      "errors": [],
+      "fixture": {
+        "enemy": "lava_golem",
+        "tier": "boss",
+        "enemy_hp_start": 300,
+        "enemy_armor": 8,
+        "player_hp_start": 70,
+        "player_max_hp": 120,
+        "hand": [
+          "rock",
+          "fireball",
+          "flare",
+          "wave",
+          "erosion",
+          "gust"
+        ],
+        "picks": [
+          0
+        ],
+        "fuses": [],
+        "run_seed": 11,
+        "vfx_seed": 20261209,
+        "shown_player_hp": "70 / 120",
+        "shown_enemy_hp": "300 / 300"
+      },
+      "effect": "damage",
+      "engine": {
+        "damage": 14,
+        "heal": 0,
+        "guard_gain": 0,
+        "enemy_hp_after": 286,
+        "player_hp_after": 70,
+        "weak": false
+      },
+      "origin": {
+        "what": "battle_screen._animate 가 이 행동의 연출을 시작한 순간",
+        "frame_abs": 3286,
+        "action_index": 0
+      },
+      "vfx_path": "bespoke",
+      "vfx_dir": "",
+      "vfx_fn": "_rock",
+      "vfx_reference_point": "first_rock_full_height",
+      "vfx": {
+        "t_us": 501207,
+        "t": 0.501207,
+        "frame": 30,
+        "frame_abs": 3316,
+        "fn": "_rock",
+        "point": "first_rock_full_height",
+        "is_reference": true,
+        "number_minus_this_us": -1366,
+        "hp_minus_this_us": -757
+      },
+      "vfx_marks": [
+        {
+          "t_us": 382797,
+          "t": 0.382797,
+          "frame": 23,
+          "frame_abs": 3309,
+          "fn": "_rock",
+          "point": "rocks_emerge_start",
+          "is_reference": false,
+          "number_minus_this_us": 117044,
+          "hp_minus_this_us": 117653
+        },
+        {
+          "t_us": 500938,
+          "t": 0.500938,
+          "frame": 30,
+          "frame_abs": 3316,
+          "fn": "_rock",
+          "point": "impact_burst_start",
+          "is_reference": false,
+          "number_minus_this_us": -1097,
+          "hp_minus_this_us": -488
+        },
+        {
+          "t_us": 501207,
+          "t": 0.501207,
+          "frame": 30,
+          "frame_abs": 3316,
+          "fn": "_rock",
+          "point": "first_rock_full_height",
+          "is_reference": true,
+          "number_minus_this_us": -1366,
+          "hp_minus_this_us": -757
+        }
+      ],
+      "on_impact": {
+        "t_us": 499333,
+        "t": 0.499333,
+        "frame": 30,
+        "frame_abs": 3316
+      },
+      "aux_texts": [
+        {
+          "t_us": 500407,
+          "t": 0.500407,
+          "frame": 30,
+          "frame_abs": 3316,
+          "text": "방어 -8"
+        },
+        {
+          "t_us": 500891,
+          "t": 0.500891,
+          "frame": 30,
+          "frame_abs": 3316,
+          "text": "방어 +4"
+        }
+      ],
+      "number": {
+        "t_us": 499841,
+        "t": 0.499841,
+        "frame": 30,
+        "frame_abs": 3316,
+        "kind": "enemy_damage",
+        "target": "enemy",
+        "text": "-14"
+      },
+      "hp": {
+        "t_us": 500450,
+        "t": 0.50045,
+        "frame": 30,
+        "frame_abs": 3316,
+        "target": "enemy",
+        "source": "HP 라벨 표시값 변경 (battle_screen._set_bar)",
+        "hp_before": 300,
+        "hp_after": 286,
+        "label_before": "300 / 300",
+        "label_after": "286 / 300",
+        "bar_changed_in_same_call": true
+      },
+      "gap_number_minus_vfx_us": -1366,
+      "gap_hp_minus_vfx_us": -757,
+      "gap_on_impact_minus_vfx_us": -1874,
+      "gap_number_minus_vfx": -0.001366,
+      "gap_hp_minus_vfx": -0.000757,
+      "gap_on_impact_minus_vfx": -0.001874,
+      "gap_number_minus_vfx_frames": 0,
+      "gap_hp_minus_vfx_frames": 0
+    },
+    {
+      "id": "heal",
+      "type": "card",
+      "name": "빛의 회복",
+      "errors": [],
+      "fixture": {
+        "enemy": "lava_golem",
+        "tier": "boss",
+        "enemy_hp_start": 300,
+        "enemy_armor": 8,
+        "player_hp_start": 70,
+        "player_max_hp": 120,
+        "hand": [
+          "heal",
+          "fireball",
+          "flare",
+          "wave",
+          "erosion",
+          "gust"
+        ],
+        "picks": [
+          0
+        ],
+        "fuses": [],
+        "run_seed": 11,
+        "vfx_seed": 20261209,
+        "shown_player_hp": "70 / 120",
+        "shown_enemy_hp": "300 / 300"
+      },
+      "effect": "heal",
+      "engine": {
+        "damage": 0,
+        "heal": 16,
+        "guard_gain": 0,
+        "enemy_hp_after": 300,
+        "player_hp_after": 86,
+        "weak": false
+      },
+      "origin": {
+        "what": "battle_screen._animate 가 이 행동의 연출을 시작한 순간",
+        "frame_abs": 3726,
+        "action_index": 0
+      },
+      "vfx_path": "bespoke",
+      "vfx_dir": "",
+      "vfx_fn": "_heal_v11",
+      "vfx_reference_point": "heal_burst_start",
+      "vfx": {
+        "t_us": 551200,
+        "t": 0.5512,
+        "frame": 33,
+        "frame_abs": 3759,
+        "fn": "_heal_v11",
+        "point": "heal_burst_start",
+        "is_reference": true,
+        "number_minus_this_us": -140,
+        "hp_minus_this_us": -53
+      },
+      "vfx_marks": [
+        {
+          "t_us": 497,
+          "t": 0.000497,
+          "frame": 0,
+          "frame_abs": 3726,
+          "fn": "_heal_v11",
+          "point": "beam_start",
+          "is_reference": false,
+          "number_minus_this_us": 550563,
+          "hp_minus_this_us": 550650
+        },
+        {
+          "t_us": 319211,
+          "t": 0.319211,
+          "frame": 19,
+          "frame_abs": 3745,
+          "fn": "_heal_v11",
+          "point": "helix_start",
+          "is_reference": false,
+          "number_minus_this_us": 231849,
+          "hp_minus_this_us": 231936
+        },
+        {
+          "t_us": 551200,
+          "t": 0.5512,
+          "frame": 33,
+          "frame_abs": 3759,
+          "fn": "_heal_v11",
+          "point": "heal_burst_start",
+          "is_reference": true,
+          "number_minus_this_us": -140,
+          "hp_minus_this_us": -53
+        }
+      ],
+      "on_impact": {
+        "t_us": 549711,
+        "t": 0.549711,
+        "frame": 33,
+        "frame_abs": 3759
+      },
+      "aux_texts": [],
+      "number": {
+        "t_us": 551060,
+        "t": 0.55106,
+        "frame": 33,
+        "frame_abs": 3759,
+        "kind": "player_heal",
+        "target": "player",
+        "text": "회복 +16"
+      },
+      "hp": {
+        "t_us": 551147,
+        "t": 0.551147,
+        "frame": 33,
+        "frame_abs": 3759,
+        "target": "player",
+        "source": "HP 라벨 표시값 변경 (battle_screen._set_bar)",
+        "hp_before": 70,
+        "hp_after": 86,
+        "label_before": "70 / 120",
+        "label_after": "86 / 120",
+        "bar_changed_in_same_call": false
+      },
+      "gap_number_minus_vfx_us": -140,
+      "gap_hp_minus_vfx_us": -53,
+      "gap_on_impact_minus_vfx_us": -1489,
+      "gap_number_minus_vfx": -0.00014,
+      "gap_hp_minus_vfx": -0.000053,
+      "gap_on_impact_minus_vfx": -0.001489,
+      "gap_number_minus_vfx_frames": 0,
+      "gap_hp_minus_vfx_frames": 0
+    },
+    {
+      "id": "purify",
+      "type": "card",
+      "name": "정화",
+      "errors": [],
+      "fixture": {
+        "enemy": "lava_golem",
+        "tier": "boss",
+        "enemy_hp_start": 300,
+        "enemy_armor": 8,
+        "player_hp_start": 70,
+        "player_max_hp": 120,
+        "hand": [
+          "purify",
+          "fireball",
+          "flare",
+          "wave",
+          "erosion",
+          "gust"
+        ],
+        "picks": [
+          0
+        ],
+        "fuses": [],
+        "run_seed": 11,
+        "vfx_seed": 20261209,
+        "shown_player_hp": "70 / 120",
+        "shown_enemy_hp": "300 / 300"
+      },
+      "effect": "damage",
+      "engine": {
+        "damage": 6,
+        "heal": 0,
+        "guard_gain": 0,
+        "enemy_hp_after": 294,
+        "player_hp_after": 70,
+        "weak": false
+      },
+      "origin": {
+        "what": "battle_screen._animate 가 이 행동의 연출을 시작한 순간",
+        "frame_abs": 4176,
+        "action_index": 0
+      },
+      "vfx_path": "bespoke",
+      "vfx_dir": "",
+      "vfx_fn": "_purify",
+      "vfx_reference_point": "target_pillar_start",
+      "vfx": {
+        "t_us": 486012,
+        "t": 0.486012,
+        "frame": 29,
+        "frame_abs": 4205,
+        "fn": "_purify",
+        "point": "target_pillar_start",
+        "is_reference": true,
+        "number_minus_this_us": -1000,
+        "hp_minus_this_us": -104
+      },
+      "vfx_marks": [
+        {
+          "t_us": 486012,
+          "t": 0.486012,
+          "frame": 29,
+          "frame_abs": 4205,
+          "fn": "_purify",
+          "point": "target_pillar_start",
+          "is_reference": true,
+          "number_minus_this_us": -1000,
+          "hp_minus_this_us": -104
+        }
+      ],
+      "on_impact": {
+        "t_us": 484349,
+        "t": 0.484349,
+        "frame": 29,
+        "frame_abs": 4205
+      },
+      "aux_texts": [
+        {
+          "t_us": 485836,
+          "t": 0.485836,
+          "frame": 29,
+          "frame_abs": 4205,
+          "text": "방어 -8"
+        }
+      ],
+      "number": {
+        "t_us": 485012,
+        "t": 0.485012,
+        "frame": 29,
+        "frame_abs": 4205,
+        "kind": "enemy_damage",
+        "target": "enemy",
+        "text": "-6"
+      },
+      "hp": {
+        "t_us": 485908,
+        "t": 0.485908,
+        "frame": 29,
+        "frame_abs": 4205,
+        "target": "enemy",
+        "source": "HP 라벨 표시값 변경 (battle_screen._set_bar)",
+        "hp_before": 300,
+        "hp_after": 294,
+        "label_before": "300 / 300",
+        "label_after": "294 / 300",
+        "bar_changed_in_same_call": true
+      },
+      "gap_number_minus_vfx_us": -1000,
+      "gap_hp_minus_vfx_us": -104,
+      "gap_on_impact_minus_vfx_us": -1663,
+      "gap_number_minus_vfx": -0.001,
+      "gap_hp_minus_vfx": -0.000104,
+      "gap_on_impact_minus_vfx": -0.001663,
+      "gap_number_minus_vfx_frames": 0,
+      "gap_hp_minus_vfx_frames": 0
+    },
+    {
+      "id": "mark",
+      "type": "card",
+      "name": "암흑 표식",
+      "errors": [],
+      "fixture": {
+        "enemy": "lava_golem",
+        "tier": "boss",
+        "enemy_hp_start": 300,
+        "enemy_armor": 8,
+        "player_hp_start": 70,
+        "player_max_hp": 120,
+        "hand": [
+          "mark",
+          "fireball",
+          "flare",
+          "wave",
+          "erosion",
+          "gust"
+        ],
+        "picks": [
+          0
+        ],
+        "fuses": [],
+        "run_seed": 11,
+        "vfx_seed": 20261209,
+        "shown_player_hp": "70 / 120",
+        "shown_enemy_hp": "300 / 300"
+      },
+      "effect": "expose",
+      "engine": {
+        "damage": 0,
+        "heal": 0,
+        "guard_gain": 0,
+        "enemy_hp_after": 300,
+        "player_hp_after": 70,
+        "weak": false
+      },
+      "origin": {
+        "what": "battle_screen._animate 가 이 행동의 연출을 시작한 순간",
+        "frame_abs": 4613,
+        "action_index": 0
+      },
+      "vfx_path": "bespoke",
+      "vfx_dir": "",
+      "vfx_fn": "_mark",
+      "vfx_reference_point": "seal_burst_start",
+      "vfx": {
+        "t_us": 441489,
+        "t": 0.441489,
+        "frame": 26,
+        "frame_abs": 4639,
+        "fn": "_mark",
+        "point": "seal_burst_start",
+        "is_reference": true,
+        "number_minus_this_us": null,
+        "hp_minus_this_us": null
+      },
+      "vfx_marks": [
+        {
+          "t_us": 168279,
+          "t": 0.168279,
+          "frame": 10,
+          "frame_abs": 4623,
+          "fn": "_mark",
+          "point": "sigil_start",
+          "is_reference": false,
+          "number_minus_this_us": null,
+          "hp_minus_this_us": null
+        },
+        {
+          "t_us": 441489,
+          "t": 0.441489,
+          "frame": 26,
+          "frame_abs": 4639,
+          "fn": "_mark",
+          "point": "seal_burst_start",
+          "is_reference": true,
+          "number_minus_this_us": null,
+          "hp_minus_this_us": null
+        }
+      ],
+      "on_impact": {
+        "t_us": 432866,
+        "t": 0.432866,
+        "frame": 26,
+        "frame_abs": 4639
+      },
+      "aux_texts": [
+        {
+          "t_us": 434132,
+          "t": 0.434132,
+          "frame": 26,
+          "frame_abs": 4639,
+          "text": "노출 8"
+        },
+        {
+          "t_us": 435154,
+          "t": 0.435154,
+          "frame": 26,
+          "frame_abs": 4639,
+          "text": "저주"
+        }
+      ],
+      "number": null,
+      "hp": null,
+      "number_null_reason": "상태 부여(expose)만 있는 마법: 피해·회복 숫자가 뜨지 않는다 (다른 글자는 aux_texts 에 기록)",
+      "hp_null_reason": "상태 부여(expose)만 있는 마법: 아군·적 HP 표시값이 바뀌지 않는다",
+      "gap_number_minus_vfx_us": null,
+      "gap_hp_minus_vfx_us": null,
+      "gap_on_impact_minus_vfx_us": -8623,
+      "gap_number_minus_vfx": null,
+      "gap_hp_minus_vfx": null,
+      "gap_on_impact_minus_vfx": -0.008623,
+      "gap_number_minus_vfx_frames": null,
+      "gap_hp_minus_vfx_frames": null
+    },
+    {
+      "id": "bolt",
+      "type": "card",
+      "name": "그림자 탄환",
+      "errors": [],
+      "fixture": {
+        "enemy": "lava_golem",
+        "tier": "boss",
+        "enemy_hp_start": 300,
+        "enemy_armor": 8,
+        "player_hp_start": 70,
+        "player_max_hp": 120,
+        "hand": [
+          "bolt",
+          "fireball",
+          "flare",
+          "wave",
+          "erosion",
+          "gust"
+        ],
+        "picks": [
+          0
+        ],
+        "fuses": [],
+        "run_seed": 11,
+        "vfx_seed": 20261209,
+        "shown_player_hp": "70 / 120",
+        "shown_enemy_hp": "300 / 300"
+      },
+      "effect": "damage",
+      "engine": {
+        "damage": 14,
+        "heal": 0,
+        "guard_gain": 0,
+        "enemy_hp_after": 286,
+        "player_hp_after": 70,
+        "weak": false
+      },
+      "origin": {
+        "what": "battle_screen._animate 가 이 행동의 연출을 시작한 순간",
+        "frame_abs": 5048,
+        "action_index": 0
+      },
+      "vfx_path": "bespoke",
+      "vfx_dir": "",
+      "vfx_fn": "_bolt",
+      "vfx_reference_point": "projectile_contact",
+      "vfx": {
+        "t_us": 463986,
+        "t": 0.463986,
+        "frame": 28,
+        "frame_abs": 5076,
+        "fn": "_bolt",
+        "point": "projectile_contact",
+        "is_reference": true,
+        "number_minus_this_us": 17074,
+        "hp_minus_this_us": 17484
+      },
+      "vfx_marks": [
+        {
+          "t_us": 463986,
+          "t": 0.463986,
+          "frame": 28,
+          "frame_abs": 5076,
+          "fn": "_bolt",
+          "point": "projectile_contact",
+          "is_reference": true,
+          "number_minus_this_us": 17074,
+          "hp_minus_this_us": 17484
+        }
+      ],
+      "on_impact": {
+        "t_us": 480666,
+        "t": 0.480666,
+        "frame": 29,
+        "frame_abs": 5077
+      },
+      "aux_texts": [
+        {
+          "t_us": 481437,
+          "t": 0.481437,
+          "frame": 29,
+          "frame_abs": 5077,
+          "text": "방어 -8"
+        },
+        {
+          "t_us": 481702,
+          "t": 0.481702,
+          "frame": 29,
+          "frame_abs": 5077,
+          "text": "저주"
+        }
+      ],
+      "number": {
+        "t_us": 481060,
+        "t": 0.48106,
+        "frame": 29,
+        "frame_abs": 5077,
+        "kind": "enemy_damage",
+        "target": "enemy",
+        "text": "-14"
+      },
+      "hp": {
+        "t_us": 481470,
+        "t": 0.48147,
+        "frame": 29,
+        "frame_abs": 5077,
+        "target": "enemy",
+        "source": "HP 라벨 표시값 변경 (battle_screen._set_bar)",
+        "hp_before": 300,
+        "hp_after": 286,
+        "label_before": "300 / 300",
+        "label_after": "286 / 300",
+        "bar_changed_in_same_call": true
+      },
+      "gap_number_minus_vfx_us": 17074,
+      "gap_hp_minus_vfx_us": 17484,
+      "gap_on_impact_minus_vfx_us": 16680,
+      "gap_number_minus_vfx": 0.017074,
+      "gap_hp_minus_vfx": 0.017484,
+      "gap_on_impact_minus_vfx": 0.01668,
+      "gap_number_minus_vfx_frames": 1,
+      "gap_hp_minus_vfx_frames": 1
+    },
+    {
+      "id": "fire_wind",
+      "type": "fusion",
+      "name": "화염 폭풍",
+      "errors": [],
+      "fixture": {
+        "enemy": "lava_golem",
+        "tier": "boss",
+        "enemy_hp_start": 300,
+        "enemy_armor": 8,
+        "player_hp_start": 70,
+        "player_max_hp": 120,
+        "hand": [
+          "fireball",
+          "gust",
+          "flare",
+          "wave",
+          "erosion",
+          "blade"
+        ],
+        "picks": [
+          0,
+          1
+        ],
+        "fuses": [
+          0
+        ],
+        "run_seed": 11,
+        "vfx_seed": 20261209,
+        "shown_player_hp": "70 / 120",
+        "shown_enemy_hp": "300 / 300"
+      },
+      "effect": "damage",
+      "engine": {
+        "damage": 38,
+        "heal": 0,
+        "guard_gain": 0,
+        "enemy_hp_after": 262,
+        "player_hp_after": 70,
+        "weak": false
+      },
+      "origin": {
+        "what": "battle_screen._animate 가 이 행동의 연출을 시작한 순간",
+        "frame_abs": 5577,
+        "action_index": 2
+      },
+      "vfx_path": "bespoke",
+      "vfx_dir": "",
+      "vfx_fn": "_firestorm_v11",
+      "vfx_reference_point": "explosion_start",
+      "vfx": {
+        "t_us": 1237486,
+        "t": 1.237486,
+        "frame": 74,
+        "frame_abs": 5651,
+        "fn": "_firestorm_v11",
+        "point": "explosion_start",
+        "is_reference": true,
+        "number_minus_this_us": -2293,
+        "hp_minus_this_us": -1376
+      },
+      "vfx_marks": [
+        {
+          "t_us": 698922,
+          "t": 0.698922,
+          "frame": 42,
+          "frame_abs": 5619,
+          "fn": "_firestorm_v11",
+          "point": "tornado_start",
+          "is_reference": false,
+          "number_minus_this_us": 536271,
+          "hp_minus_this_us": 537188
+        },
+        {
+          "t_us": 1237486,
+          "t": 1.237486,
+          "frame": 74,
+          "frame_abs": 5651,
+          "fn": "_firestorm_v11",
+          "point": "explosion_start",
+          "is_reference": true,
+          "number_minus_this_us": -2293,
+          "hp_minus_this_us": -1376
+        }
+      ],
+      "on_impact": {
+        "t_us": 1232519,
+        "t": 1.232519,
+        "frame": 74,
+        "frame_abs": 5651
+      },
+      "aux_texts": [
+        {
+          "t_us": 1236040,
+          "t": 1.23604,
+          "frame": 74,
+          "frame_abs": 5651,
+          "text": "방어 -8"
+        },
+        {
+          "t_us": 1236732,
+          "t": 1.236732,
+          "frame": 74,
+          "frame_abs": 5651,
+          "text": "화상"
+        }
+      ],
+      "number": {
+        "t_us": 1235193,
+        "t": 1.235193,
+        "frame": 74,
+        "frame_abs": 5651,
+        "kind": "enemy_damage",
+        "target": "enemy",
+        "text": "-38"
+      },
+      "hp": {
+        "t_us": 1236110,
+        "t": 1.23611,
+        "frame": 74,
+        "frame_abs": 5651,
+        "target": "enemy",
+        "source": "HP 라벨 표시값 변경 (battle_screen._set_bar)",
+        "hp_before": 300,
+        "hp_after": 262,
+        "label_before": "300 / 300",
+        "label_after": "262 / 300",
+        "bar_changed_in_same_call": true
+      },
+      "gap_number_minus_vfx_us": -2293,
+      "gap_hp_minus_vfx_us": -1376,
+      "gap_on_impact_minus_vfx_us": -4967,
+      "gap_number_minus_vfx": -0.002293,
+      "gap_hp_minus_vfx": -0.001376,
+      "gap_on_impact_minus_vfx": -0.004967,
+      "gap_number_minus_vfx_frames": 0,
+      "gap_hp_minus_vfx_frames": 0
+    },
+    {
+      "id": "wind_fire",
+      "type": "fusion",
+      "name": "집중 화염",
+      "errors": [],
+      "fixture": {
+        "enemy": "lava_golem",
+        "tier": "boss",
+        "enemy_hp_start": 300,
+        "enemy_armor": 8,
+        "player_hp_start": 70,
+        "player_max_hp": 120,
+        "hand": [
+          "gust",
+          "fireball",
+          "flare",
+          "wave",
+          "erosion",
+          "blade"
+        ],
+        "picks": [
+          0,
+          1
+        ],
+        "fuses": [
+          0
+        ],
+        "run_seed": 11,
+        "vfx_seed": 20261209,
+        "shown_player_hp": "70 / 120",
+        "shown_enemy_hp": "300 / 300"
+      },
+      "effect": "damage",
+      "engine": {
+        "damage": 42,
+        "heal": 0,
+        "guard_gain": 0,
+        "enemy_hp_after": 258,
+        "player_hp_after": 70,
+        "weak": false
+      },
+      "origin": {
+        "what": "battle_screen._animate 가 이 행동의 연출을 시작한 순간",
+        "frame_abs": 6168,
+        "action_index": 2
+      },
+      "vfx_path": "bespoke",
+      "vfx_dir": "",
+      "vfx_fn": "_focused_flame",
+      "vfx_reference_point": "beam_start",
+      "vfx": {
+        "t_us": 717891,
+        "t": 0.717891,
+        "frame": 43,
+        "frame_abs": 6211,
+        "fn": "_focused_flame",
+        "point": "beam_start",
+        "is_reference": true,
+        "number_minus_this_us": 938,
+        "hp_minus_this_us": 1879
+      },
+      "vfx_marks": [
+        {
+          "t_us": 717891,
+          "t": 0.717891,
+          "frame": 43,
+          "frame_abs": 6211,
+          "fn": "_focused_flame",
+          "point": "beam_start",
+          "is_reference": true,
+          "number_minus_this_us": 938,
+          "hp_minus_this_us": 1879
+        }
+      ],
+      "on_impact": {
+        "t_us": 718086,
+        "t": 0.718086,
+        "frame": 43,
+        "frame_abs": 6211
+      },
+      "aux_texts": [
+        {
+          "t_us": 719701,
+          "t": 0.719701,
+          "frame": 43,
+          "frame_abs": 6211,
+          "text": "방어 -8"
+        },
+        {
+          "t_us": 720447,
+          "t": 0.720447,
+          "frame": 43,
+          "frame_abs": 6211,
+          "text": "화상"
+        }
+      ],
+      "number": {
+        "t_us": 718829,
+        "t": 0.718829,
+        "frame": 43,
+        "frame_abs": 6211,
+        "kind": "enemy_damage",
+        "target": "enemy",
+        "text": "-42"
+      },
+      "hp": {
+        "t_us": 719770,
+        "t": 0.71977,
+        "frame": 43,
+        "frame_abs": 6211,
+        "target": "enemy",
+        "source": "HP 라벨 표시값 변경 (battle_screen._set_bar)",
+        "hp_before": 300,
+        "hp_after": 258,
+        "label_before": "300 / 300",
+        "label_after": "258 / 300",
+        "bar_changed_in_same_call": true
+      },
+      "gap_number_minus_vfx_us": 938,
+      "gap_hp_minus_vfx_us": 1879,
+      "gap_on_impact_minus_vfx_us": 195,
+      "gap_number_minus_vfx": 0.000938,
+      "gap_hp_minus_vfx": 0.001879,
+      "gap_on_impact_minus_vfx": 0.000195,
+      "gap_number_minus_vfx_frames": 0,
+      "gap_hp_minus_vfx_frames": 0
+    },
+    {
+      "id": "water_earth",
+      "type": "fusion",
+      "name": "침식 붕괴",
+      "errors": [],
+      "fixture": {
+        "enemy": "lava_golem",
+        "tier": "boss",
+        "enemy_hp_start": 300,
+        "enemy_armor": 8,
+        "player_hp_start": 70,
+        "player_max_hp": 120,
+        "hand": [
+          "wave",
+          "wall",
+          "fireball",
+          "flare",
+          "erosion",
+          "gust"
+        ],
+        "picks": [
+          0,
+          1
+        ],
+        "fuses": [
+          0
+        ],
+        "run_seed": 11,
+        "vfx_seed": 20261209,
+        "shown_player_hp": "70 / 120",
+        "shown_enemy_hp": "300 / 300"
+      },
+      "effect": "expose_damage",
+      "engine": {
+        "damage": 32,
+        "heal": 0,
+        "guard_gain": 0,
+        "enemy_hp_after": 268,
+        "player_hp_after": 70,
+        "weak": false
+      },
+      "origin": {
+        "what": "battle_screen._animate 가 이 행동의 연출을 시작한 순간",
+        "frame_abs": 6734,
+        "action_index": 2
+      },
+      "vfx_path": "bespoke",
+      "vfx_dir": "",
+      "vfx_fn": "_erosion_break",
+      "vfx_reference_point": "first_rock_full_height",
+      "vfx": {
+        "t_us": 899874,
+        "t": 0.899874,
+        "frame": 54,
+        "frame_abs": 6788,
+        "fn": "_erosion_break",
+        "point": "first_rock_full_height",
+        "is_reference": true,
+        "number_minus_this_us": 51729,
+        "hp_minus_this_us": 51796
+      },
+      "vfx_marks": [
+        {
+          "t_us": 404247,
+          "t": 0.404247,
+          "frame": 24,
+          "frame_abs": 6758,
+          "fn": "_erosion_break",
+          "point": "water_seep_start",
+          "is_reference": false,
+          "number_minus_this_us": 547356,
+          "hp_minus_this_us": 547423
+        },
+        {
+          "t_us": 783512,
+          "t": 0.783512,
+          "frame": 47,
+          "frame_abs": 6781,
+          "fn": "_erosion_break",
+          "point": "rocks_emerge_start",
+          "is_reference": false,
+          "number_minus_this_us": 168091,
+          "hp_minus_this_us": 168158
+        },
+        {
+          "t_us": 899874,
+          "t": 0.899874,
+          "frame": 54,
+          "frame_abs": 6788,
+          "fn": "_erosion_break",
+          "point": "first_rock_full_height",
+          "is_reference": true,
+          "number_minus_this_us": 51729,
+          "hp_minus_this_us": 51796
+        },
+        {
+          "t_us": 952638,
+          "t": 0.952638,
+          "frame": 57,
+          "frame_abs": 6791,
+          "fn": "_erosion_break",
+          "point": "impact_burst_start",
+          "is_reference": false,
+          "number_minus_this_us": -1035,
+          "hp_minus_this_us": -968
+        }
+      ],
+      "on_impact": {
+        "t_us": 949516,
+        "t": 0.949516,
+        "frame": 57,
+        "frame_abs": 6791
+      },
+      "aux_texts": [
+        {
+          "t_us": 950656,
+          "t": 0.950656,
+          "frame": 57,
+          "frame_abs": 6791,
+          "text": "노출 8"
+        }
+      ],
+      "number": {
+        "t_us": 951603,
+        "t": 0.951603,
+        "frame": 57,
+        "frame_abs": 6791,
+        "kind": "enemy_damage",
+        "target": "enemy",
+        "text": "-32"
+      },
+      "hp": {
+        "t_us": 951670,
+        "t": 0.95167,
+        "frame": 57,
+        "frame_abs": 6791,
+        "target": "enemy",
+        "source": "HP 라벨 표시값 변경 (battle_screen._set_bar)",
+        "hp_before": 300,
+        "hp_after": 268,
+        "label_before": "300 / 300",
+        "label_after": "268 / 300",
+        "bar_changed_in_same_call": true
+      },
+      "gap_number_minus_vfx_us": 51729,
+      "gap_hp_minus_vfx_us": 51796,
+      "gap_on_impact_minus_vfx_us": 49642,
+      "gap_number_minus_vfx": 0.051729,
+      "gap_hp_minus_vfx": 0.051796,
+      "gap_on_impact_minus_vfx": 0.049642,
+      "gap_number_minus_vfx_frames": 3,
+      "gap_hp_minus_vfx_frames": 3
+    },
+    {
+      "id": "dark_fire",
+      "type": "fusion",
+      "name": "흑염",
+      "errors": [],
+      "fixture": {
+        "enemy": "lava_golem",
+        "tier": "boss",
+        "enemy_hp_start": 300,
+        "enemy_armor": 8,
+        "player_hp_start": 70,
+        "player_max_hp": 120,
+        "hand": [
+          "mark",
+          "fireball",
+          "flare",
+          "wave",
+          "erosion",
+          "gust"
+        ],
+        "picks": [
+          0,
+          1
+        ],
+        "fuses": [
+          0
+        ],
+        "run_seed": 11,
+        "vfx_seed": 20261209,
+        "shown_player_hp": "70 / 120",
+        "shown_enemy_hp": "300 / 300"
+      },
+      "effect": "damage",
+      "engine": {
+        "damage": 40,
+        "heal": 0,
+        "guard_gain": 0,
+        "enemy_hp_after": 260,
+        "player_hp_after": 70,
+        "weak": false
+      },
+      "origin": {
+        "what": "battle_screen._animate 가 이 행동의 연출을 시작한 순간",
+        "frame_abs": 7270,
+        "action_index": 2
+      },
+      "vfx_path": "bespoke",
+      "vfx_dir": "",
+      "vfx_fn": "_black_flame",
+      "vfx_reference_point": "projectile_contact",
+      "vfx": {
+        "t_us": 965999,
+        "t": 0.965999,
+        "frame": 58,
+        "frame_abs": 7328,
+        "fn": "_black_flame",
+        "point": "projectile_contact",
+        "is_reference": true,
+        "number_minus_this_us": 18041,
+        "hp_minus_this_us": 19092
+      },
+      "vfx_marks": [
+        {
+          "t_us": 965999,
+          "t": 0.965999,
+          "frame": 58,
+          "frame_abs": 7328,
+          "fn": "_black_flame",
+          "point": "projectile_contact",
+          "is_reference": true,
+          "number_minus_this_us": 18041,
+          "hp_minus_this_us": 19092
+        }
+      ],
+      "on_impact": {
+        "t_us": 983257,
+        "t": 0.983257,
+        "frame": 59,
+        "frame_abs": 7329
+      },
+      "aux_texts": [
+        {
+          "t_us": 985017,
+          "t": 0.985017,
+          "frame": 59,
+          "frame_abs": 7329,
+          "text": "방어 -8"
+        },
+        {
+          "t_us": 985726,
+          "t": 0.985726,
+          "frame": 59,
+          "frame_abs": 7329,
+          "text": "저주"
+        }
+      ],
+      "number": {
+        "t_us": 984040,
+        "t": 0.98404,
+        "frame": 59,
+        "frame_abs": 7329,
+        "kind": "enemy_damage",
+        "target": "enemy",
+        "text": "-40"
+      },
+      "hp": {
+        "t_us": 985091,
+        "t": 0.985091,
+        "frame": 59,
+        "frame_abs": 7329,
+        "target": "enemy",
+        "source": "HP 라벨 표시값 변경 (battle_screen._set_bar)",
+        "hp_before": 300,
+        "hp_after": 260,
+        "label_before": "300 / 300",
+        "label_after": "260 / 300",
+        "bar_changed_in_same_call": true
+      },
+      "gap_number_minus_vfx_us": 18041,
+      "gap_hp_minus_vfx_us": 19092,
+      "gap_on_impact_minus_vfx_us": 17258,
+      "gap_number_minus_vfx": 0.018041,
+      "gap_hp_minus_vfx": 0.019092,
+      "gap_on_impact_minus_vfx": 0.017258,
+      "gap_number_minus_vfx_frames": 1,
+      "gap_hp_minus_vfx_frames": 1
+    },
+    {
+      "id": "fire_fire",
+      "type": "fusion",
+      "name": "대폭발",
+      "errors": [],
+      "fixture": {
+        "enemy": "lava_golem",
+        "tier": "boss",
+        "enemy_hp_start": 300,
+        "enemy_armor": 8,
+        "player_hp_start": 70,
+        "player_max_hp": 120,
+        "hand": [
+          "fireball",
+          "fireball",
+          "flare",
+          "wave",
+          "erosion",
+          "gust"
+        ],
+        "picks": [
+          0,
+          1
+        ],
+        "fuses": [
+          0
+        ],
+        "run_seed": 11,
+        "vfx_seed": 20261209,
+        "shown_player_hp": "70 / 120",
+        "shown_enemy_hp": "300 / 300"
+      },
+      "effect": "damage",
+      "engine": {
+        "damage": 46,
+        "heal": 0,
+        "guard_gain": 0,
+        "enemy_hp_after": 254,
+        "player_hp_after": 70,
+        "weak": false
+      },
+      "origin": {
+        "what": "battle_screen._animate 가 이 행동의 연출을 시작한 순간",
+        "frame_abs": 7826,
+        "action_index": 2
+      },
+      "vfx_path": "bespoke",
+      "vfx_dir": "",
+      "vfx_fn": "_inferno",
+      "vfx_reference_point": "explosion_start",
+      "vfx": {
+        "t_us": 869822,
+        "t": 0.869822,
+        "frame": 52,
+        "frame_abs": 7878,
+        "fn": "_inferno",
+        "point": "explosion_start",
+        "is_reference": true,
+        "number_minus_this_us": -2458,
+        "hp_minus_this_us": -1403
+      },
+      "vfx_marks": [
+        {
+          "t_us": 869822,
+          "t": 0.869822,
+          "frame": 52,
+          "frame_abs": 7878,
+          "fn": "_inferno",
+          "point": "explosion_start",
+          "is_reference": true,
+          "number_minus_this_us": -2458,
+          "hp_minus_this_us": -1403
+        }
+      ],
+      "on_impact": {
+        "t_us": 866384,
+        "t": 0.866384,
+        "frame": 52,
+        "frame_abs": 7878
+      },
+      "aux_texts": [
+        {
+          "t_us": 868283,
+          "t": 0.868283,
+          "frame": 52,
+          "frame_abs": 7878,
+          "text": "방어 -8"
+        },
+        {
+          "t_us": 868991,
+          "t": 0.868991,
+          "frame": 52,
+          "frame_abs": 7878,
+          "text": "화상"
+        }
+      ],
+      "number": {
+        "t_us": 867364,
+        "t": 0.867364,
+        "frame": 52,
+        "frame_abs": 7878,
+        "kind": "enemy_damage",
+        "target": "enemy",
+        "text": "-46"
+      },
+      "hp": {
+        "t_us": 868419,
+        "t": 0.868419,
+        "frame": 52,
+        "frame_abs": 7878,
+        "target": "enemy",
+        "source": "HP 라벨 표시값 변경 (battle_screen._set_bar)",
+        "hp_before": 300,
+        "hp_after": 254,
+        "label_before": "300 / 300",
+        "label_after": "254 / 300",
+        "bar_changed_in_same_call": true
+      },
+      "gap_number_minus_vfx_us": -2458,
+      "gap_hp_minus_vfx_us": -1403,
+      "gap_on_impact_minus_vfx_us": -3438,
+      "gap_number_minus_vfx": -0.002458,
+      "gap_hp_minus_vfx": -0.001403,
+      "gap_on_impact_minus_vfx": -0.003438,
+      "gap_number_minus_vfx_frames": 0,
+      "gap_hp_minus_vfx_frames": 0
+    },
+    {
+      "id": "earth_light",
+      "type": "fusion",
+      "name": "성역",
+      "errors": [],
+      "fixture": {
+        "enemy": "lava_golem",
+        "tier": "boss",
+        "enemy_hp_start": 300,
+        "enemy_armor": 8,
+        "player_hp_start": 70,
+        "player_max_hp": 120,
+        "hand": [
+          "wall",
+          "heal",
+          "fireball",
+          "flare",
+          "wave",
+          "erosion"
+        ],
+        "picks": [
+          0,
+          1
+        ],
+        "fuses": [
+          0
+        ],
+        "run_seed": 11,
+        "vfx_seed": 20261209,
+        "shown_player_hp": "70 / 120",
+        "shown_enemy_hp": "300 / 300"
+      },
+      "effect": "guard_heal",
+      "engine": {
+        "damage": 0,
+        "heal": 12,
+        "guard_gain": 36,
+        "enemy_hp_after": 300,
+        "player_hp_after": 82,
+        "weak": false
+      },
+      "origin": {
+        "what": "battle_screen._animate 가 이 행동의 연출을 시작한 순간",
+        "frame_abs": 8398,
+        "action_index": 2
+      },
+      "vfx_path": "bespoke",
+      "vfx_dir": "",
+      "vfx_fn": "_sanctuary",
+      "vfx_reference_point": "dome_start",
+      "vfx": {
+        "t_us": 719058,
+        "t": 0.719058,
+        "frame": 43,
+        "frame_abs": 8441,
+        "fn": "_sanctuary",
+        "point": "dome_start",
+        "is_reference": true,
+        "number_minus_this_us": -134,
+        "hp_minus_this_us": -62
+      },
+      "vfx_marks": [
+        {
+          "t_us": 236389,
+          "t": 0.236389,
+          "frame": 14,
+          "frame_abs": 8412,
+          "fn": "_sanctuary",
+          "point": "rocks_emerge_start",
+          "is_reference": false,
+          "number_minus_this_us": 482535,
+          "hp_minus_this_us": 482607
+        },
+        {
+          "t_us": 549987,
+          "t": 0.549987,
+          "frame": 33,
+          "frame_abs": 8431,
+          "fn": "_sanctuary",
+          "point": "light_pillar_start",
+          "is_reference": false,
+          "number_minus_this_us": 168937,
+          "hp_minus_this_us": 169009
+        },
+        {
+          "t_us": 719058,
+          "t": 0.719058,
+          "frame": 43,
+          "frame_abs": 8441,
+          "fn": "_sanctuary",
+          "point": "dome_start",
+          "is_reference": true,
+          "number_minus_this_us": -134,
+          "hp_minus_this_us": -62
+        }
+      ],
+      "on_impact": {
+        "t_us": 716881,
+        "t": 0.716881,
+        "frame": 43,
+        "frame_abs": 8441
+      },
+      "aux_texts": [
+        {
+          "t_us": 718269,
+          "t": 0.718269,
+          "frame": 43,
+          "frame_abs": 8441,
+          "text": "방어 +36"
+        }
+      ],
+      "number": {
+        "t_us": 718924,
+        "t": 0.718924,
+        "frame": 43,
+        "frame_abs": 8441,
+        "kind": "player_heal",
+        "target": "player",
+        "text": "회복 +12"
+      },
+      "hp": {
+        "t_us": 718996,
+        "t": 0.718996,
+        "frame": 43,
+        "frame_abs": 8441,
+        "target": "player",
+        "source": "HP 라벨 표시값 변경 (battle_screen._set_bar)",
+        "hp_before": 70,
+        "hp_after": 82,
+        "label_before": "70 / 120",
+        "label_after": "82 / 120",
+        "bar_changed_in_same_call": false
+      },
+      "gap_number_minus_vfx_us": -134,
+      "gap_hp_minus_vfx_us": -62,
+      "gap_on_impact_minus_vfx_us": -2177,
+      "gap_number_minus_vfx": -0.000134,
+      "gap_hp_minus_vfx": -0.000062,
+      "gap_on_impact_minus_vfx": -0.002177,
+      "gap_number_minus_vfx_frames": 0,
+      "gap_hp_minus_vfx_frames": 0
+    }
+  ]
+}

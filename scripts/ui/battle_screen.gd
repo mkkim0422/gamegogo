@@ -127,6 +127,9 @@ var preview_btn: Button
 var _cue_key := ""
 var shadows: Array = []
 var _cue_col := Color.WHITE
+## 개발용 타이밍 계측(P1-01). slice_capture 의 timing 모드에서만 연결한다. 비어 있으면 아무 일도 하지 않는다.
+## timing_probe.call(kind, info): kind = "action"(행동 연출 시작) / "number"(떠오르는 글자 표시) / "hp"(HP 표시값 변경)
+var timing_probe := Callable()
 
 
 func setup(game_data, session, mode_ := "gauntlet", ctx_ := {}) -> void:
@@ -966,9 +969,15 @@ func set_enemy_bar(hp: int, instant := false) -> void:
 
 ## 동적 HP 바: 본체는 즉시, 잔상(밝은 띠)은 늦게 따라온다.
 func _set_bar(bar: ProgressBar, ghost: ProgressBar, lbl: Label, hp: int, mx: int, instant: bool) -> void:
+	var tm_old_text := lbl.text
+	var tm_old_bar := bar.value
 	bar.max_value = mx
 	ghost.max_value = mx
 	lbl.text = "%d / %d" % [hp, mx]
+	if timing_probe.is_valid() and lbl.text != tm_old_text:
+		# HP 라벨의 표시값이 바뀐 순간 (잔상 바의 보간과 무관). 피해면 본체 바도 같은 호출에서 바뀐다.
+		_tm("hp", {"target": "player" if bar == p_hp_bar else "enemy", "label_before": tm_old_text, "label_after": lbl.text,
+			"bar_before": tm_old_bar, "bar_to": hp, "bar_same_call": instant or _skip or hp < tm_old_bar})
 	if instant or _skip:
 		bar.value = hp
 		ghost.value = hp
@@ -1219,10 +1228,19 @@ func on_execute() -> void:
 				_show_result()
 
 
+## 계측 전용 (timing 모드에서만 연결됨)
+func _tm(kind: String, info: Dictionary) -> void:
+	if timing_probe.is_valid():
+		timing_probe.call(kind, info)
+
+
 func _animate(result: Dictionary) -> void:
+	var tm_index := -1
 	for ev in result["events"]:
 		if _skip:
 			break
+		tm_index += 1
+		_tm("action", {"index": tm_index, "type": String(ev["type"]), "kind": String(ev.get("kind", "")), "id": String(ev.get("id", ""))})
 		match ev["type"]:
 			"player":
 				_highlight_slot(ev["slot"])
@@ -1271,6 +1289,7 @@ func _animate(result: Dictionary) -> void:
 				player.defeat()
 				_tint(Color(0.3, 0.0, 0.0), 0.4, 1.0)
 				await _w(0.9)
+	_tm("action", {"index": tm_index + 1, "type": "turn_end", "kind": "", "id": ""})
 
 
 func _anim_player(ev: Dictionary) -> void:
@@ -1359,7 +1378,7 @@ func _apply_player_impact(ev: Dictionary, col: Color) -> void:
 	if eff == "damage" or eff == "expose_damage":
 		C.sfx("impact")
 		enemy.stagger(1.6 if is_fusion else 1.0, col.lightened(0.5))
-		float_text("-%d" % ev["damage"], ec + Vector2(0, -120), C.C_GOLD_HI if ev["weak"] else Color.WHITE, 78 if is_fusion else 58)
+		float_text("-%d" % ev["damage"], ec + Vector2(0, -120), C.C_GOLD_HI if ev["weak"] else Color.WHITE, 78 if is_fusion else 58, "enemy_damage")
 		if ev["weak"]:
 			C.sfx("weakness")
 			float_text("약점!", ec + Vector2(130, -210), C.C_GOLD_HI, 40)
@@ -1387,7 +1406,7 @@ func _apply_player_impact(ev: Dictionary, col: Color) -> void:
 		C.sfx("guard")
 		float_text("방어 +%d" % gg, pc + Vector2(0, -180), C.C_BLUE, 40)
 	if eff == "heal" or eff == "guard_heal":
-		float_text("회복 +%d" % ev["heal"], pc + Vector2(0, -240), C.C_GREEN, 40)
+		float_text("회복 +%d" % ev["heal"], pc + Vector2(0, -240), C.C_GREEN, 40, "player_heal")
 	if ev["no_effect"]:
 		float_text("효과 없음", pc + Vector2(0, -180), C.C_DIM, 30)
 	set_player_bars(ev["player_hp"], ev["guard"])
@@ -1631,7 +1650,7 @@ func _hitstop(sec: float) -> void:
 	Engine.time_scale = 1.0
 
 
-func float_text(txt: String, pos: Vector2, col: Color, fsize: int) -> void:
+func float_text(txt: String, pos: Vector2, col: Color, fsize: int, tm_kind := "") -> void:
 	if _skip:
 		return
 	var l := Label.new()
@@ -1648,6 +1667,7 @@ func float_text(txt: String, pos: Vector2, col: Color, fsize: int) -> void:
 	l.scale = Vector2(1.5, 1.5)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	float_layer.add_child(l)
+	_tm("number", {"text": txt, "kind": tm_kind})      # 글자가 화면 층에 올라간 순간 (계측 전용)
 	var tw := create_tween()
 	tw.set_speed_scale(_spd())
 	tw.tween_property(l, "scale", Vector2.ONE, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)

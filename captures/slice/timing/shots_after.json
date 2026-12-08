@@ -1,0 +1,172 @@
+{
+  "task": "P1-01",
+  "label": "after",
+  "conditions": {
+    "speed": "1x (speed_mode 0)",
+    "quality": 2,
+    "presentation": "기본 (assets/renewal/presentation.json, 덮어쓰기 없음)",
+    "experiments": {
+      "resonance": false,
+      "recipe": "",
+      "golem_break": false,
+      "fusion_roles": false,
+      "growth_relics": false,
+      "growth_rewards": false,
+      "card_roles": false,
+      "growth_relics_add": false
+    },
+    "run_seed": 11,
+    "vfx_seed": 20261209,
+    "window": [
+      1280,
+      720
+    ],
+    "vsync_mode": 1,
+    "screen_refresh_hz": 60.002857208252,
+    "adapter": "Intel(R) Arc(TM) 130T GPU (8GB)",
+    "display_driver": "Windows",
+    "rendering_method": "gl_compatibility",
+    "engine": "4.7.2-stable (official)",
+    "clock": "Time.get_ticks_usec (단조 시계), 프레임 = Engine.get_process_frames. 세 지점 모두 같은 콜백에서 찍는다",
+    "origin": "대상 행동의 연출 시작 (battle_screen._animate)",
+    "threshold_sec": 0.1,
+    "threshold_us": 100000,
+    "sign": "간격 = 숫자(또는 HP 표시) 시각 − VFX 기준점 시각. 양수 = UI 가 뒤따름"
+  },
+  "files": [
+    "shot_after_wave_01_a_prev_frame.png",
+    "shot_after_wave_01_b_vfx.png",
+    "shot_after_wave_02_a_prev_frame.png",
+    "shot_after_wave_02_b_number+hp.png"
+  ],
+  "rows": [
+    {
+      "id": "wave",
+      "type": "card",
+      "name": "물의 파동",
+      "errors": [],
+      "fixture": {
+        "enemy": "lava_golem",
+        "tier": "boss",
+        "enemy_hp_start": 300,
+        "enemy_armor": 8,
+        "player_hp_start": 70,
+        "player_max_hp": 120,
+        "hand": [
+          "wave",
+          "fireball",
+          "flare",
+          "erosion",
+          "gust",
+          "blade"
+        ],
+        "picks": [
+          0
+        ],
+        "fuses": [],
+        "run_seed": 11,
+        "vfx_seed": 20261209,
+        "shown_player_hp": "70 / 120",
+        "shown_enemy_hp": "300 / 300"
+      },
+      "effect": "damage",
+      "engine": {
+        "damage": 10,
+        "heal": 0,
+        "guard_gain": 0,
+        "enemy_hp_after": 290,
+        "player_hp_after": 70,
+        "weak": false
+      },
+      "origin": {
+        "what": "battle_screen._animate 가 이 행동의 연출을 시작한 순간",
+        "frame_abs": 131,
+        "action_index": 0
+      },
+      "vfx_path": "bespoke",
+      "vfx_dir": "",
+      "vfx_fn": "_wave",
+      "vfx_reference_point": "first_wave_contact",
+      "vfx": {
+        "t_us": 466950,
+        "t": 0.46695,
+        "frame": 28,
+        "frame_abs": 159,
+        "fn": "_wave",
+        "point": "first_wave_contact",
+        "is_reference": true,
+        "number_minus_this_us": 18159,
+        "hp_minus_this_us": 18627
+      },
+      "vfx_marks": [
+        {
+          "t_us": 466950,
+          "t": 0.46695,
+          "frame": 28,
+          "frame_abs": 159,
+          "fn": "_wave",
+          "point": "first_wave_contact",
+          "is_reference": true,
+          "number_minus_this_us": 18159,
+          "hp_minus_this_us": 18627
+        },
+        {
+          "t_us": 485627,
+          "t": 0.485627,
+          "frame": 29,
+          "frame_abs": 160,
+          "fn": "_wave",
+          "point": "splash_start",
+          "is_reference": false,
+          "number_minus_this_us": -518,
+          "hp_minus_this_us": -50
+        }
+      ],
+      "on_impact": {
+        "t_us": 483417,
+        "t": 0.483417,
+        "frame": 29,
+        "frame_abs": 160
+      },
+      "aux_texts": [
+        {
+          "t_us": 485544,
+          "t": 0.485544,
+          "frame": 29,
+          "frame_abs": 160,
+          "text": "방어 -8"
+        }
+      ],
+      "number": {
+        "t_us": 485109,
+        "t": 0.485109,
+        "frame": 29,
+        "frame_abs": 160,
+        "kind": "enemy_damage",
+        "target": "enemy",
+        "text": "-10"
+      },
+      "hp": {
+        "t_us": 485577,
+        "t": 0.485577,
+        "frame": 29,
+        "frame_abs": 160,
+        "target": "enemy",
+        "source": "HP 라벨 표시값 변경 (battle_screen._set_bar)",
+        "hp_before": 300,
+        "hp_after": 290,
+        "label_before": "300 / 300",
+        "label_after": "290 / 300",
+        "bar_changed_in_same_call": true
+      },
+      "gap_number_minus_vfx_us": 18159,
+      "gap_hp_minus_vfx_us": 18627,
+      "gap_on_impact_minus_vfx_us": 16467,
+      "gap_number_minus_vfx": 0.018159,
+      "gap_hp_minus_vfx": 0.018627,
+      "gap_on_impact_minus_vfx": 0.016467,
+      "gap_number_minus_vfx_frames": 1,
+      "gap_hp_minus_vfx_frames": 1
+    }
+  ]
+}

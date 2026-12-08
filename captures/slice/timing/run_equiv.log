@@ -1,0 +1,25 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 - Build 32.0.101.6651 - Compatibility - Using Device: Intel - Intel(R) Arc(TM) 130T GPU (8GB)
+
+기준(즉시): 4턴, 결과 defeat, HP 0
+PASS  기준 전투가 끝까지 진행됨
+PASS  1x: 판정 이벤트가 즉시 모드와 동일 (턴 4)
+PASS  1x: 턴마다 결과 1회만 확정 (누락·중복 없음)
+PASS  1x: 최종 HP·승패 동일
+PASS  1x: 턴 종료 시 화면 HP 표시 동일
+PASS  2x: 판정 이벤트가 즉시 모드와 동일 (턴 4)
+PASS  2x: 턴마다 결과 1회만 확정 (누락·중복 없음)
+PASS  2x: 최종 HP·승패 동일
+PASS  2x: 턴 종료 시 화면 HP 표시 동일
+PASS  1x + 매 턴 중간 스킵: 판정 이벤트가 즉시 모드와 동일 (턴 4)
+PASS  1x + 매 턴 중간 스킵: 턴마다 결과 1회만 확정 (누락·중복 없음)
+PASS  1x + 매 턴 중간 스킵: 최종 HP·승패 동일
+PASS  1x + 매 턴 중간 스킵: 턴 종료 시 화면 HP 표시 동일
+PASS  2x + 매 턴 중간 스킵: 판정 이벤트가 즉시 모드와 동일 (턴 4)
+PASS  2x + 매 턴 중간 스킵: 턴마다 결과 1회만 확정 (누락·중복 없음)
+PASS  2x + 매 턴 중간 스킵: 최종 HP·승패 동일
+PASS  2x + 매 턴 중간 스킵: 턴 종료 시 화면 HP 표시 동일
+
+QA RESULT (equiv, 창 (1280, 720)): 17 passed, 0 failed
+오디오 마스터 버스 최대 피크: -6.0 dB (0 dB 이상이면 클리핑)
+재생 요청된 소리 19종: { "bgm:battle": 1, "card_deal": 84, "card_select": 22, "card_fuse": 9, "mark": 6, "enemy_attack": 14, "impact": 34, "reward": 12, "bolt": 4, "wall": 2, "guard": 2, "blade": 12, "gust": 2, "wind_fire": 2, "fireball": 2, "wave": 2, "weakness": 2, "erosion": 2, "defeat": 2 }

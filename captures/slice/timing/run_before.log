@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 - Build 32.0.101.6651 - Compatibility - Using Device: Intel - Intel(R) Arc(TM) 130T GPU (8GB)
+
+fireball     card    bespoke  projectile_contact       vfx 0.5654(f34) 숫자 0.6029(f36) HP 0.6038(f36) | 숫자-VFX +0.037442  HP-VFX +0.038400
+flare        card    bespoke  explosion_start          vfx 0.4200(f25) 숫자 0.4177(f25) HP 0.4185(f25) | 숫자-VFX -0.002370  HP-VFX -0.001508
+wave         card    bespoke  first_wave_contact       vfx 0.4666(f28) 숫자 0.5821(f35) HP 0.5829(f35) | 숫자-VFX +0.115549  HP-VFX +0.116357
+erosion      card    bespoke  splash_start             vfx 0.5072(f30) 숫자 null HP null | 숫자-VFX null  HP-VFX null
+gust         card    bespoke  gust_front_contact       vfx 0.5325(f32) 숫자 0.5498(f33) HP 0.5543(f33) | 숫자-VFX +0.017328  HP-VFX +0.021792
+blade        card    generic  projectile_contact       vfx 0.4485(f26) 숫자 0.4655(f27) HP 0.4663(f27) | 숫자-VFX +0.016971  HP-VFX +0.017832
+wall         card    bespoke  wall_risen               vfx 0.3513(f21) 숫자 null HP null | 숫자-VFX null  HP-VFX null
+rock         card    bespoke  first_rock_full_height   vfx 0.5012(f30) 숫자 0.4998(f30) HP 0.5004(f30) | 숫자-VFX -0.001366  HP-VFX -0.000757
+heal         card    bespoke  heal_burst_start         vfx 0.5512(f33) 숫자 0.5511(f33) HP 0.5511(f33) | 숫자-VFX -0.000140  HP-VFX -0.000053
+purify       card    bespoke  target_pillar_start      vfx 0.4860(f29) 숫자 0.4850(f29) HP 0.4859(f29) | 숫자-VFX -0.001000  HP-VFX -0.000104
+mark         card    bespoke  seal_burst_start         vfx 0.4415(f26) 숫자 null HP null | 숫자-VFX null  HP-VFX null
+bolt         card    bespoke  projectile_contact       vfx 0.4640(f28) 숫자 0.4811(f29) HP 0.4815(f29) | 숫자-VFX +0.017074  HP-VFX +0.017484
+fire_wind    fusion  bespoke  explosion_start          vfx 1.2375(f74) 숫자 1.2352(f74) HP 1.2361(f74) | 숫자-VFX -0.002293  HP-VFX -0.001376
+wind_fire    fusion  bespoke  beam_start               vfx 0.7179(f43) 숫자 0.7188(f43) HP 0.7198(f43) | 숫자-VFX +0.000938  HP-VFX +0.001879
+water_earth  fusion  bespoke  first_rock_full_height   vfx 0.8999(f54) 숫자 0.9516(f57) HP 0.9517(f57) | 숫자-VFX +0.051729  HP-VFX +0.051796
+dark_fire    fusion  bespoke  projectile_contact       vfx 0.9660(f58) 숫자 0.9840(f59) HP 0.9851(f59) | 숫자-VFX +0.018041  HP-VFX +0.019092
+fire_fire    fusion  bespoke  explosion_start          vfx 0.8698(f52) 숫자 0.8674(f52) HP 0.8684(f52) | 숫자-VFX -0.002458  HP-VFX -0.001403
+earth_light  fusion  bespoke  dome_start               vfx 0.7191(f43) 숫자 0.7189(f43) HP 0.7190(f43) | 숫자-VFX -0.000134  HP-VFX -0.000062
+timing before: 18종, 계측 오류 0, 초과(수정 전 기준) 1종 ["wave"]

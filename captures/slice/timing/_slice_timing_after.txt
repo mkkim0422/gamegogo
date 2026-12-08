@@ -1,0 +1,19 @@
+fireball     card    bespoke  projectile_contact       vfx 0.5668(f34) 숫자 0.6050(f36) HP 0.6059(f36) | 숫자-VFX +0.038198  HP-VFX +0.039156
+flare        card    bespoke  explosion_start          vfx 0.4206(f25) 숫자 0.4182(f25) HP 0.4194(f25) | 숫자-VFX -0.002454  HP-VFX -0.001293
+wave         card    bespoke  first_wave_contact       vfx 0.4698(f28) 숫자 0.4854(f29) HP 0.4863(f29) | 숫자-VFX +0.015546  HP-VFX +0.016429
+erosion      card    bespoke  splash_start             vfx 0.5063(f30) 숫자 null HP null | 숫자-VFX null  HP-VFX null
+gust         card    bespoke  gust_front_contact       vfx 0.5307(f32) 숫자 0.5476(f33) HP 0.5495(f33) | 숫자-VFX +0.016951  HP-VFX +0.018810
+blade        card    generic  projectile_contact       vfx 0.4647(f26) 숫자 0.4819(f27) HP 0.4828(f27) | 숫자-VFX +0.017232  HP-VFX +0.018088
+wall         card    bespoke  wall_risen               vfx 0.3644(f22) 숫자 null HP null | 숫자-VFX null  HP-VFX null
+rock         card    bespoke  first_rock_full_height   vfx 0.5029(f30) 숫자 0.5004(f30) HP 0.5014(f30) | 숫자-VFX -0.002529  HP-VFX -0.001514
+heal         card    bespoke  heal_burst_start         vfx 0.5509(f33) 숫자 0.5507(f33) HP 0.5508(f33) | 숫자-VFX -0.000160  HP-VFX -0.000060
+purify       card    bespoke  target_pillar_start      vfx 0.4857(f29) 숫자 0.4846(f29) HP 0.4856(f29) | 숫자-VFX -0.001106  HP-VFX -0.000111
+mark         card    bespoke  seal_burst_start         vfx 0.4416(f26) 숫자 null HP null | 숫자-VFX null  HP-VFX null
+bolt         card    bespoke  projectile_contact       vfx 0.4659(f28) 숫자 0.4829(f29) HP 0.4839(f29) | 숫자-VFX +0.016996  HP-VFX +0.017975
+fire_wind    fusion  bespoke  explosion_start          vfx 1.2393(f74) 숫자 1.2371(f74) HP 1.2379(f74) | 숫자-VFX -0.002223  HP-VFX -0.001363
+wind_fire    fusion  bespoke  beam_start               vfx 0.7176(f43) 숫자 0.7187(f43) HP 0.7198(f43) | 숫자-VFX +0.001146  HP-VFX +0.002201
+water_earth  fusion  bespoke  first_rock_full_height   vfx 0.8989(f54) 숫자 0.9509(f57) HP 0.9509(f57) | 숫자-VFX +0.051967  HP-VFX +0.052031
+dark_fire    fusion  bespoke  projectile_contact       vfx 0.9666(f58) 숫자 0.9845(f59) HP 0.9856(f59) | 숫자-VFX +0.017902  HP-VFX +0.019008
+fire_fire    fusion  bespoke  explosion_start          vfx 0.8699(f52) 숫자 0.8673(f52) HP 0.8683(f52) | 숫자-VFX -0.002590  HP-VFX -0.001595
+earth_light  fusion  bespoke  dome_start               vfx 0.7195(f43) 숫자 0.7193(f43) HP 0.7194(f43) | 숫자-VFX -0.000159  HP-VFX -0.000079
+timing after: 18종, 계측 오류 0, 초과(수정 전 기준) 1종 ["wave"]
