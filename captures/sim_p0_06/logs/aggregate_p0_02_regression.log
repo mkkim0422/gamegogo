@@ -1,0 +1,4 @@
+task=P0-04 groups=3 rows=481 checks_ok=True csv_matches_json=True
+baseline[A] ok=True matched=180/180 mismatch=0 (키 180개 전부 공통 필드 28개 일치)
+baseline ok=True expected=180 matched=180 mismatch=0 missing_base=0 missing_new=0 dup=0
+exit_code: 0

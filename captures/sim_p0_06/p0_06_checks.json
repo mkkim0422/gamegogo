@@ -1,0 +1,646 @@
+{
+ "task": "P0-06",
+ "ok": true,
+ "failures": [],
+ "expected": {
+  "variants": [
+   "A",
+   "D_rewards"
+  ],
+  "policies": [
+   "simple",
+   "greedy",
+   "survival"
+  ],
+  "reward_policies": [
+   "first",
+   "random",
+   "build_fit"
+  ],
+  "seed_from": 0,
+  "seed_to_inclusive": 59,
+  "seeds_per_combo": 60,
+  "combos": 18,
+  "total_runs": 1080
+ },
+ "found": {
+  "combos": 18,
+  "total_runs": 1080
+ },
+ "completeness": [
+  {
+   "variant": "A",
+   "policy": "simple",
+   "reward_policy": "first",
+   "runs": 60,
+   "unique_seeds": 60,
+   "missing_seeds": [],
+   "unexpected_seeds": [],
+   "duplicate_seeds": [],
+   "files": [
+    "A__simple__first__0_60.jsonl"
+   ],
+   "ok": true
+  },
+  {
+   "variant": "D_rewards",
+   "policy": "simple",
+   "reward_policy": "first",
+   "runs": 60,
+   "unique_seeds": 60,
+   "missing_seeds": [],
+   "unexpected_seeds": [],
+   "duplicate_seeds": [],
+   "files": [
+    "D_rewards__simple__first__0_60.jsonl"
+   ],
+   "ok": true
+  },
+  {
+   "variant": "A",
+   "policy": "simple",
+   "reward_policy": "random",
+   "runs": 60,
+   "unique_seeds": 60,
+   "missing_seeds": [],
+   "unexpected_seeds": [],
+   "duplicate_seeds": [],
+   "files": [
+    "A__simple__random__0_60.jsonl"
+   ],
+   "ok": true
+  },
+  {
+   "variant": "D_rewards",
+   "policy": "simple",
+   "reward_policy": "random",
+   "runs": 60,
+   "unique_seeds": 60,
+   "missing_seeds": [],
+   "unexpected_seeds": [],
+   "duplicate_seeds": [],
+   "files": [
+    "D_rewards__simple__random__0_60.jsonl"
+   ],
+   "ok": true
+  },
+  {
+   "variant": "A",
+   "policy": "simple",
+   "reward_policy": "build_fit",
+   "runs": 60,
+   "unique_seeds": 60,
+   "missing_seeds": [],
+   "unexpected_seeds": [],
+   "duplicate_seeds": [],
+   "files": [
+    "A__simple__build_fit__0_60.jsonl"
+   ],
+   "ok": true
+  },
+  {
+   "variant": "D_rewards",
+   "policy": "simple",
+   "reward_policy": "build_fit",
+   "runs": 60,
+   "unique_seeds": 60,
+   "missing_seeds": [],
+   "unexpected_seeds": [],
+   "duplicate_seeds": [],
+   "files": [
+    "D_rewards__simple__build_fit__0_60.jsonl"
+   ],
+   "ok": true
+  },
+  {
+   "variant": "A",
+   "policy": "greedy",
+   "reward_policy": "first",
+   "runs": 60,
+   "unique_seeds": 60,
+   "missing_seeds": [],
+   "unexpected_seeds": [],
+   "duplicate_seeds": [],
+   "files": [
+    "A__greedy__first__0_60.jsonl"
+   ],
+   "ok": true
+  },
+  {
+   "variant": "D_rewards",
+   "policy": "greedy",
+   "reward_policy": "first",
+   "runs": 60,
+   "unique_seeds": 60,
+   "missing_seeds": [],
+   "unexpected_seeds": [],
+   "duplicate_seeds": [],
+   "files": [
+    "D_rewards__greedy__first__0_60.jsonl"
+   ],
+   "ok": true
+  },
+  {
+   "variant": "A",
+   "policy": "greedy",
+   "reward_policy": "random",
+   "runs": 60,
+   "unique_seeds": 60,
+   "missing_seeds": [],
+   "unexpected_seeds": [],
+   "duplicate_seeds": [],
+   "files": [
+    "A__greedy__random__0_60.jsonl"
+   ],
+   "ok": true
+  },
+  {
+   "variant": "D_rewards",
+   "policy": "greedy",
+   "reward_policy": "random",
+   "runs": 60,
+   "unique_seeds": 60,
+   "missing_seeds": [],
+   "unexpected_seeds": [],
+   "duplicate_seeds": [],
+   "files": [
+    "D_rewards__greedy__random__0_60.jsonl"
+   ],
+   "ok": true
+  },
+  {
+   "variant": "A",
+   "policy": "greedy",
+   "reward_policy": "build_fit",
+   "runs": 60,
+   "unique_seeds": 60,
+   "missing_seeds": [],
+   "unexpected_seeds": [],
+   "duplicate_seeds": [],
+   "files": [
+    "A__greedy__build_fit__0_60.jsonl"
+   ],
+   "ok": true
+  },
+  {
+   "variant": "D_rewards",
+   "policy": "greedy",
+   "reward_policy": "build_fit",
+   "runs": 60,
+   "unique_seeds": 60,
+   "missing_seeds": [],
+   "unexpected_seeds": [],
+   "duplicate_seeds": [],
+   "files": [
+    "D_rewards__greedy__build_fit__0_60.jsonl"
+   ],
+   "ok": true
+  },
+  {
+   "variant": "A",
+   "policy": "survival",
+   "reward_policy": "first",
+   "runs": 60,
+   "unique_seeds": 60,
+   "missing_seeds": [],
+   "unexpected_seeds": [],
+   "duplicate_seeds": [],
+   "files": [
+    "A__survival__first__0_60.jsonl"
+   ],
+   "ok": true
+  },
+  {
+   "variant": "D_rewards",
+   "policy": "survival",
+   "reward_policy": "first",
+   "runs": 60,
+   "unique_seeds": 60,
+   "missing_seeds": [],
+   "unexpected_seeds": [],
+   "duplicate_seeds": [],
+   "files": [
+    "D_rewards__survival__first__0_60.jsonl"
+   ],
+   "ok": true
+  },
+  {
+   "variant": "A",
+   "policy": "survival",
+   "reward_policy": "random",
+   "runs": 60,
+   "unique_seeds": 60,
+   "missing_seeds": [],
+   "unexpected_seeds": [],
+   "duplicate_seeds": [],
+   "files": [
+    "A__survival__random__0_60.jsonl"
+   ],
+   "ok": true
+  },
+  {
+   "variant": "D_rewards",
+   "policy": "survival",
+   "reward_policy": "random",
+   "runs": 60,
+   "unique_seeds": 60,
+   "missing_seeds": [],
+   "unexpected_seeds": [],
+   "duplicate_seeds": [],
+   "files": [
+    "D_rewards__survival__random__0_60.jsonl"
+   ],
+   "ok": true
+  },
+  {
+   "variant": "A",
+   "policy": "survival",
+   "reward_policy": "build_fit",
+   "runs": 60,
+   "unique_seeds": 60,
+   "missing_seeds": [],
+   "unexpected_seeds": [],
+   "duplicate_seeds": [],
+   "files": [
+    "A__survival__build_fit__0_60.jsonl"
+   ],
+   "ok": true
+  },
+  {
+   "variant": "D_rewards",
+   "policy": "survival",
+   "reward_policy": "build_fit",
+   "runs": 60,
+   "unique_seeds": 60,
+   "missing_seeds": [],
+   "unexpected_seeds": [],
+   "duplicate_seeds": [],
+   "files": [
+    "D_rewards__survival__build_fit__0_60.jsonl"
+   ],
+   "ok": true
+  }
+ ],
+ "csv_matches_json": true,
+ "regression": {
+  "plain_A_vs_baseline": {
+   "label": "옵션 생략 A (regression 폴더) 대 captures/sim_v13 A",
+   "key": [
+    "policy",
+    "seed"
+   ],
+   "expected_keys": 180,
+   "ignored_fields": [
+    "ms",
+    "p0_02",
+    "p0_03",
+    "p0_04",
+    "p0_06",
+    "reward_policy"
+   ],
+   "matched": 180,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "compared_fields": [
+    "battles",
+    "boss_reached",
+    "boss_turns",
+    "break",
+    "cards",
+    "dealt",
+    "death_enemy",
+    "death_floor",
+    "fusion_actions",
+    "fusions",
+    "guard_actions",
+    "guard_gained",
+    "healed",
+    "hp_end",
+    "ind_actions",
+    "max_hit",
+    "new_opp",
+    "new_used",
+    "outcome",
+    "policy",
+    "relic_ids",
+    "relics",
+    "reso",
+    "reso_turns",
+    "seed",
+    "taken",
+    "turns",
+    "variant"
+   ],
+   "compared_field_count": 28,
+   "missing_in_new": [],
+   "missing_in_reference": [],
+   "duplicates_new": [],
+   "duplicates_reference": [],
+   "ok": true,
+   "reason": "키 180개 전부, 원기록 필드 28개 일치"
+  },
+  "explicit_first_A_vs_baseline": {
+   "label": "--reward-policy=first A 대 captures/sim_v13 A",
+   "key": [
+    "policy",
+    "seed"
+   ],
+   "expected_keys": 180,
+   "ignored_fields": [
+    "ms",
+    "p0_02",
+    "p0_03",
+    "p0_04",
+    "p0_06",
+    "reward_policy"
+   ],
+   "matched": 180,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "compared_fields": [
+    "battles",
+    "boss_reached",
+    "boss_turns",
+    "break",
+    "cards",
+    "dealt",
+    "death_enemy",
+    "death_floor",
+    "fusion_actions",
+    "fusions",
+    "guard_actions",
+    "guard_gained",
+    "healed",
+    "hp_end",
+    "ind_actions",
+    "max_hit",
+    "new_opp",
+    "new_used",
+    "outcome",
+    "policy",
+    "relic_ids",
+    "relics",
+    "reso",
+    "reso_turns",
+    "seed",
+    "taken",
+    "turns",
+    "variant"
+   ],
+   "compared_field_count": 28,
+   "missing_in_new": [],
+   "missing_in_reference": [],
+   "duplicates_new": [],
+   "duplicates_reference": [],
+   "ok": true,
+   "reason": "키 180개 전부, 원기록 필드 28개 일치"
+  },
+  "explicit_first_A_vs_plain_A": {
+   "label": "--reward-policy=first A 대 옵션 생략 A (계측 카운터 포함, ms 제외)",
+   "key": [
+    "policy",
+    "seed"
+   ],
+   "expected_keys": 180,
+   "ignored_fields": [
+    "ms"
+   ],
+   "matched": 180,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "compared_fields": [
+    "battles",
+    "boss_reached",
+    "boss_turns",
+    "break",
+    "cards",
+    "dealt",
+    "death_enemy",
+    "death_floor",
+    "fusion_actions",
+    "fusions",
+    "guard_actions",
+    "guard_gained",
+    "healed",
+    "hp_end",
+    "ind_actions",
+    "max_hit",
+    "new_opp",
+    "new_used",
+    "outcome",
+    "p0_02",
+    "p0_04",
+    "policy",
+    "relic_ids",
+    "relics",
+    "reso",
+    "reso_turns",
+    "seed",
+    "taken",
+    "turns",
+    "variant"
+   ],
+   "compared_field_count": 30,
+   "missing_in_new": [],
+   "missing_in_reference": [],
+   "duplicates_new": [],
+   "duplicates_reference": [],
+   "ok": true,
+   "reason": "키 180개 전부, 원기록 필드 30개 일치"
+  },
+  "explicit_first_D_rewards_vs_baseline": {
+   "label": "--reward-policy=first D_rewards 대 captures/sim_v13 D_rewards",
+   "key": [
+    "policy",
+    "seed"
+   ],
+   "expected_keys": 180,
+   "ignored_fields": [
+    "ms",
+    "p0_02",
+    "p0_03",
+    "p0_04",
+    "p0_06",
+    "reward_policy"
+   ],
+   "matched": 180,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "compared_fields": [
+    "battles",
+    "boss_reached",
+    "boss_turns",
+    "break",
+    "cards",
+    "dealt",
+    "death_enemy",
+    "death_floor",
+    "fusion_actions",
+    "fusions",
+    "guard_actions",
+    "guard_gained",
+    "healed",
+    "hp_end",
+    "ind_actions",
+    "max_hit",
+    "new_opp",
+    "new_used",
+    "outcome",
+    "policy",
+    "relic_ids",
+    "relics",
+    "reso",
+    "reso_turns",
+    "seed",
+    "taken",
+    "turns",
+    "variant"
+   ],
+   "compared_field_count": 28,
+   "missing_in_new": [],
+   "missing_in_reference": [],
+   "duplicates_new": [],
+   "duplicates_reference": [],
+   "ok": true,
+   "reason": "키 180개 전부, 원기록 필드 28개 일치"
+  }
+ },
+ "experiments": {
+  "default_growth_rewards": false,
+  "pairs": [
+   {
+    "policy": "simple",
+    "reward_policy": "first",
+    "diff_keys": [
+     "growth_rewards"
+    ],
+    "a_equals_default": true,
+    "d_growth_rewards": true,
+    "meta_reward_policy_ok": true,
+    "meta_range_ok": true,
+    "build_fit_config_same": true,
+    "scope_ok": true,
+    "ok": true
+   },
+   {
+    "policy": "simple",
+    "reward_policy": "random",
+    "diff_keys": [
+     "growth_rewards"
+    ],
+    "a_equals_default": true,
+    "d_growth_rewards": true,
+    "meta_reward_policy_ok": true,
+    "meta_range_ok": true,
+    "build_fit_config_same": true,
+    "scope_ok": true,
+    "ok": true
+   },
+   {
+    "policy": "simple",
+    "reward_policy": "build_fit",
+    "diff_keys": [
+     "growth_rewards"
+    ],
+    "a_equals_default": true,
+    "d_growth_rewards": true,
+    "meta_reward_policy_ok": true,
+    "meta_range_ok": true,
+    "build_fit_config_same": true,
+    "scope_ok": true,
+    "ok": true
+   },
+   {
+    "policy": "greedy",
+    "reward_policy": "first",
+    "diff_keys": [
+     "growth_rewards"
+    ],
+    "a_equals_default": true,
+    "d_growth_rewards": true,
+    "meta_reward_policy_ok": true,
+    "meta_range_ok": true,
+    "build_fit_config_same": true,
+    "scope_ok": true,
+    "ok": true
+   },
+   {
+    "policy": "greedy",
+    "reward_policy": "random",
+    "diff_keys": [
+     "growth_rewards"
+    ],
+    "a_equals_default": true,
+    "d_growth_rewards": true,
+    "meta_reward_policy_ok": true,
+    "meta_range_ok": true,
+    "build_fit_config_same": true,
+    "scope_ok": true,
+    "ok": true
+   },
+   {
+    "policy": "greedy",
+    "reward_policy": "build_fit",
+    "diff_keys": [
+     "growth_rewards"
+    ],
+    "a_equals_default": true,
+    "d_growth_rewards": true,
+    "meta_reward_policy_ok": true,
+    "meta_range_ok": true,
+    "build_fit_config_same": true,
+    "scope_ok": true,
+    "ok": true
+   },
+   {
+    "policy": "survival",
+    "reward_policy": "first",
+    "diff_keys": [
+     "growth_rewards"
+    ],
+    "a_equals_default": true,
+    "d_growth_rewards": true,
+    "meta_reward_policy_ok": true,
+    "meta_range_ok": true,
+    "build_fit_config_same": true,
+    "scope_ok": true,
+    "ok": true
+   },
+   {
+    "policy": "survival",
+    "reward_policy": "random",
+    "diff_keys": [
+     "growth_rewards"
+    ],
+    "a_equals_default": true,
+    "d_growth_rewards": true,
+    "meta_reward_policy_ok": true,
+    "meta_range_ok": true,
+    "build_fit_config_same": true,
+    "scope_ok": true,
+    "ok": true
+   },
+   {
+    "policy": "survival",
+    "reward_policy": "build_fit",
+    "diff_keys": [
+     "growth_rewards"
+    ],
+    "a_equals_default": true,
+    "d_growth_rewards": true,
+    "meta_reward_policy_ok": true,
+    "meta_range_ok": true,
+    "build_fit_config_same": true,
+    "scope_ok": true,
+    "ok": true
+   }
+  ],
+  "ok": true
+ },
+ "paths": {
+  "input": "captures/sim_p0_06/raw",
+  "regression": "captures/sim_p0_06/regression",
+  "baseline": "captures/sim_v13",
+  "experiments": "data/experiments.json"
+ }
+}

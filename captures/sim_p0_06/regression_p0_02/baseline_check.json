@@ -1,0 +1,107 @@
+{
+ "task": "P0-04",
+ "variant": "A",
+ "compared_fields": [
+  "outcome",
+  "turns"
+ ],
+ "key": [
+  "policy",
+  "seed"
+ ],
+ "policies": [
+  "simple",
+  "greedy",
+  "survival"
+ ],
+ "seed_from": 0,
+ "seed_to_inclusive": 59,
+ "expected_keys": 180,
+ "baseline_rows_A": 180,
+ "new_rows_A": 180,
+ "matched": 180,
+ "mismatch_count": 0,
+ "mismatches": [],
+ "missing_in_baseline": [],
+ "missing_in_new": [],
+ "duplicates": [],
+ "duplicate_count": 0,
+ "rows_with_unreadable_fields": {
+  "baseline": 0,
+  "new": 0
+ },
+ "other_field_diffs_info": {
+  "note": "outcome·turns 외 필드(ms, p0_02 제외) 차이. 판정에는 쓰지 않는 참고 값.",
+  "count": 0,
+  "rows": []
+ },
+ "ok": true,
+ "reason": "키 180개 전부 outcome·turns 일치",
+ "baseline_dir": "captures/sim_v13",
+ "input_dir": "captures/sim_p0_06/regression",
+ "variants": {
+  "A": {
+   "variant": "A",
+   "key": [
+    "policy",
+    "seed"
+   ],
+   "policies": [
+    "simple",
+    "greedy",
+    "survival"
+   ],
+   "expected_keys": 180,
+   "ignored_fields": [
+    "ms",
+    "p0_02",
+    "p0_03",
+    "p0_04"
+   ],
+   "baseline_rows": 180,
+   "new_rows": 180,
+   "matched": 180,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "compared_fields": [
+    "battles",
+    "boss_reached",
+    "boss_turns",
+    "break",
+    "cards",
+    "dealt",
+    "death_enemy",
+    "death_floor",
+    "fusion_actions",
+    "fusions",
+    "guard_actions",
+    "guard_gained",
+    "healed",
+    "hp_end",
+    "ind_actions",
+    "max_hit",
+    "new_opp",
+    "new_used",
+    "outcome",
+    "policy",
+    "relic_ids",
+    "relics",
+    "reso",
+    "reso_turns",
+    "seed",
+    "taken",
+    "turns",
+    "variant"
+   ],
+   "fields_only_in_new": [],
+   "fields_only_in_baseline": [],
+   "missing_in_baseline": [],
+   "missing_in_new": [],
+   "duplicates": [],
+   "duplicate_count": 0,
+   "ok": true,
+   "reason": "키 180개 전부 공통 필드 28개 일치"
+  }
+ },
+ "variants_failed": []
+}

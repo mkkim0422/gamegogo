@@ -1,0 +1,11 @@
+task=P0-06 combos=18/18 runs=1079/1080 ok=False csv_matches_json=True
+regression[plain_A_vs_baseline] ok=True matched=180/180 (키 180개 전부, 원기록 필드 28개 일치)
+regression[explicit_first_A_vs_baseline] ok=True matched=180/180 (키 180개 전부, 원기록 필드 28개 일치)
+regression[explicit_first_A_vs_plain_A] ok=True matched=180/180 (키 180개 전부, 원기록 필드 30개 일치)
+regression[explicit_first_D_rewards_vs_baseline] ok=True matched=180/180 (키 180개 전부, 원기록 필드 28개 일치)
+experiments ok=True default.growth_rewards=False
+실패: 완주 검산 실패 A/simple/first: 누락 0, 범위 밖 0, 중복 1, 파일 1개
+실패: 완주 검산 실패 D_rewards/greedy/random: 누락 1, 범위 밖 0, 중복 0, 파일 1개
+실패: 집계 검산 실패 D_rewards/greedy/random: battles_fought_eq_turn_log,turn_log_recount_matches
+실패: 총 회차 1079 ≠ 기대 1080
+exit_code: 1

@@ -1,0 +1,140 @@
+{
+ "bad_lines": 0,
+ "checks_ok": true,
+ "focus": "wind_fire",
+ "groups": [
+  {
+   "all": {
+    "both": 0,
+    "focus_only": 143,
+    "focus_planned": 143,
+    "neither": 172,
+    "one_sided": 0,
+    "opp": 315,
+    "opp_two_pairs": 27,
+    "storm_only": 0,
+    "storm_planned": 0,
+    "turns": 760
+   },
+   "boss": {
+    "both": 0,
+    "focus_only": 35,
+    "focus_planned": 35,
+    "neither": 93,
+    "one_sided": 0,
+    "opp": 128,
+    "opp_two_pairs": 14,
+    "storm_only": 0,
+    "storm_planned": 0,
+    "turns": 295
+   },
+   "files": [
+    "A__greedy__0_60.turns.jsonl"
+   ],
+   "non_boss": {
+    "both": 0,
+    "focus_only": 108,
+    "focus_planned": 108,
+    "neither": 79,
+    "one_sided": 0,
+    "opp": 187,
+    "opp_two_pairs": 13,
+    "storm_only": 0,
+    "storm_planned": 0,
+    "turns": 465
+   },
+   "policy": "greedy",
+   "variant": "A"
+  },
+  {
+   "all": {
+    "both": 1,
+    "focus_only": 41,
+    "focus_planned": 42,
+    "neither": 217,
+    "one_sided": 0,
+    "opp": 299,
+    "opp_two_pairs": 27,
+    "storm_only": 40,
+    "storm_planned": 41,
+    "turns": 698
+   },
+   "boss": {
+    "both": 0,
+    "focus_only": 8,
+    "focus_planned": 8,
+    "neither": 36,
+    "one_sided": 0,
+    "opp": 51,
+    "opp_two_pairs": 5,
+    "storm_only": 7,
+    "storm_planned": 7,
+    "turns": 113
+   },
+   "files": [
+    "A__simple__0_60.turns.jsonl"
+   ],
+   "non_boss": {
+    "both": 1,
+    "focus_only": 33,
+    "focus_planned": 34,
+    "neither": 181,
+    "one_sided": 0,
+    "opp": 248,
+    "opp_two_pairs": 22,
+    "storm_only": 33,
+    "storm_planned": 34,
+    "turns": 585
+   },
+   "policy": "simple",
+   "variant": "A"
+  },
+  {
+   "all": {
+    "both": 0,
+    "focus_only": 126,
+    "focus_planned": 126,
+    "neither": 359,
+    "one_sided": 0,
+    "opp": 485,
+    "opp_two_pairs": 36,
+    "storm_only": 0,
+    "storm_planned": 0,
+    "turns": 1152
+   },
+   "boss": {
+    "both": 0,
+    "focus_only": 40,
+    "focus_planned": 40,
+    "neither": 221,
+    "one_sided": 0,
+    "opp": 261,
+    "opp_two_pairs": 21,
+    "storm_only": 0,
+    "storm_planned": 0,
+    "turns": 595
+   },
+   "files": [
+    "A__survival__0_60.turns.jsonl"
+   ],
+   "non_boss": {
+    "both": 0,
+    "focus_only": 86,
+    "focus_planned": 86,
+    "neither": 138,
+    "one_sided": 0,
+    "opp": 224,
+    "opp_two_pairs": 15,
+    "storm_only": 0,
+    "storm_planned": 0,
+    "turns": 557
+   },
+   "policy": "survival",
+   "variant": "A"
+  }
+ ],
+ "input_dir": "captures/sim_p0_06/regression",
+ "storm": "fire_wind",
+ "task": "P0-05",
+ "unit": "submitted turn (single-turn tally, not a full-run result)"
+}

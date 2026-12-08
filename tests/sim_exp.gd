@@ -22,6 +22,13 @@ extends SceneTree
 ##   data/experiments.json 은 바꾸지 않는다. 이 실행의 GameData 인스턴스 하나에서만 exp_def 값을 덮어쓴다(DEF_OVERRIDES, make_data).
 ##   덮어쓸 자리가 없거나 적용 뒤 실효 레시피가 기대와 다르면 종료 코드 1. --metrics=1 의 meta 에 "effective_fusions"(실효 레시피 수치),
 ##   "def_overrides"(이 변형이 덮어쓴 값. 없으면 {}) 가 추가된다. 회차 행·턴 기록의 필드는 바뀌지 않는다.
+## P0-06: --reward-policy=first|random|build_fit (전투 정책 --policy 와 독립. 정의·적용 범위: tests/sim_reward_p0_06.gd).
+##   생략하면 first 로 동작하고 파일명·JSONL 필드·meta 는 이전과 완전히 같다 (기존 호출 호환).
+##   옵션을 명시하면 파일명이 <변형>__<전투 정책>__<보상 정책>__<from>_<to> 가 되고, 회차 행에 "reward_policy" 와
+##   "p0_06"({"screens": [{"phase", "layer", "offered"(제시 순서 그대로), "taken", "slot", "applied"(정책 적용 화면인가)}], "errors": []}) 이 추가된다.
+##   screens 에는 take_reward_relic() 이 성공한 선택만 들어간다. 실패는 errors 에만 남는다. meta 에는 reward_policy·적용 범위·build_fit 설정이 추가된다.
+##   정책은 전투 보상(phase "reward")에만 적용한다. 시작 유물·보물은 기존대로 첫 후보. 알 수 없는 보상 정책은 종료 코드 1.
+##   random 은 회차 시드로 초기화한 보상 선택 전용 RNG 만 쓴다 (GameRun.rng·전투 RNG 에 접근하지 않는다).
 
 const GameData = preload("res://scripts/core/game_data.gd")
 const GameRun = preload("res://scripts/core/game_run.gd")
@@ -30,6 +37,7 @@ const AutoPlayer = preload("res://scripts/core/auto_player.gd")
 const TurnPlan = preload("res://scripts/core/turn_plan.gd")
 const Metrics = preload("res://tests/sim_metrics_p0_02.gd")
 const Audit = preload("res://tests/sim_audit_p0_03.gd")
+const RewardPolicy = preload("res://tests/sim_reward_p0_06.gd")
 
 const VARIANTS := {
 	"A": {},
@@ -121,6 +129,7 @@ var metrics_on := false
 var audit_on := false
 var turn_log: FileAccess = null
 var cur_variant := ""
+var reward_explicit := false   # --reward-policy 를 명시했는가 (명시했을 때만 P0-06 필드·파일명을 쓴다)
 
 
 func _init() -> void:
@@ -129,6 +138,7 @@ func _init() -> void:
 	var s0 := 0
 	var s1 := 200
 	var out := "captures/sim"
+	var reward_policy := RewardPolicy.DEFAULT_POLICY
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--variant="): variant = a.substr(10)
 		elif a.begins_with("--policy="): policy = a.substr(9)
@@ -137,7 +147,14 @@ func _init() -> void:
 		elif a.begins_with("--out="): out = a.substr(6)
 		elif a.begins_with("--metrics="): metrics_on = a.substr(10) in ["1", "true", "on"]
 		elif a.begins_with("--audit="): audit_on = a.substr(8) in ["1", "true", "on"]
+		elif a.begins_with("--reward-policy="):
+			reward_policy = a.substr(16)
+			reward_explicit = true
 	audit_on = audit_on and metrics_on
+	if not RewardPolicy.is_valid(reward_policy):
+		print("unknown reward policy: %s (first|random|build_fit)" % reward_policy)
+		quit(1)
+		return
 	data = make_data(variant)   # 변형마다 새 인스턴스 (덮어쓰기 포함). 실패하면 실행하지 않는다.
 	if data == null:
 		print(make_error)
@@ -147,6 +164,8 @@ func _init() -> void:
 	cur_variant = variant
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://" + out))
 	var stem := "res://%s/%s__%s__%d_%d" % [out, variant, policy, s0, s1]
+	if reward_explicit:
+		stem = "res://%s/%s__%s__%s__%d_%d" % [out, variant, policy, reward_policy, s0, s1]
 	var f := FileAccess.open(stem + ".jsonl", FileAccess.WRITE)
 	if metrics_on:
 		var card_ids: Array = []
@@ -167,6 +186,11 @@ func _init() -> void:
 		meta["growth_relic_ids"] = data.exp_def.get("growth_relics", {}).keys()
 		meta["effective_fusions"] = effective_fusions(data)
 		meta["def_overrides"] = DEF_OVERRIDES.get(variant, {})
+		if reward_explicit:
+			meta["reward_policy"] = reward_policy
+			meta["reward_policy_scope"] = {"applied_phases": RewardPolicy.APPLIED_PHASES, "first_candidate_phases": ["start_relic", "treasure"],
+				"not_taken_phases": ["victory"], "rng": "RandomNumberGenerator seed = run_seed * 104729 + 6007 (reward choice only)"}
+			meta["build_fit_config"] = RewardPolicy.config_of(data)
 		if audit_on:
 			var card_info := {}
 			for c in data.cards:
@@ -186,10 +210,12 @@ func _init() -> void:
 		turn_log = FileAccess.open(stem + ".turns.jsonl", FileAccess.WRITE)
 	for sd in range(s0, s1):
 		var t0 := Time.get_ticks_msec()
-		var r := _run(sd, policy)
+		var r := _run(sd, policy, reward_policy)
 		r["variant"] = variant
 		r["policy"] = policy
 		r["seed"] = sd
+		if reward_explicit:
+			r["reward_policy"] = reward_policy
 		r["ms"] = Time.get_ticks_msec() - t0
 		f.store_line(JSON.stringify(r))
 	f.close()
@@ -207,22 +233,61 @@ func _bump(d: Dictionary, k: String, n := 1) -> void:
 	d[k] = int(d.get(k, 0)) + n
 
 
-## P0-03: 보상 화면 1회의 후보 제시·선택 기록 (자동 정책은 항상 첫 후보를 고른다).
-func _note_reward(a: Dictionary, offered: Array, taken: String) -> void:
+## P0-03: 보상 화면 1회의 후보 제시·선택 기록.
+## P0-06: a 에 "screens" 가 있으면(P0-06 기록) 카운터 대신 화면 1개의 제시 순서·획득 id·칸 번호를 남긴다 (info = phase·layer·slot·applied).
+func _note_reward(a: Dictionary, offered: Array, taken: String, info: Dictionary = {}) -> void:
+	if a.has("screens"):
+		var rec := {"offered": offered.duplicate(), "taken": taken}
+		rec.merge(info)
+		a["screens"].append(rec)
+		return
 	a["reward_screens"] += 1
 	for id in offered:
 		_bump(a["reward_offered"], id)
 	_bump(a["reward_taken"], taken)
 
 
-func _run(seed_in: int, policy: String) -> Dictionary:
+## 보상 화면 1개 처리: 정책으로 칸을 고르고 기존 GameRun.take_reward_relic() 으로 적용한다. 후보가 없으면 아무것도 하지 않는다(난수도 뽑지 않는다).
+## 전투 보상(phase "reward")에만 reward_policy 를 적용하고, 시작 유물·보물은 기존대로 첫 후보.
+func _take_reward(g, st: Dictionary, reward_policy: String, reward_rng: RandomNumberGenerator, reward_cfg: Dictionary) -> void:
+	var ch: Array = g.pending.get("relic_choices", [])
+	if ch.is_empty():
+		return
+	var applied: bool = String(g.phase) in RewardPolicy.APPLIED_PHASES
+	var slot := 0
+	if applied:
+		slot = RewardPolicy.choose_for_run(reward_policy, g, reward_rng, reward_cfg)
+	var offered: Array = ch.duplicate()   # take_reward_relic 이 pending 후보를 비우므로 먼저 복사 (순서 그대로)
+	var info := {"phase": String(g.phase), "layer": int(g.layer), "slot": slot, "applied": applied}
+	if slot < 0 or slot >= offered.size():
+		if st.has("p0_06"):
+			st["p0_06"]["errors"].append({"phase": info["phase"], "layer": info["layer"], "offered": offered, "slot": slot, "reason": "bad_slot"})
+		return
+	var id: String = offered[slot]
+	if audit_on:
+		_note_reward(st["p0_03"], offered, id)
+	if metrics_on:
+		_note_reward(st["p0_04"], offered, id)
+	var ok: bool = g.take_reward_relic(id)
+	if st.has("p0_06"):
+		if ok:
+			_note_reward(st["p0_06"], offered, id, info)
+		else:
+			st["p0_06"]["errors"].append({"phase": info["phase"], "layer": info["layer"], "offered": offered, "slot": slot, "taken": id, "reason": "take_failed"})
+
+
+func _run(seed_in: int, policy: String, reward_policy: String = RewardPolicy.DEFAULT_POLICY) -> Dictionary:
 	var g = GameRun.new(data)
 	g.start(seed_in, {})
 	var pick := RandomNumberGenerator.new()
 	pick.seed = seed_in * 7919 + 13
+	var reward_rng: RandomNumberGenerator = RewardPolicy.make_rng(seed_in)   # 보상 선택 전용 (회차마다 새로 초기화)
+	var reward_cfg: Dictionary = RewardPolicy.config_of(data)
 	var st := {"turns": 0, "battles": 0, "cards": {}, "fusions": {}, "reso": {}, "reso_turns": {}, "ind_actions": 0, "fusion_actions": 0,
 		"guard_actions": 0, "new_opp": 0, "new_used": 0, "dealt": 0, "taken": 0, "healed": 0, "guard_gained": 0,
 		"break": 0, "boss_reached": 0, "boss_turns": 0, "death_enemy": "", "death_floor": -1, "max_hit": 0}
+	if reward_explicit:
+		st["p0_06"] = {"screens": [], "errors": []}
 	var m: Dictionary = {}
 	var seq := 0
 	var battle_no := 0
@@ -241,11 +306,7 @@ func _run(seed_in: int, policy: String) -> Dictionary:
 		guard += 1
 		match g.phase:
 			"start_relic":
-				if audit_on:
-					_note_reward(st["p0_03"], g.pending["relic_choices"], g.pending["relic_choices"][0])
-				if metrics_on:
-					_note_reward(st["p0_04"], g.pending["relic_choices"], g.pending["relic_choices"][0])
-				g.take_reward_relic(g.pending["relic_choices"][0])
+				_take_reward(g, st, reward_policy, reward_rng, reward_cfg)
 				g.leave_node()
 			"map":
 				var av: Array = g.available_nodes()
@@ -339,13 +400,7 @@ func _run(seed_in: int, policy: String) -> Dictionary:
 					st["battles"] += 1
 				g.finish_battle(s)
 			"reward", "treasure":
-				var ch: Array = g.pending.get("relic_choices", [])
-				if not ch.is_empty():
-					if audit_on:
-						_note_reward(st["p0_03"], ch, ch[0])
-					if metrics_on:
-						_note_reward(st["p0_04"], ch, ch[0])
-					g.take_reward_relic(ch[0])
+				_take_reward(g, st, reward_policy, reward_rng, reward_cfg)
 				g.leave_node()
 			"shop":
 				if g.hp < 70:

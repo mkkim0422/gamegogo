@@ -1,0 +1,8 @@
+task=P0-06 combos=18/18 runs=1080/1080 ok=True csv_matches_json=True
+regression[plain_A_vs_baseline] ok=True matched=180/180 (키 180개 전부, 원기록 필드 28개 일치)
+regression[explicit_first_A_vs_baseline] ok=True matched=180/180 (키 180개 전부, 원기록 필드 28개 일치)
+regression[explicit_first_A_vs_plain_A] ok=True matched=180/180 (키 180개 전부, 원기록 필드 30개 일치)
+regression[explicit_first_D_rewards_vs_baseline] ok=True matched=180/180 (키 180개 전부, 원기록 필드 28개 일치)
+experiments ok=True default.growth_rewards=False
+verify: 재생성 결과가 기존 파일 6개와 같음
+exit_code: 0

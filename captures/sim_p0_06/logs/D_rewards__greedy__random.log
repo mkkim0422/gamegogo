@@ -1,0 +1,6 @@
+cmd: "C:/tools/godot/Godot_v4.7.2-stable_win64_console.exe" --headless --path . --script res://tests/sim_exp.gd -- --variant=D_rewards --policy=greedy --from=0 --to=60 --out=captures/sim_p0_06/raw --metrics=1 --reward-policy=random
+start: 2026-12-09 04:31:51
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+end: 2026-12-09 04:42:20
+exit_code: 0
