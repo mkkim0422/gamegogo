@@ -1,0 +1,1 @@
+exp: 방어 4, flags { "break_turn": 1 }, 내 HP 2

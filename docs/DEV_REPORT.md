@@ -203,3 +203,11 @@ D(유물 한 쌍 시험·배분 가중치), 반응 3종, 나머지 적 기믹 3�
 - 패키지는 `C:\민규앱\123\_incoming_director` 에 풀어 읽기만 했다. 프로젝트에 복사한 파일 없음.
 - 새로 설치한 도구 없음. C 드라이브 여유 약 15GB. 큰 파일: 위 `.avi` 1.13GB, `captures/slice/comp` 385MB(비교용 캡처, 지워도 됨).
 - `C:\game`(Aether Plaza)은 건드리지 않았다(변경 0건 확인).
+
+## 10. 추가 (같은 날, 검수 자료 요청 대응)
+
+- 실험 실제 실행 영상 3개 추가: `captures/slice/video/exp_water_light.mp4`, `exp_dark_water.mp4`, `exp_wind_dark.mp4` (각 약 29초. 공명 → 갑옷 균열 → 신규 융합. 손패·입력 고정, 판정은 실제 엔진).
+- 기존(v1.0) 성장 흐름 화면 영상: `captures/slice/video/run_flow_v10_growth.mp4` (자동 점검 스크립트 주행, 신규 기능 아님).
+- **신규 성장 시스템(실험 D)은 만들지 않았으므로 그 영상은 없다.**
+- 검수 묶음: `C:\민규앱\123\ELEMENTAL_review_v12\` (같은 내용의 `ELEMENTAL_review_v12.zip`, 603MB). 현황표는 그 안의 `5_STATUS.md`.
+- 캐릭터 원본 이미지 확인 결과: 몸통 알파가 255가 아니라 251~253 (원인 확인 안 됨).

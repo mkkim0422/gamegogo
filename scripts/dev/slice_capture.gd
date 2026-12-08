@@ -21,6 +21,7 @@ var scales := {}
 var pres := {}
 var tag := ""
 var exp_cfg := {}
+var recipe := "water_light"
 var data
 var run
 var bt
@@ -46,6 +47,8 @@ func _ready() -> void:
 		elif a.begins_with("--power="):      # 기본,융합 이펙트 배율
 			var v2 := a.substr(8).split(",")
 			pres["vfx_power"] = {"basic": float(v2[0]), "fusion": float(v2[1])}
+		elif a.begins_with("--recipe="):
+			recipe = a.substr(9)
 		elif a.begins_with("--tag="):
 			tag = a.substr(6)
 		elif a.begins_with("--pres="):       # 개발용: 연출 목록 덮어쓰기 JSON 파일
@@ -265,13 +268,16 @@ func _comp() -> void:
 
 ## 게임성 실험 화면 확인: 공명 표시, 신규 융합(임시 연출), 골렘 갑옷 균열 예고·발동·다음 턴 공격표
 func _exp() -> void:
-	exp_cfg = {"resonance": true, "recipe": "water_light", "golem_break": true}
+	exp_cfg = {"resonance": true, "recipe": recipe, "golem_break": true}
 	await _new_battle({}, 160)
 	run.state.player_hp = 80
 	_set_hand(["flare", "fireball", "fireball", "flare", "wave", "heal"])
+	bt._deal_anim()
+	await wait(1.2)
 	for i in [0, 1, 2, 3]:
 		bt.on_card_pressed(i)
-	await wait(0.6)
+		await wait(0.35)
+	await wait(1.6)
 	await shot("exp_01_resonance_quad_break_preview")
 	bt.on_execute()
 	await wait(1.5)
@@ -283,11 +289,15 @@ func _exp() -> void:
 			await wait(0.25)
 			await shot("exp_03_armor_break")
 	await wait(0.8)
-	_set_hand(["wave", "heal", "fireball", "gust", "rock", "bolt"])
-	bt.on_card_pressed(0)
-	bt.on_card_pressed(1)
+	var h2: Array = {"water_light": ["wave", "heal", "fireball", "gust", "rock", "bolt"], "dark_water": ["bolt", "wave", "blade", "wall", "rock", "heal"], "wind_dark": ["gust", "bolt", "wall", "blade", "rock", "heal"]}[recipe]
+	_set_hand(h2)
+	bt._deal_anim()
+	await wait(1.2)
+	for i in [0, 1, 2, 3]:
+		bt.on_card_pressed(i)
+		await wait(0.35)
 	bt.on_fuse(0)
-	await wait(1.6)
+	await wait(1.8)
 	await shot("exp_04_next_turn_boosted_attack_new_fusion")
 	bt.on_execute()
 	await wait(1.6)
@@ -296,4 +306,5 @@ func _exp() -> void:
 		await get_tree().process_frame
 	await wait(0.5)
 	await shot("exp_06_after")
+	await wait(1.5)
 	note("exp: 방어 %d, flags %s, 내 HP %d" % [run.state.enemy_armor, str(run.state.flags), run.state.player_hp])
