@@ -19,7 +19,7 @@ func _p(path: String) -> String:
 
 static func default_meta() -> Dictionary:
 	return {"version": 1, "aether": 0, "unlocks": [], "runs": 0, "wins": 0,
-		"settings": {"master": 0.8, "bgm": 0.7, "sfx": 0.8, "quality": 2, "shake": true, "speed": 0, "fullscreen": false}}
+		"settings": {"master": 0.8, "bgm": 0.7, "sfx": 0.8, "quality": 2, "shake": true, "flash": true, "speed": 0, "fullscreen": false}}
 
 
 func _write(path: String, d: Dictionary) -> bool:

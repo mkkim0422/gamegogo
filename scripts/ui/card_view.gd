@@ -22,6 +22,7 @@ var _badge: Panel
 var _badge_lbl: Label
 var _tag: Label
 var _dim: ColorRect
+var _outer: Panel
 var _hover := false
 var _selected := false
 var _fused := false
@@ -54,6 +55,8 @@ func _init() -> void:
 	_dim.size = Vector2(W - 16, H - 16)
 	_dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_dim)
+	_outer = UiKit.panel(self, Rect2(-2, -4, W + 4, H - 6), UiKit.sb(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0, 12))
+	_outer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_tag = UiKit.bold(UiKit.lbl(self, "", 21, UiKit.C_GOLD_HI, Vector2(8, 120), W - 16, HORIZONTAL_ALIGNMENT_CENTER))
 	_badge = UiKit.panel(self, Rect2(W - 54, 2, 50, 50), UiKit.sb(Color("#3A2A10"), UiKit.C_GOLD_HI, 3, 25))
 	_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -105,21 +108,23 @@ func _apply() -> void:
 	var border := UiKit.C_GOLD.darkened(0.2)
 	var bw := 2
 	var dim := 0.0
+	var outer := Color(0, 0, 0, 0)
 	if _fused:
 		border = UiKit.C_PURPLE
 		bw = 4
-		dim = 0.28
+		outer = UiKit.C_PURPLE
 	elif _selected:
 		border = UiKit.C_GOLD_HI
 		bw = 4
-		dim = 0.28
+		outer = UiKit.C_GOLD_HI
 	elif _off:
-		dim = 0.6
+		dim = 0.38
 	elif _hover:
 		border = _elem_col.lightened(0.4)
 		bw = 4
 	_art_border.add_theme_stylebox_override("panel", UiKit.sb(Color(0, 0, 0, 0), border, bw, 4))
 	_dim.color = Color(0, 0, 0, dim)
+	_outer.add_theme_stylebox_override("panel", UiKit.sb(Color(0, 0, 0, 0), outer, 4 if outer.a > 0.0 else 0, 12))
 	_badge.add_theme_stylebox_override("panel", UiKit.sb(Color("#2A1A40") if _fused else Color("#3A2A10"), UiKit.C_PURPLE if _fused else UiKit.C_GOLD_HI, 3, 25))
 
 

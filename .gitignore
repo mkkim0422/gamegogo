@@ -3,3 +3,5 @@ captures/**/*.png
 *.tmp
 build/
 captures/video/*.avi
+captures/slice/video/*.avi
+captures/slice/video/*.mp4

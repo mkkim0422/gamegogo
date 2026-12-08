@@ -90,5 +90,5 @@ shot  23_dev_gauntlet
 PASS  개발 모드는 고정 시드 (같은 배분)
 
 QA RESULT (flow, 창 (1280, 720)): 64 passed, 0 failed
-오디오 마스터 버스 최대 피크: -9.3 dB (0 dB 이상이면 클리핑)
-재생 요청된 소리 24종: { "bgm:title": 4, "ui_click": 33, "bgm:dealer": 8, "card_select": 17, "bgm:battle": 4, "card_deal": 25, "warning": 2, "card_fuse": 3, "wave": 1, "impact": 10, "weakness": 2, "enemy_attack": 5, "fire_wind": 1, "rock": 1, "guard": 2, "fireball": 4, "redeal": 1, "card_cancel": 2, "bgm:victory": 3, "reward": 8, "bgm:rest": 2, "heal": 1, "bgm:boss": 1, "flare": 1 }
+오디오 마스터 버스 최대 피크: -8.5 dB (0 dB 이상이면 클리핑)
+재생 요청된 소리 24종: { "bgm:title": 4, "ui_click": 33, "bgm:dealer": 8, "card_select": 18, "bgm:battle": 4, "card_deal": 23, "warning": 2, "card_fuse": 3, "wave": 1, "impact": 10, "weakness": 2, "enemy_attack": 5, "fire_wind": 1, "rock": 1, "guard": 2, "fireball": 4, "redeal": 1, "card_cancel": 2, "bgm:victory": 3, "reward": 8, "bgm:rest": 2, "heal": 1, "bgm:boss": 1, "flare": 1 }

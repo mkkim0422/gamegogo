@@ -11,6 +11,9 @@ uniform float flash = 0.0;
 uniform float dissolve = 0.0;
 uniform vec4 glow_color : source_color = vec4(1.0, 0.4, 0.2, 1.0);
 uniform float glow = 0.0;
+uniform vec4 light_color : source_color = vec4(1.0, 0.6, 0.3, 1.0);
+uniform float light = 0.0;       // 마법 빛의 세기
+uniform float light_side = 1.0;  // +1: 그림 오른쪽에서 비춤, -1: 왼쪽
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 void fragment() {
 	vec4 c = texture(TEXTURE, UV);
@@ -18,6 +21,14 @@ void fragment() {
 	float edge = smoothstep(dissolve - 0.08, dissolve, n * 0.85 + (1.0 - UV.y) * 0.15);
 	c.rgb = mix(c.rgb, flash_color.rgb, flash);
 	c.rgb += glow_color.rgb * glow * (0.35 + 0.65 * UV.y);
+	if (light > 0.0) {
+		// 빛이 오는 쪽 가장자리를 더 밝게: 알파 차이로 윤곽(림)을 찾는다
+		vec2 d = vec2(light_side * TEXTURE_PIXEL_SIZE.x * 6.0, -TEXTURE_PIXEL_SIZE.y * 2.0);
+		float rim = clamp(c.a - texture(TEXTURE, UV + d).a, 0.0, 1.0);
+		float side = clamp(0.5 + light_side * (UV.x - 0.5) * 1.6, 0.0, 1.0);
+		c.rgb += light_color.rgb * light * (0.10 + 0.34 * side) * (0.4 + c.rgb);
+		c.rgb += light_color.rgb * rim * light * 1.3;
+	}
 	if (dissolve > 0.0) {
 		c.rgb += vec3(1.0, 0.6, 0.25) * (1.0 - edge) * 1.5 * step(0.01, edge);
 		c.a *= edge;
@@ -41,6 +52,9 @@ var _fx: Array = []
 var _base_y := 0.0
 var _t := 0.0
 var dead := false
+var hand_offset := Vector2.ZERO   # 시전 자세의 실제 손끝 (발 기준). 0이면 추정값
+var _light_tw: Tween
+var _light := 0.0
 
 
 func _init() -> void:
@@ -106,16 +120,39 @@ func _process(delta: float) -> void:
 		sprite.position.y = (sin(_t * 1.7) * 9.0 - 14.0) if floaty else 0.0
 
 
+## 아래 좌표는 모두 전장(world) 기준이다. 카메라가 움직여도 연출 위치가 어긋나지 않는다.
 func center() -> Vector2:
-	return global_position + Vector2(0, -height_px * 0.5)
+	return position + Vector2(0, -height_px * 0.5)
 
 
 func hand() -> Vector2:
-	return global_position + Vector2(height_px * 0.34 * facing, -height_px * 0.62)
+	return position + hand_offset if hand_offset != Vector2.ZERO else position + Vector2(height_px * 0.34 * facing, -height_px * 0.62)
 
 
 func head() -> Vector2:
-	return global_position + Vector2(0, -height_px * 1.0)
+	return position + Vector2(0, -height_px * 1.0)
+
+
+func feet() -> Vector2:
+	return position
+
+
+## 마법 빛 (방향성 림 라이트). 그림이 좌우 반전돼 있으면 방향도 뒤집는다.
+func set_light(col: Color, amount: float, dur := 0.12, from_right := true) -> void:
+	_mat.set_shader_parameter("light_color", col)
+	_mat.set_shader_parameter("light_side", 1.0 if from_right else -1.0)
+	if _light_tw != null and _light_tw.is_valid():
+		_light_tw.kill()
+	if dur <= 0.0:
+		_light = amount
+		_mat.set_shader_parameter("light", amount)
+		return
+	_light_tw = create_tween()
+	_light_tw.set_speed_scale(speed)
+	var from := _light
+	_light_tw.tween_method(func(v: float):
+		_light = v
+		_mat.set_shader_parameter("light", v), from, amount, dur)
 
 
 func _new_motion() -> Tween:
@@ -134,6 +171,14 @@ func flash(col: Color, strength := 0.85, dur := 0.22) -> void:
 	var tw := create_tween()
 	tw.set_speed_scale(speed)
 	tw.tween_method(func(v): _mat.set_shader_parameter("flash", v), strength, 0.0, dur)
+
+
+## 원소빛을 끈다 (색은 그대로 두고 세기만 줄여야 흰 안개처럼 보이지 않는다)
+func clear_glow(dur := 0.2) -> void:
+	var from: float = _mat.get_shader_parameter("glow") if _mat.get_shader_parameter("glow") != null else 0.0
+	var tw := create_tween()
+	tw.set_speed_scale(speed)
+	tw.tween_method(func(v): _mat.set_shader_parameter("glow", v), from, 0.0, dur)
 
 
 func set_glow(col: Color, amount: float, dur := 0.2) -> void:
@@ -165,20 +210,20 @@ func cast_release() -> void:
 	m.tween_property(sprite, "position", Vector2.ZERO, 0.2).set_trans(Tween.TRANS_QUAD)
 	m.parallel().tween_property(sprite, "rotation", 0.0, 0.2)
 	m.tween_callback(func():
-		set_glow(Color.WHITE, 0.0, 0.2)
+		clear_glow(0.2)
 		if not dead:
 			set_pose("idle"))
 
 
-func guard_pose(col: Color) -> void:
+func guard_pose(col: Color, hold := 0.35) -> void:
 	set_pose("guard")
 	set_glow(col, 0.3, 0.1)
 	var m := _new_motion()
 	m.tween_property(sprite, "position", Vector2(-8 * facing, 4), 0.1)
-	m.tween_interval(0.35)
+	m.tween_interval(hold)
 	m.tween_property(sprite, "position", Vector2.ZERO, 0.15)
 	m.tween_callback(func():
-		set_glow(Color.WHITE, 0.0, 0.2)
+		clear_glow(0.2)
 		if not dead:
 			set_pose("idle"))
 
@@ -190,7 +235,7 @@ func hit(blocked: bool) -> void:
 		flash(Color(0.6, 0.8, 1.0), 0.6)
 	else:
 		set_pose("hit")
-		flash(Color(1.0, 0.25, 0.2), 0.8)
+		flash(Color(1.0, 0.25, 0.2), 0.55, 0.18)
 	var back := (-14.0 if blocked else -34.0) * facing
 	var m := _new_motion()
 	m.tween_property(sprite, "position", Vector2(back, 0), 0.07).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -244,12 +289,12 @@ func strike(strong := false) -> void:
 	m.tween_property(sprite, "position", Vector2.ZERO, 0.26).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	m.parallel().tween_property(sprite, "rotation", 0.0, 0.26)
 	m.parallel().tween_property(sprite, "scale", Vector2(s, s), 0.26)
-	m.tween_callback(func(): set_glow(Color.WHITE, 0.0, 0.2))
+	m.tween_callback(func(): clear_glow(0.2))
 
 
 ## 피격·경직: 뒤로 젖혀지며 떨림
 func stagger(power := 1.0, col := Color.WHITE) -> void:
-	flash(col, 0.9, 0.25)
+	flash(col, 0.55, 0.16)
 	var m := _new_motion()
 	var back := -22.0 * power * facing
 	m.tween_property(sprite, "position", Vector2(back, 0), 0.05)

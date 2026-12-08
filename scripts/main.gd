@@ -67,6 +67,7 @@ func apply_settings() -> void:
 	if battle != null and is_instance_valid(battle):
 		battle.quality = int(st["quality"])
 		battle.shake_on = bool(st["shake"])
+		battle.flash_on = bool(st.get("flash", true))
 		battle.refresh()
 
 
@@ -672,7 +673,14 @@ func open_settings() -> void:
 	y += 80.0
 	C.lbl(p, "화면 흔들림", 26, C.C_TEXT, Vector2(60, y + 8), 200)
 	var bs := C.btn(p, "켜짐" if bool(st["shake"]) else "꺼짐", Rect2(270, y, 200, 54), _set_setting.bind("shake", not bool(st["shake"])), 22)
+	bs.name = "BtnShake"
 	C.set_toggle(bs, bool(st["shake"]))
+	C.lbl(p, "섬광", 26, C.C_TEXT, Vector2(490, y + 8), 80)
+	var fl_on := bool(st.get("flash", true))
+	var bfl := C.btn(p, "켜짐" if fl_on else "꺼짐", Rect2(560, y, 150, 54), _set_setting.bind("flash", not fl_on), 22)
+	bfl.name = "BtnFlash"
+	bfl.tooltip_text = "명중 순간 화면이 번쩍이는 효과. 눈이 피로하면 끄세요."
+	C.set_toggle(bfl, fl_on)
 	y += 80.0
 	C.lbl(p, "전체 화면", 26, C.C_TEXT, Vector2(60, y + 8), 200)
 	var bf := C.btn(p, "켜짐" if bool(st["fullscreen"]) else "꺼짐", Rect2(270, y, 200, 54), _set_setting.bind("fullscreen", not bool(st["fullscreen"])), 22)

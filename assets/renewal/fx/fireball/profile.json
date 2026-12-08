@@ -1,0 +1,69 @@
+{
+  "id": "fireball",
+  "status": "independent_vfx_candidate_not_release_approved",
+  "frame_size": [
+    448,
+    448
+  ],
+  "source_size": [
+    362,
+    362
+  ],
+  "atlas_grid": [
+    4,
+    3
+  ],
+  "duration_ms": 1050,
+  "phases": [
+    {
+      "name": "charge",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "start_ms": 0,
+      "end_ms": 400,
+      "anchor": "caster_hand",
+      "pivot": [
+        220,
+        230
+      ]
+    },
+    {
+      "name": "travel",
+      "frames": [
+        4,
+        5,
+        6
+      ],
+      "start_ms": 400,
+      "end_ms": 650,
+      "anchor": "interpolate_hand_to_target",
+      "pivot": [
+        325,
+        215
+      ]
+    },
+    {
+      "name": "impact",
+      "frames": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "start_ms": 650,
+      "end_ms": 1050,
+      "anchor": "target_hit_then_ground",
+      "pivot": [
+        230,
+        230
+      ]
+    }
+  ],
+  "damage_event_ms": 650,
+  "note": "Only replay existing combat event; do not calculate damage here. Anchor is initial estimate; tune in engine. Do not add baked fire from actor motion."
+}

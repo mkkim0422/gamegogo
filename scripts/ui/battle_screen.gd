@@ -16,12 +16,15 @@ const CardView = preload("res://scripts/ui/card_view.gd")
 const ActorView = preload("res://scripts/fx/actor_view.gd")
 const SpellFx = preload("res://scripts/fx/spell_fx.gd")
 
-const GROUND_Y := 560.0
-const PLAYER_X := 540.0
-const ENEMY_X := 1220.0
-const SLOT_X0 := 300.0
-const SLOT_STEP := 316.0
-const SLOT_W := 260.0
+const WORLD_H := 640.0          # 전장 높이 (1080 중 약 60%)
+const GROUND_Y := 592.0
+const PLAYER_X := 500.0
+const ENEMY_X := 1330.0
+const PLAYER_H := 470.0
+const SLOT_X0 := 336.0
+const SLOT_STEP := 318.0
+const SLOT_W := 272.0
+const CAM_HOME := Vector2(960, 330)
 const C := UiKit
 
 var data
@@ -31,6 +34,18 @@ var ctx: Dictionary = {}       # {settings:{shake,quality,speed}, gold, label}
 
 # 노드
 var world: Node2D
+var world_clip: Control
+var hand_root: Control
+var keys_lbl: Label
+var exec_lbl: Label
+var e_armor_chip: Panel
+var flash_on := true
+var cam_zoom := 1.0
+var cam_focus := CAM_HOME
+var cam_off := Vector2.ZERO
+var _cam_tw: Tween
+var frame_ms: Array = []       # 실행 중 프레임 시간 기록 (bench 용)
+var record_frames := false
 var tint_rect: ColorRect
 var flash_rect: ColorRect
 var player: ActorView
@@ -101,6 +116,10 @@ var fps_samples: Array = []
 var _anchors: Dictionary = {}
 var _shake_tw: Tween
 var _built := false
+var _summary_text := ""
+var _cue_key := ""
+var shadows: Array = []
+var _cue_col := Color.WHITE
 
 
 func setup(game_data, session, mode_ := "gauntlet", ctx_ := {}) -> void:
@@ -111,6 +130,7 @@ func setup(game_data, session, mode_ := "gauntlet", ctx_ := {}) -> void:
 	var st: Dictionary = ctx.get("settings", {})
 	quality = int(st.get("quality", 2))
 	shake_on = bool(st.get("shake", true))
+	flash_on = bool(st.get("flash", true))
 	speed_mode = int(st.get("speed", 0))
 
 
@@ -126,6 +146,7 @@ func _ready() -> void:
 		_anchors = parsed
 	_build()
 	_built = true
+	fx.warm_up()
 	_start_battle_visuals()
 	refresh()
 	_deal_anim()
@@ -134,42 +155,55 @@ func _ready() -> void:
 # ================================================================ 빌드
 
 func _build() -> void:
+	# 전장: 잘라내기 영역(world_clip) 안의 world 만 카메라(줌·흔들림)를 받는다. UI는 고정.
+	world_clip = Control.new()
+	world_clip.name = "WorldClip"
+	world_clip.size = Vector2(1920, WORLD_H)
+	world_clip.clip_contents = true
+	world_clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(world_clip)
 	world = Node2D.new()
 	world.name = "World"
-	add_child(world)
+	world_clip.add_child(world)
 	var bg := Sprite2D.new()
 	bg.name = "Background"
 	bg.texture = C.tex(data.dungeon.get("region", {}).get("background", "assets/backgrounds/battle/bg_act01_cathedral.png"))
 	bg.centered = false
-	bg.position = Vector2(-40, -22)
+	bg.position = Vector2(-80, -12)
 	if bg.texture != null:
-		bg.scale = Vector2(2000.0 / bg.texture.get_width(), 1125.0 / bg.texture.get_height())
+		bg.scale = Vector2(2080.0 / bg.texture.get_width(), 1170.0 / bg.texture.get_height())
 	world.add_child(bg)
 	tint_rect = ColorRect.new()
 	tint_rect.color = Color(0, 0, 0, 0)
-	tint_rect.position = Vector2(-60, -40)
-	tint_rect.size = Vector2(2040, 1160)
+	tint_rect.position = Vector2(-120, -80)
+	tint_rect.size = Vector2(2160, 900)
 	tint_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	world.add_child(tint_rect)
+	# 접지 그림자: 부드러운 타원 (적 그림자는 전투 시작 때 몸집에 맞춘다)
 	for x in [PLAYER_X, ENEMY_X]:
-		var sh := C.panel(world, Rect2(x - 170, GROUND_Y - 16, 340, 30), C.sb(Color(0, 0, 0, 0.5), Color(0, 0, 0, 0), 0, 150))
-		sh.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var sh := Sprite2D.new()
+		sh.texture = _shadow_tex()
+		sh.modulate = Color(0, 0, 0, 0.62)
+		sh.position = Vector2(x, GROUND_Y - 2)
+		sh.scale = Vector2(3.4, 0.5)
+		world.add_child(sh)
+		shadows.append(sh)
 
 	# 주인공: 자세 6종 (v11 정제 컷아웃). 대기는 고해상도 원본.
 	player = ActorView.new()
 	player.name = "Player"
 	player.facing = 1.0
-	player.height_px = 410.0
+	player.height_px = PLAYER_H
 	player.position = Vector2(PLAYER_X, GROUND_Y)
 	world.add_child(player)
-	var a_hi: Dictionary = _anchors.get("player", {})
-	var hi_h := float(a_hi.get("bottom", 1288)) - float(a_hi.get("top", 0))
-	player.add_pose("idle", C.tex("assets/v11/actors/player.png"), a_hi, 410.0 / hi_h)
 	var a_idle: Dictionary = _anchors.get("player_idle", {})
-	var pose_scale := 410.0 / (float(a_idle.get("bottom", 466)) - float(a_idle.get("top", 4)))
-	var adjust := {"cast": 0.0, "guard": 0.0, "hit": 0.0, "victory": 0.0, "defeat": 0.0}
+	var pose_scale := PLAYER_H / (float(a_idle.get("bottom", 466)) - float(a_idle.get("top", 4)))
+	player.add_pose("idle", C.tex("assets/v11/actors/player_idle.png"), a_idle, pose_scale)
 	for pn in ["cast", "guard", "hit", "victory", "defeat"]:
-		player.add_pose(pn, C.tex("assets/v11/actors/player_%s.png" % pn), _anchors.get("player_" + pn, {}), pose_scale, adjust[pn])
+		player.add_pose(pn, C.tex("assets/v11/actors/player_%s.png" % pn), _anchors.get("player_" + pn, {}), pose_scale, 0.0)
+
+	var a_cast: Dictionary = _anchors.get("player_cast", {})
+	player.hand_offset = Vector2((446.0 - float(a_cast.get("mass_x", 220.2))) * pose_scale + 22.0, (68.0 - float(a_cast.get("bottom", 464))) * pose_scale)
 
 	enemy = ActorView.new()
 	enemy.name = "Enemy"
@@ -186,6 +220,27 @@ func _build() -> void:
 	fx.flash.connect(_flash)
 	fx.hitstop.connect(_hitstop)
 	fx.tint.connect(_tint)
+	fx.camera.connect(_cam_to)
+	fx.actor_light.connect(_actor_light)
+	fx.cue.connect(_on_fx_cue)
+
+	# 전장 아래쪽을 조작 영역으로 자연스럽게 잇는 그라데이션 (전장 위, UI 아래)
+	var fade := TextureRect.new()
+	var g := Gradient.new()
+	g.set_color(0, Color(C.C_BG.r, C.C_BG.g, C.C_BG.b, 0.0))
+	g.set_color(1, Color(C.C_BG.r, C.C_BG.g, C.C_BG.b, 0.92))
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.fill_from = Vector2(0, 0)
+	gt.fill_to = Vector2(0, 1)
+	gt.width = 8
+	gt.height = 64
+	fade.texture = gt
+	fade.stretch_mode = TextureRect.STRETCH_SCALE
+	fade.position = Vector2(0, WORLD_H - 46)
+	fade.size = Vector2(1920, 46)
+	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	world_clip.add_child(fade)
 
 	float_layer = Control.new()
 	float_layer.name = "FloatText"
@@ -194,12 +249,12 @@ func _build() -> void:
 	add_child(float_layer)
 
 	_build_status_panels()
-	var lower := C.panel(self, Rect2(0, 568, 1920, 512), C.sb(Color(C.C_BG.r, C.C_BG.g, C.C_BG.b, 0.94), C.C_GOLD, 0, 0))
+	var lower := C.panel(self, Rect2(0, WORLD_H, 1920, 1080 - WORLD_H), C.sb(Color(C.C_BG.r, C.C_BG.g, C.C_BG.b, 0.97), C.C_GOLD, 0, 0))
 	lower.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	lower.name = "LowerBackdrop"
 	var line := ColorRect.new()
-	line.color = C.C_GOLD
-	line.position = Vector2(0, 568)
+	line.color = Color(C.C_GOLD.r, C.C_GOLD.g, C.C_GOLD.b, 0.7)
+	line.position = Vector2(0, WORLD_H)
 	line.size = Vector2(1920, 2)
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(line)
@@ -208,8 +263,8 @@ func _build() -> void:
 
 	blocker = Control.new()
 	blocker.name = "InputBlocker"
-	blocker.position = Vector2(0, 566)
-	blocker.size = Vector2(1920, 514)
+	blocker.position = Vector2(0, WORLD_H)
+	blocker.size = Vector2(1920, 1080 - WORLD_H)
 	blocker.mouse_filter = Control.MOUSE_FILTER_STOP
 	blocker.visible = false
 	add_child(blocker)
@@ -218,84 +273,105 @@ func _build() -> void:
 
 	flash_rect = ColorRect.new()
 	flash_rect.color = Color(1, 1, 1, 0)
-	flash_rect.size = Vector2(1920, 1080)
+	flash_rect.size = Vector2(1920, WORLD_H)
 	flash_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(flash_rect)
+	world_clip.add_child(flash_rect)
 
 	banner = Control.new()
 	banner.name = "FusionBanner"
-	banner.position = Vector2(660, 96)
-	banner.size = Vector2(600, 150)
+	banner.position = Vector2(700, 62)
+	banner.size = Vector2(520, 120)
 	banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	banner.modulate.a = 0.0
 	add_child(banner)
-	C.panel(banner, Rect2(0, 0, 600, 150), C.sb(Color(0.08, 0.05, 0.12, 0.92), C.C_PURPLE, 3, 10)).mouse_filter = Control.MOUSE_FILTER_IGNORE
-	banner_art = C.image(banner, "", Rect2(8, 8, 224, 134), true)
+	C.panel(banner, Rect2(0, 0, 520, 120), C.sb(Color(0.08, 0.05, 0.12, 0.9), C.C_PURPLE, 3, 10)).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	banner_art = C.image(banner, "", Rect2(8, 8, 174, 104), true)
 	banner_art.clip_contents = true
-	banner_lbl = C.serif(C.lbl(banner, "", 40, C.C_GOLD_HI, Vector2(244, 20), 348))
-	C.lbl(banner, "융합 마법", 22, C.C_PURPLE, Vector2(246, 90), 340)
+	banner_lbl = C.serif(C.lbl(banner, "", 38, C.C_GOLD_HI, Vector2(196, 12), 316))
+	C.lbl(banner, "융합 마법", 22, C.C_PURPLE, Vector2(198, 72), 300)
 
-	toast_lbl = C.lbl(self, "", 28, C.C_TEXT, Vector2(460, 508), 1000, HORIZONTAL_ALIGNMENT_CENTER)
+	toast_lbl = C.lbl(self, "", 28, C.C_TEXT, Vector2(460, 592), 1000, HORIZONTAL_ALIGNMENT_CENTER)
 	toast_lbl.add_theme_constant_override("outline_size", 8)
 	toast_lbl.modulate.a = 0.0
 	_build_overlay()
 
 
+func _shadow_tex() -> Texture2D:
+	var g := Gradient.new()
+	g.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
+	g.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0.55), Color(1, 1, 1, 0)])
+	var t := GradientTexture2D.new()
+	t.gradient = g
+	t.fill = GradientTexture2D.FILL_RADIAL
+	t.fill_from = Vector2(0.5, 0.5)
+	t.fill_to = Vector2(1.0, 0.5)
+	t.width = 128
+	t.height = 128
+	return t
+
+
 func _build_hud() -> void:
-	var st := C.sb(Color(0.06, 0.05, 0.08, 0.94), C.C_GOLD, 0, 0)
-	st.border_width_bottom = 2
-	var hud := C.panel(self, Rect2(0, 0, 1920, 70), st)
+	# 상단 띠: 전장을 가리지 않게 반투명, 조작 버튼은 그대로 유지
+	var hud := C.panel(self, Rect2(0, 0, 1920, 56), C.sb(Color(0.03, 0.02, 0.05, 0.62), Color(0, 0, 0, 0), 0, 0))
 	hud.name = "HUD"
-	C.serif(C.lbl(hud, "ELEMENTAL", 36, C.C_GOLD, Vector2(26, 8)))
-	hud_battle = C.lbl(hud, "", 26, C.C_TEXT, Vector2(290, 16), 560)
-	hud_turn = C.lbl(hud, "", 26, C.C_TEXT, Vector2(860, 16), 120)
-	hud_gold = C.lbl(hud, "", 24, C.C_GOLD_HI, Vector2(980, 18), 150)
-	hud_fps = C.lbl(hud, "", 18, C.C_DIM, Vector2(1130, 24), 90)
-	C.lbl(hud, "속도", 22, C.C_DIM, Vector2(1226, 20))
+	C.serif(C.lbl(hud, "ELEMENTAL", 32, C.C_GOLD, Vector2(26, 4)))
+	hud_battle = C.lbl(hud, "", 24, C.C_TEXT, Vector2(280, 10), 600)
+	hud_turn = C.bold(C.lbl(hud, "", 24, C.C_GOLD_HI, Vector2(890, 10), 110))
+	hud_gold = C.lbl(hud, "", 23, C.C_GOLD_HI, Vector2(1010, 11), 150)
+	hud_fps = C.lbl(hud, "", 18, C.C_DIM, Vector2(1160, 16), 80)
+	C.lbl(hud, "속도", 21, C.C_DIM, Vector2(1240, 12))
 	var names := ["1x", "2x", "즉시"]
 	for i in 3:
-		speed_btns.append(C.btn(hud, names[i], Rect2(1280 + i * 78, 12, 72, 46), on_speed.bind(i), 20))
-	btn_quality = C.btn(hud, "", Rect2(1528, 12, 176, 46), _on_quality, 20)
-	btn_pause = C.btn(hud, "일시정지 (Esc)", Rect2(1714, 12, 190, 46), func(): pause_requested.emit(), 20)
+		speed_btns.append(C.btn(hud, names[i], Rect2(1290 + i * 76, 7, 70, 42), on_speed.bind(i), 21))
+	btn_quality = C.btn(hud, "", Rect2(1528, 7, 176, 42), _on_quality, 21)
+	btn_pause = C.btn(hud, "일시정지 (Esc)", Rect2(1714, 7, 190, 42), func(): pause_requested.emit(), 21)
 
 
 func _build_status_panels() -> void:
-	var pp := C.panel(self, Rect2(24, 84, 370, 140))
+	var soft := C.sb(Color(0.04, 0.03, 0.06, 0.5), Color(0, 0, 0, 0), 0, 12)
+	var pp := C.panel(self, Rect2(24, 64, 424, 132), soft)
 	pp.name = "PlayerStatus"
-	C.bold(C.lbl(pp, "은발의 마도사", 24, C.C_GOLD, Vector2(16, 6)))
-	p_hp_ghost = C.bar(pp, Rect2(16, 46, 338, 34), Color(1.0, 0.9, 0.6))
-	p_hp_bar = C.bar(pp, Rect2(16, 46, 338, 34), C.C_RED)
+	pp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	C.bold(C.lbl(pp, "은발의 마도사", 26, C.C_TEXT, Vector2(16, 4)))
+	p_hp_ghost = C.bar(pp, Rect2(16, 44, 392, 18), Color(1.0, 0.9, 0.6))
+	p_hp_bar = C.bar(pp, Rect2(16, 44, 392, 18), C.C_RED)
 	p_hp_bar.add_theme_stylebox_override("background", StyleBoxEmpty.new())
-	p_hp_lbl = C.bold(C.lbl(p_hp_bar, "", 23, Color.WHITE, Vector2(0, -1), 338, HORIZONTAL_ALIGNMENT_CENTER))
+	p_hp_lbl = C.bold(C.lbl(pp, "", 25, Color.WHITE, Vector2(16, 64), 150))
 	p_hp_lbl.add_theme_constant_override("outline_size", 6)
-	C.image(pp, "assets/icons/interface/guard.png", Rect2(14, 90, 40, 40))
-	p_guard_lbl = C.bold(C.lbl(pp, "", 24, C.C_BLUE, Vector2(58, 92), 110))
-	p_preview_lbl = C.lbl(pp, "", 23, C.C_TEXT, Vector2(160, 93), 194, HORIZONTAL_ALIGNMENT_RIGHT)
+	C.image(pp, "assets/icons/interface/guard.png", Rect2(166, 64, 34, 34))
+	p_guard_lbl = C.bold(C.lbl(pp, "", 23, C.C_BLUE, Vector2(202, 66), 110))
+	p_preview_lbl = C.lbl(pp, "", 23, C.C_TEXT, Vector2(16, 98), 392)
 	relic_box = Control.new()
 	relic_box.name = "Relics"
-	relic_box.position = Vector2(24, 232)
+	relic_box.position = Vector2(28, 204)
 	relic_box.size = Vector2(370, 110)
 	add_child(relic_box)
 
-	var ep := C.panel(self, Rect2(1500, 84, 400, 262))
+	var ep := C.panel(self, Rect2(1472, 64, 424, 176), soft)
 	ep.name = "EnemyStatus"
-	e_name_lbl = C.bold(C.lbl(ep, "", 28, C.C_TEXT, Vector2(16, 6), 280))
-	e_tag_lbl = C.bold(C.lbl(ep, "", 22, C.C_RED, Vector2(296, 10), 90, HORIZONTAL_ALIGNMENT_RIGHT))
-	e_hp_ghost = C.bar(ep, Rect2(16, 48, 368, 34), Color(1.0, 0.9, 0.6))
-	e_hp_bar = C.bar(ep, Rect2(16, 48, 368, 34), C.C_RED)
+	ep.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	e_tag_lbl = C.bold(C.lbl(ep, "", 22, C.C_RED, Vector2(16, 8), 90))
+	e_name_lbl = C.bold(C.lbl(ep, "", 26, C.C_TEXT, Vector2(108, 4), 300, HORIZONTAL_ALIGNMENT_RIGHT))
+	e_hp_ghost = C.bar(ep, Rect2(16, 44, 392, 18), Color(1.0, 0.9, 0.6))
+	e_hp_bar = C.bar(ep, Rect2(16, 44, 392, 18), C.C_RED)
 	e_hp_bar.add_theme_stylebox_override("background", StyleBoxEmpty.new())
-	e_hp_lbl = C.bold(C.lbl(e_hp_bar, "", 23, Color.WHITE, Vector2(0, -1), 368, HORIZONTAL_ALIGNMENT_CENTER))
+	e_preview_lbl = C.lbl(ep, "", 22, C.C_TEXT, Vector2(16, 66), 250)
+	e_hp_lbl = C.bold(C.lbl(ep, "", 25, Color.WHITE, Vector2(258, 64), 150, HORIZONTAL_ALIGNMENT_RIGHT))
 	e_hp_lbl.add_theme_constant_override("outline_size", 6)
-	e_elem_icon = C.image(ep, "", Rect2(14, 88, 44, 44))
-	e_elem_lbl = C.lbl(ep, "", 23, C.C_TEXT, Vector2(62, 93), 130)
-	e_weak_icon = C.image(ep, "", Rect2(196, 88, 44, 44))
-	e_weak_lbl = C.bold(C.lbl(ep, "", 23, C.C_GOLD_HI, Vector2(244, 93), 150))
-	e_armor_lbl = C.lbl(ep, "", 22, C.C_TEXT, Vector2(16, 138), 370)
+	# 짧은 칩: 원소 / 약점 / 방어 (자세한 설명은 툴팁)
+	var chip := C.sb(Color(0.05, 0.04, 0.07, 0.86), C.C_GOLD.darkened(0.35), 1, 8)
+	var c1 := C.panel(ep, Rect2(16, 100, 86, 34), chip)
+	e_elem_icon = C.image(c1, "", Rect2(3, 2, 30, 30))
+	e_elem_lbl = C.lbl(c1, "", 21, C.C_TEXT, Vector2(36, 2), 48)
+	var c2 := C.panel(ep, Rect2(108, 100, 186, 34), C.sb(Color(0.16, 0.12, 0.04, 0.9), C.C_GOLD_HI, 1, 8))
+	e_weak_icon = C.image(c2, "", Rect2(3, 2, 30, 30))
+	e_weak_lbl = C.bold(C.lbl(c2, "", 21, C.C_GOLD_HI, Vector2(36, 2), 148))
+	e_armor_chip = C.panel(ep, Rect2(300, 100, 108, 34), chip)
+	e_armor_lbl = C.lbl(e_armor_chip, "", 21, C.C_TEXT, Vector2(0, 2), 108, HORIZONTAL_ALIGNMENT_CENTER)
 	e_status_box = Control.new()
-	e_status_box.position = Vector2(14, 172)
-	e_status_box.size = Vector2(372, 46)
+	e_status_box.position = Vector2(16, 138)
+	e_status_box.size = Vector2(392, 36)
 	ep.add_child(e_status_box)
-	e_preview_lbl = C.lbl(ep, "", 22, C.C_TEXT, Vector2(16, 224), 370)
 
 
 func _build_timeline() -> void:
@@ -304,16 +380,15 @@ func _build_timeline() -> void:
 	tl.size = Vector2(1920, 1080)
 	tl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(tl)
-	C.bold(C.lbl(tl, "행동 순서", 28, C.C_GOLD, Vector2(30, 578)))
-	count_lbl = C.lbl(tl, "", 23, C.C_TEXT, Vector2(30, 618), 250)
-	C.lbl(tl, "각 칸: 내 행동 → 적 행동", 20, C.C_DIM, Vector2(30, 654), 262)
-	C.lbl(tl, "융합: 인접 2장, 뒤 칸 발동", 20, C.C_DIM, Vector2(30, 682), 262)
-	C.lbl(tl, "◀ ▶ 는 묶음째 이동", 20, C.C_DIM, Vector2(30, 710), 262)
+	C.bold(C.lbl(tl, "행동 순서", 26, C.C_GOLD, Vector2(34, 648)))
+	count_lbl = C.lbl(tl, "", 22, C.C_TEXT, Vector2(34, 683), 290)
+	C.lbl(tl, "칸마다 내 행동 → 적 행동", 21, C.C_DIM, Vector2(34, 711), 296)
+	C.lbl(tl, "융합: 인접 2장, 뒤 칸 발동", 21, C.C_DIM, Vector2(34, 738), 296)
+	var gap := SLOT_STEP - SLOT_W
 	for i in 3:
-		var bx := SLOT_X0 + i * SLOT_STEP - 8
 		var band := Control.new()
-		band.position = Vector2(bx, 614)
-		band.size = Vector2(SLOT_W * 2 + (SLOT_STEP - SLOT_W) + 16, 98)
+		band.position = Vector2(SLOT_X0 + i * SLOT_STEP - 6, 646)
+		band.size = Vector2(SLOT_W * 2 + gap + 12, 94)
 		band.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		band.visible = false
 		band.clip_contents = true
@@ -326,63 +401,65 @@ func _build_timeline() -> void:
 	for i in 4:
 		var x := SLOT_X0 + i * SLOT_STEP
 		var d := {}
-		d["intent"] = C.panel(tl, Rect2(x, 576, SLOT_W, 38), C.sb(Color(0.12, 0.1, 0.13, 0.95), C.C_DIM, 1, 6))
-		d["num"] = C.bold(C.lbl(d["intent"], str(i + 1), 23, C.C_GOLD, Vector2(8, 2)))
-		d["atk_icon"] = C.image(d["intent"], "assets/icons/interface/attack.png", Rect2(28, 3, 32, 32))
-		d["atk"] = C.bold(C.lbl(d["intent"], "", 23, C.C_TEXT, Vector2(62, 2), 100))
-		d["atk_pv"] = C.lbl(d["intent"], "", 21, C.C_TEXT, Vector2(134, 4), 120, HORIZONTAL_ALIGNMENT_RIGHT)
-		d["box"] = C.panel(tl, Rect2(x, 620, SLOT_W, 86), C.sb(Color(0.16, 0.14, 0.2, 0.9), C.C_GOLD.darkened(0.3), 2, 8))
-		d["icon"] = C.image(d["box"], "", Rect2(8, 9, 68, 68), true)
+		d["box"] = C.panel(tl, Rect2(x, 650, SLOT_W, 86), C.sb(Color(0.16, 0.14, 0.2, 0.9), C.C_GOLD.darkened(0.3), 2, 8))
+		# 칸 머리줄: 번호 + 적 행동 예고 + 그 공격의 예상 결과
+		d["intent"] = C.panel(tl, Rect2(x + 3, 653, SLOT_W - 6, 28), C.sb(Color(0.12, 0.1, 0.13, 0.95), C.C_DIM, 1, 5))
+		d["intent"].mouse_filter = Control.MOUSE_FILTER_IGNORE
+		d["num"] = C.bold(C.lbl(d["intent"], str(i + 1), 22, C.C_GOLD, Vector2(8, -2)))
+		d["atk_icon"] = C.image(d["intent"], "assets/icons/interface/attack.png", Rect2(26, 1, 26, 26))
+		d["atk"] = C.bold(C.lbl(d["intent"], "", 22, C.C_TEXT, Vector2(54, -2), 100))
+		d["atk_pv"] = C.lbl(d["intent"], "", 21, C.C_TEXT, Vector2(120, -1), 140, HORIZONTAL_ALIGNMENT_RIGHT)
+		d["icon"] = C.image(d["box"], "", Rect2(8, 35, 46, 46), true)
 		d["icon"].clip_contents = true
-		d["name"] = C.bold(C.lbl(d["box"], "", 23, C.C_TEXT, Vector2(84, 8), 170))
-		d["val"] = C.lbl(d["box"], "", 21, C.C_TEXT, Vector2(84, 44), 172)
-		d["left"] = C.btn(tl, "◀", Rect2(x, 710, 58, 32), _on_move.bind(i, -1), 18)
-		d["remove"] = C.btn(tl, "빼기", Rect2(x + 64, 710, 132, 32), _on_slot_remove.bind(i), 19)
-		d["right"] = C.btn(tl, "▶", Rect2(x + 202, 710, 58, 32), _on_move.bind(i, 1), 18)
+		d["name"] = C.bold(C.lbl(d["box"], "", 23, C.C_TEXT, Vector2(62, 27), 204))
+		d["val"] = C.lbl(d["box"], "", 21, C.C_TEXT, Vector2(62, 54), 206)
+		d["left"] = C.btn(tl, "◀", Rect2(x, 739, 58, 28), _on_move.bind(i, -1), 18)
+		d["remove"] = C.btn(tl, "빼기", Rect2(x + 64, 739, SLOT_W - 128, 28), _on_slot_remove.bind(i), 21)
+		d["right"] = C.btn(tl, "▶", Rect2(x + SLOT_W - 58, 739, 58, 28), _on_move.bind(i, 1), 18)
 		slot_nodes.append(d)
 	for i in 3:
-		var fxp := SLOT_X0 + i * SLOT_STEP + SLOT_W + 3
-		var b := C.btn(tl, "융합", Rect2(fxp, 634, SLOT_STEP - SLOT_W - 6, 58), on_fuse.bind(i), 18, C.C_PURPLE)
+		var b := C.btn(tl, "융\n합", Rect2(SLOT_X0 + i * SLOT_STEP + SLOT_W + 3, 656, gap - 6, 74), on_fuse.bind(i), 21, C.C_PURPLE)
 		b.visible = false
 		fuse_btns.append(b)
-	var sp := C.panel(tl, Rect2(1560, 576, 340, 166), C.sb(Color(0.1, 0.09, 0.12, 0.95), C.C_GOLD, 2, 10))
+	var sp := C.panel(tl, Rect2(1576, 646, 328, 126), C.sb(Color(0.1, 0.09, 0.12, 0.95), C.C_GOLD, 2, 10))
 	sp.name = "PreviewSummary"
 	summary_lbl = RichTextLabel.new()
 	summary_lbl.bbcode_enabled = true
 	summary_lbl.scroll_active = false
-	summary_lbl.position = Vector2(14, 6)
-	summary_lbl.size = Vector2(318, 158)
+	summary_lbl.position = Vector2(12, 2)
+	summary_lbl.size = Vector2(312, 124)
 	summary_lbl.add_theme_font_size_override("normal_font_size", 21)
 	summary_lbl.add_theme_font_override("bold_font", C.font_bold)
-	summary_lbl.add_theme_font_size_override("bold_font_size", 22)
+	summary_lbl.add_theme_font_size_override("bold_font_size", 21)
+	summary_lbl.add_theme_constant_override("line_separation", -3)
 	summary_lbl.add_theme_color_override("default_color", C.C_TEXT)
 	summary_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sp.add_child(summary_lbl)
 
 
 func _build_hand() -> void:
-	var hand := Control.new()
-	hand.name = "Hand"
-	hand.size = Vector2(1920, 1080)
-	hand.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(hand)
-	C.bold(C.lbl(hand, "딜러가 배분한 카드 — 6장 중 최대 4장 (클릭: 넣기 / 다시 클릭: 빼기)", 21, C.C_GOLD, Vector2(34, 746)))
+	hand_root = Control.new()
+	hand_root.name = "Hand"
+	hand_root.size = Vector2(1920, 1080)
+	hand_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(hand_root)
+	var hand := hand_root
 	for i in 6:
 		var cv := CardView.new()
 		cv.index = i
-		cv.home = Vector2(30 + i * 216, 782)
+		cv.home = Vector2(34 + i * 216, 786)
 		cv.position = cv.home
 		cv.pressed.connect(on_card_pressed.bind(i))
 		hand.add_child(cv)
 		cards.append(cv)
-	btn_guard = C.btn(hand, "기본 방어 (+%d)" % int(data.rules["fallback_guard"]), Rect2(1340, 780, 270, 70), on_guard, 24, C.C_BLUE)
-	btn_cancel = C.btn(hand, "선택 취소", Rect2(1340, 858, 270, 58), on_cancel, 22)
+	btn_guard = C.btn(hand, "기본 방어 (+%d)" % int(data.rules["fallback_guard"]), Rect2(1344, 784, 266, 64), on_guard, 24, C.C_BLUE)
+	btn_cancel = C.btn(hand, "선택 취소", Rect2(1344, 856, 266, 54), on_cancel, 22)
 	btn_redeal = TextureButton.new()
 	btn_redeal.name = "RedealButton"
 	btn_redeal.texture_normal = C.tex("assets/ui/redeal_button.png")
 	btn_redeal.ignore_texture_size = true
 	btn_redeal.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
-	btn_redeal.position = Vector2(1336, 922)
+	btn_redeal.position = Vector2(1338, 914)
 	btn_redeal.size = Vector2(278, 112)
 	btn_redeal.focus_mode = Control.FOCUS_NONE
 	btn_redeal.pressed.connect(on_redeal)
@@ -391,23 +468,32 @@ func _build_hand() -> void:
 	redeal_lbl.size.y = 112
 	redeal_lbl.clip_text = false
 	redeal_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	btn_ring = C.btn(hand, "반지: 1장 교체", Rect2(1340, 1038, 132, 36), _on_pick.bind("partial"), 17, C.C_PURPLE)
-	btn_hourglass = C.btn(hand, "모래시계: 보관", Rect2(1478, 1038, 132, 36), _on_pick.bind("keep"), 17, C.C_PURPLE)
+	btn_ring = C.btn(hand, "반지: 교체", Rect2(1344, 1030, 130, 40), _on_pick.bind("partial"), 21, C.C_PURPLE)
+	btn_hourglass = C.btn(hand, "모래시계", Rect2(1480, 1030, 130, 40), _on_pick.bind("keep"), 21, C.C_PURPLE)
+	btn_ring.tooltip_text = "운명의 반지: 선택하지 않은 카드 1장을 다시 뽑는다"
+	btn_hourglass.tooltip_text = "모래시계: 카드 1장을 다음 배분까지 보관한다"
 	btn_execute = TextureButton.new()
 	btn_execute.name = "ExecuteButton"
 	btn_execute.texture_normal = C.tex("assets/ui/execute_button.png")
 	btn_execute.ignore_texture_size = true
 	btn_execute.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
-	btn_execute.position = Vector2(1620, 800)
+	btn_execute.position = Vector2(1620, 792)
 	btn_execute.size = Vector2(290, 158)
 	btn_execute.focus_mode = Control.FOCUS_NONE
 	btn_execute.pressed.connect(on_execute)
 	hand.add_child(btn_execute)
 	var el := C.serif(C.lbl(btn_execute, "전투 실행", 34, Color("#FFF1CF"), Vector2(0, 54), 290, HORIZONTAL_ALIGNMENT_CENTER))
 	el.add_theme_constant_override("outline_size", 8)
-	var keys := C.lbl(hand, "Space 실행 · 1~6 카드 · G 방어\nR 재배분 · Backspace 취소 · Esc 정지", 18, C.C_DIM, Vector2(1616, 972), 300, HORIZONTAL_ALIGNMENT_CENTER)
-	keys.size.y = 64
-	keys.clip_text = false
+	keys_lbl = C.lbl(hand, "Space 실행 · 1~6 카드\nG 방어 · R 재배분\nBackspace 취소 · Esc 정지", 21, C.C_DIM, Vector2(1616, 956), 300, HORIZONTAL_ALIGNMENT_CENTER)
+	keys_lbl.size.y = 100
+	keys_lbl.clip_text = false
+	# 실행 중 읽기 전용 표시 (조작 영역은 그대로 보이되 입력만 잠근다)
+	exec_lbl = C.bold(C.lbl(hand_root.get_parent(), "실행 중 · 입력 잠금
+위 '즉시' 버튼으로
+연출 건너뛰기", 22, C.C_GOLD_HI, Vector2(1616, 956), 300, HORIZONTAL_ALIGNMENT_CENTER))
+	exec_lbl.size.y = 100
+	exec_lbl.clip_text = false
+	exec_lbl.visible = false
 
 
 func _build_overlay() -> void:
@@ -436,13 +522,17 @@ func _start_battle_visuals() -> void:
 	var a: Dictionary = _anchors.get(e["id"], {})
 	var tex: Texture2D = C.tex(e["art"])
 	var tier: String = run.state.enemy_tier
-	var target_h := 450.0 if tier == "boss" else (410.0 if tier == "elite" else 380.0)
+	var target_h := 480.0 if tier == "boss" else (450.0 if tier == "elite" else 430.0)
 	var content_h := float(a.get("bottom", tex.get_height())) - float(a.get("top", 0))
 	enemy.poses.clear()
 	enemy.pose = ""
 	enemy.height_px = target_h
 	enemy.floaty = e["id"] == "abyss_wraith"
 	enemy.add_pose("idle", tex, a, target_h / content_h)
+	if shadows.size() > 1:
+		var ew := (float(a.get("right", tex.get_width())) - float(a.get("left", 0))) * target_h / content_h
+		shadows[1].scale = Vector2(ew / 128.0 * 1.15, 0.62)
+		shadows[1].visible = not enemy.floaty
 	enemy.appear()
 	enemy.sprite.self_modulate = Color(1.0, 0.8, 0.8) if tier == "elite" else Color.WHITE
 	player.dead = false
@@ -497,11 +587,13 @@ func refresh() -> void:
 	e_tag_lbl.text = {"boss": "보스", "elite": "정예"}.get(tier, "")
 	var el: String = e["element"]
 	e_elem_icon.texture = C.tex("assets/icons/elements/%s.png" % el)
-	e_elem_lbl.text = "%s 속성" % GameData.ELEMENT_KO[el]
+	e_elem_lbl.text = String(GameData.ELEMENT_KO[el]).split("(")[0]
+	e_elem_lbl.get_parent().tooltip_text = "적의 속성: %s" % GameData.ELEMENT_KO[el]
 	e_elem_lbl.add_theme_color_override("font_color", GameData.ELEMENT_COLOR[el].lightened(0.25))
 	var wk: String = data.weakness_of(el)
 	e_weak_icon.texture = C.tex("assets/icons/elements/%s.png" % wk)
-	e_weak_lbl.text = "약점 %s ×%s" % [GameData.ELEMENT_KO[wk], str(data.rules["weakness_multiplier"])]
+	e_weak_lbl.text = "약점 %s ×%s" % [String(GameData.ELEMENT_KO[wk]).split("(")[0], str(data.rules["weakness_multiplier"])]
+	e_weak_lbl.get_parent().tooltip_text = "%s 속성 마법이 %s배 피해를 줍니다" % [GameData.ELEMENT_KO[wk], str(data.rules["weakness_multiplier"])]
 	_set_armor_text(st.expose)
 	_set_status_icons(st.burn, st.curse, st.expose)
 
@@ -519,12 +611,12 @@ func refresh() -> void:
 		band.visible = plan.is_fusion_start(i)
 		if plan.is_fusion_start(i):
 			b.visible = true
-			b.text = "해제"
+			b.text = "해\n제"
 			var rc: Dictionary = plan.fusion_recipe(i, data, st.hand)
 			band.get_meta("art").texture = C.tex(rc.get("art", ""))
 		elif plan.can_fuse(i, data, st.hand):
 			b.visible = true
-			b.text = "융합"
+			b.text = "융\n합"
 			var r: Dictionary = plan.fusion_recipe(i, data, st.hand)
 			b.tooltip_text = "%s: %s" % [r["ko"], effect_text(r)]
 		else:
@@ -548,11 +640,11 @@ func refresh() -> void:
 
 	var php_after: int = sm["player_hp_after"]
 	var ehp_after: int = sm["enemy_hp_after"]
-	p_preview_lbl.text = ("예상 HP %d" % php_after) if filled > 0 else ""
-	p_preview_lbl.add_theme_color_override("font_color", C.C_RED if php_after < st.player_hp else C.C_GREEN)
-	e_preview_lbl.text = ("예상 HP %d → %d" % [st.enemy_hp, ehp_after]) if filled > 0 else "카드를 골라 행동을 계획하세요"
-	e_preview_lbl.add_theme_color_override("font_color", C.C_GOLD_HI if filled > 0 else C.C_DIM)
-	var t := "[b]예상 결과[/b]\n"
+	p_preview_lbl.text = ("예상 → HP %d" % php_after) if filled > 0 else "카드를 골라 행동을 계획하세요"
+	p_preview_lbl.add_theme_color_override("font_color", C.C_DIM if filled == 0 else (Color("#FF9A8A") if php_after < st.player_hp else C.C_GREEN))
+	e_preview_lbl.text = ("예상 → %d" % ehp_after) if filled > 0 else ""
+	e_preview_lbl.add_theme_color_override("font_color", C.C_GOLD_HI)
+	var t := "[b][color=#B49A65]예상 결과[/color][/b]\n"
 	t += "내 HP %d → [color=%s]%d[/color]" % [sm["player_hp_before"], "#E0574C" if php_after < sm["player_hp_before"] else "#73C978", php_after]
 	if sm["absorbed"] > 0:
 		t += "  [color=#78AEE6](막음 %d)[/color]" % sm["absorbed"]
@@ -570,12 +662,16 @@ func refresh() -> void:
 				t += "[color=#9A9082]카드를 고르면 즉시 계산[/color]"
 			else:
 				t += "[color=#9A9082]방어는 턴 종료 시 소멸[/color]"
+	_summary_text = t
 	summary_lbl.text = t
 
 
 func _set_armor_text(expose: int) -> void:
 	var st = run.state
-	e_armor_lbl.text = "고정 방어 %d − 노출 %d = 실효 %d" % [st.enemy_armor, expose, maxi(0, st.enemy_armor - expose)]
+	var eff_armor: int = maxi(0, st.enemy_armor - expose)
+	e_armor_lbl.text = ("방어 %d" % eff_armor) if expose <= 0 else ("방어 %d→%d" % [st.enemy_armor, eff_armor])
+	e_armor_lbl.add_theme_color_override("font_color", C.C_TEXT if expose <= 0 else C.C_BLUE.lightened(0.2))
+	e_armor_chip.tooltip_text = "고정 방어 %d − 노출 %d = 실효 %d\n받는 피해마다 실효 방어만큼 줄어듭니다" % [st.enemy_armor, expose, eff_armor]
 
 
 func _set_status_icons(burn: int, curse: int, expose: int) -> void:
@@ -592,11 +688,11 @@ func _set_status_icons(burn: int, curse: int, expose: int) -> void:
 	var x := 0.0
 	for it in items:
 		var cfg: Dictionary = it[2]
-		var p := C.panel(e_status_box, Rect2(x, 0, 116, 46), C.sb(Color(0.05, 0.04, 0.07, 0.9), C.C_GOLD.darkened(0.3), 1, 6))
+		var p := C.panel(e_status_box, Rect2(x, 0, 124, 34), C.sb(Color(0.05, 0.04, 0.07, 0.9), C.C_GOLD.darkened(0.3), 1, 8))
 		p.tooltip_text = "%s %d\n%s" % [cfg.get("ko", it[0]), it[1], cfg.get("desc", "")]
-		C.image(p, cfg.get("icon", ""), Rect2(2, 2, 46, 42))
-		C.bold(C.lbl(p, "%s %d" % [cfg.get("ko", ""), it[1]], 19, C.C_TEXT, Vector2(48, 9), 66))
-		x += 122.0
+		C.image(p, cfg.get("icon", ""), Rect2(2, 1, 34, 32))
+		C.bold(C.lbl(p, "%s %d" % [cfg.get("ko", ""), it[1]], 21, C.C_TEXT, Vector2(38, 2), 84))
+		x += 130.0
 
 
 func _refresh_slot(i: int, pv: Dictionary, row: Array) -> void:
@@ -614,16 +710,16 @@ func _refresh_slot(i: int, pv: Dictionary, row: Array) -> void:
 	var atk: int = int(row[i])
 	var intent: Panel = d["intent"]
 	d["atk_icon"].visible = atk > 0
-	d["atk"].position.x = 62 if atk > 0 else 36
+	d["atk"].position.x = 54 if atk > 0 else 30
 	if atk > 0:
 		var eff_atk: int = int(ee.get("attack_eff", atk))
 		d["atk"].text = ("%d→%d" % [atk, eff_atk]) if eff_atk != atk else str(atk)
 		d["atk"].add_theme_color_override("font_color", Color("#FF9A8A"))
-		intent.add_theme_stylebox_override("panel", C.sb(Color(0.34, 0.08, 0.07, 0.95), C.C_RED, 2, 6))
+		intent.add_theme_stylebox_override("panel", C.sb(Color(0.34, 0.08, 0.07, 0.95), C.C_RED, 1, 5))
 	else:
-		d["atk"].text = "대기"
+		d["atk"].text = "적 대기"
 		d["atk"].add_theme_color_override("font_color", C.C_DIM)
-		intent.add_theme_stylebox_override("panel", C.sb(Color(0.12, 0.1, 0.13, 0.95), Color(0.3, 0.28, 0.32), 1, 6))
+		intent.add_theme_stylebox_override("panel", C.sb(Color(0.1, 0.09, 0.12, 0.95), Color(0.3, 0.28, 0.32), 1, 5))
 	var apv: Label = d["atk_pv"]
 	if plan.filled_count() == 0 or atk == 0:
 		apv.text = ""
@@ -693,9 +789,9 @@ func _refresh_card(i: int) -> void:
 	match c["effect"]:
 		"damage":
 			var dm: Dictionary = BattleEngine.calc_damage(data, val, el, st.enemy_element, st.enemy_armor, st.expose)
-			det = "적에게 %d" % dm["damage"]
+			det = "실제 %d" % dm["damage"]
 			if dm["weak"]:
-				det += " · 약점"
+				det += "·약점"
 				det_col = C.C_GOLD_HI
 		"expose":
 			det = "적 방어 -%d" % val
@@ -706,7 +802,7 @@ func _refresh_card(i: int) -> void:
 	var sts: Dictionary = data.statuses()
 	for sn in sts.keys():
 		if sts[sn].get("element", "") == el and c["effect"] in sts[sn].get("on", []):
-			det += (" · " if det != "" else "") + String(sts[sn]["ko"])
+			det += ("·" if det != "" else "") + String(sts[sn]["ko"])
 	cv.set_texts(effect_text(c, up), det, det_col)
 	var slot: int = run.plan.slot_of_hand(i)
 	var fused: bool = slot >= 0 and run.plan.fusion_at(slot) >= 0
@@ -959,11 +1055,15 @@ func on_execute() -> void:
 	busy = true
 	_skip = speed_mode == 2
 	blocker.visible = true
+	_set_readonly(true)
 	fx.speed = _spd()
 	fx.quality = quality
 	player.speed = _spd()
 	enemy.speed = _spd()
 	await _animate(result)
+	if not _skip and fx.has_wall():
+		fx.crumble_wall()
+		await _w(0.3)
 	Engine.time_scale = 1.0
 	for t in _tweens:
 		if t and t.is_valid():
@@ -972,9 +1072,12 @@ func on_execute() -> void:
 	fx.cancel()
 	tint_rect.color.a = 0.0
 	flash_rect.color.a = 0.0
-	world.position = Vector2.ZERO
+	_cam_reset(0.0)
+	player.set_light(Color.WHITE, 0.0, 0.0)
+	enemy.set_light(Color.WHITE, 0.0, 0.0)
 	busy = false
 	blocker.visible = false
+	_set_readonly(false)
 	var final_state = result["final"]
 	enemy.reset_visual(final_state.outcome == "victory")
 	if final_state.outcome != "defeat":
@@ -1061,11 +1164,13 @@ func _anim_player(ev: Dictionary) -> void:
 		return
 	if kind == "fusion_hold":
 		C.sfx("card_fuse")
-		player.cast_prepare(C.C_PURPLE)
-		fx._ring(player.hand(), C.C_PURPLE, 14.0, 0.4, 3.0)
-		fx._sparks(player.hand(), C.C_PURPLE, 0.5, true, 16)
-		float_text("융합 준비", player.head() + Vector2(0, 20), C.C_PURPLE, 34)
-		await _w(0.45)
+		# 첫 원소의 기운을 손에 모아 둔다 (다음 칸의 융합 마법까지 유지)
+		player.cast_prepare(col)
+		fx.hold_charge(player.hand(), col)
+		_actor_light("player", col.lightened(0.2), 0.6, 0.25)
+		_cam_to(1.02, player.center() + Vector2(160, 40), 0.3)
+		float_text("융합 준비", player.head() + Vector2(210, 150), C.C_PURPLE, 32)
+		await _w(0.4)
 		return
 	var eff: String = ev["effect"]
 	var self_target := eff == "guard" or eff == "heal" or eff == "guard_heal"
@@ -1075,26 +1180,50 @@ func _anim_player(ev: Dictionary) -> void:
 		applied[0] = true
 		_apply_player_impact(ev, col)
 	if kind == "fusion":
-		_show_banner({"ko": ev["name"], "art": "assets/cards/fusion/%s.png" % ev["id"]}, 1.0)
+		_show_banner({"ko": ev["name"], "art": "assets/cards/fusion/%s.png" % ev["id"]}, 0.8)
 		C.sfx("card_fuse")
 		await _w(0.22)
 	if _skip:
 		return
-	if self_target and eff != "heal":
+	var staged: bool = key in SpellFx.STAGED and quality > 0
+	_cue_key = key
+	_cue_col = col
+	if staged:
+		# 단계형 연출: 준비 동작은 지금, 발동 동작과 발동음은 연출의 release 시점에 맞춘다
+		if self_target and eff != "heal":
+			player.guard_pose(col, 0.9)
+		else:
+			player.cast_prepare(col)
+	elif self_target and eff != "heal":
 		player.guard_pose(col)
+		C.sfx(key)
 	else:
 		player.cast_prepare(col)
 		await _w(0.15)
 		if _skip:
 			return
 		player.cast_release()
-	C.sfx(key)
-	await fx.play(key, player.hand(), enemy.center(), player.center(), impact)
+		C.sfx(key)
+	var origin := player.hand()
+	await fx.play(key if quality > 0 or not (key in SpellFx.STAGED) else key, origin, enemy.center(), player.center(), impact)
 	if _skip:
 		return
 	if not applied[0]:
 		_apply_player_impact(ev, col)
 	await _w(0.16)
+
+
+## 연출 쪽 신호: 응축 시작 / 발동 순간. 시전 동작과 소리를 그 시점에 맞춘다.
+func _on_fx_cue(cue_name: String) -> void:
+	if _skip or quality == 0:
+		return
+	match cue_name:
+		"charge":
+			C.sfx("card_select")
+		"release":
+			C.sfx(_cue_key)
+			if player.pose == "cast":
+				player.cast_release()
 
 
 ## 명중 시점의 화면 표시 (수치는 이벤트에 이미 확정된 값)
@@ -1115,13 +1244,13 @@ func _apply_player_impact(ev: Dictionary, col: Color) -> void:
 			C.sfx("weakness")
 			float_text("약점!", ec + Vector2(130, -210), C.C_GOLD_HI, 40)
 			fx._ring(ec, C.C_GOLD_HI, 260.0, 0.4, 14.0)
-			_flash(C.C_GOLD_HI, 0.18)
+			_flash(C.C_GOLD_HI, 0.08)
 		if ev["armor_block"] > 0:
-			float_text("방어 -%d" % ev["armor_block"], ec + Vector2(-140, -60), C.C_DIM, 26)
+			float_text("방어 -%d" % ev["armor_block"], ec + Vector2(-150, -96), C.C_DIM, 26)
 		if int(ev.get("curse_bonus", 0)) > 0:
 			float_text("저주 +%d" % ev["curse_bonus"], ec + Vector2(150, -100), C.C_PURPLE, 28)
 		set_enemy_bar(ev["enemy_hp"])
-	var y := -40.0
+	var y := -30.0
 	for sname in ev.get("status", []):
 		if sname == "fortify":
 			continue
@@ -1175,6 +1304,7 @@ func _anim_enemy(ev: Dictionary) -> void:
 	fx._sparks(pc + Vector2(60, -30), C.C_BLUE if blocked else C.C_RED, 1.4 if strong else 0.8, false, 26)
 	fx._ring(pc + Vector2(40, 0), C.C_BLUE if blocked else C.C_RED, 220.0 if strong else 130.0, 0.3, 10.0)
 	if ev["absorbed"] > 0:
+		fx.pulse_wall()
 		fx._dome(Vector2(player.position.x, GROUND_Y), Color(0.55, 0.75, 1.0), 170.0, 0.35)
 		float_text("막음 %d" % ev["absorbed"], pc + Vector2(-90, -210), C.C_BLUE, 34)
 	if ev["hp_loss"] > 0:
@@ -1217,11 +1347,11 @@ func _pulse_relic(id: String) -> void:
 func _show_banner(recipe: Dictionary, hold: float) -> void:
 	banner_art.texture = C.tex(recipe.get("art", ""))
 	banner_lbl.text = recipe.get("ko", "")
-	banner.position.y = 70
+	banner.position.y = 44
 	var t := create_tween()
 	t.set_speed_scale(_spd())
 	t.tween_property(banner, "modulate:a", 1.0, 0.12)
-	t.parallel().tween_property(banner, "position:y", 96.0, 0.15).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.parallel().tween_property(banner, "position:y", 62.0, 0.15).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	t.tween_interval(hold)
 	t.tween_property(banner, "modulate:a", 0.0, 0.25)
 
@@ -1272,24 +1402,88 @@ func _highlight_slot(i: int) -> void:
 	slot_nodes[i]["box"].add_theme_stylebox_override("panel", C.sb(Color(0.3, 0.24, 0.12, 0.95), C.C_GOLD_HI, 4, 8))
 
 
+## 화면 흔들림: 전장만 움직인다(UI 고정). 60~100ms 안에 감쇠. 설정에서 끌 수 있다.
 func _shake(px: float) -> void:
 	if not shake_on or _skip or px <= 0.0:
 		return
+	px = minf(px, 9.0)
 	if _shake_tw != null and _shake_tw.is_valid():
 		_shake_tw.kill()
 	_shake_tw = create_tween()
-	var n := 5
+	var n := 4
 	for k in n:
 		var amp := px * (1.0 - k / float(n))
-		_shake_tw.tween_property(world, "position", Vector2(randf_range(-amp, amp), randf_range(-amp, amp) * 0.6), 0.035)
-	_shake_tw.tween_property(world, "position", Vector2.ZERO, 0.04)
+		_shake_tw.tween_property(self, "cam_off", Vector2(randf_range(-amp, amp), randf_range(-amp, amp) * 0.6), 0.022)
+	_shake_tw.tween_property(self, "cam_off", Vector2.ZERO, 0.02)
 
 
 func _flash(col: Color, strength: float) -> void:
+	if _skip or quality == 0 or not flash_on:
+		return
+	flash_rect.color = Color(col.r, col.g, col.b, clampf(strength, 0.0, 0.35))
+	create_tween().tween_property(flash_rect, "color:a", 0.0, 0.2)
+
+
+## 카메라: 전장만 확대(기본 1.02~1.04, 융합 최대 1.08). focus 는 전장 좌표.
+func _cam_to(zoom: float, focus: Vector2, dur: float) -> void:
+	if _skip:
+		return
+	if _cam_tw != null and _cam_tw.is_valid():
+		_cam_tw.kill()
+	zoom = clampf(zoom, 1.0, 1.08)
+	_cam_tw = create_tween().set_parallel()
+	_cam_tw.set_speed_scale(_spd())
+	_cam_tw.tween_property(self, "cam_zoom", zoom, maxf(dur, 0.01)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_cam_tw.tween_property(self, "cam_focus", focus, maxf(dur, 0.01)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+
+func _cam_reset(dur: float) -> void:
+	if _cam_tw != null and _cam_tw.is_valid():
+		_cam_tw.kill()
+	if dur <= 0.0:
+		cam_zoom = 1.0
+		cam_focus = CAM_HOME
+		cam_off = Vector2.ZERO
+		_apply_cam()
+		return
+	_cam_tw = create_tween().set_parallel()
+	_cam_tw.set_speed_scale(_spd())
+	_cam_tw.tween_property(self, "cam_zoom", 1.0, dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_cam_tw.tween_property(self, "cam_focus", CAM_HOME, dur)
+
+
+func _apply_cam() -> void:
+	world.scale = Vector2(cam_zoom, cam_zoom)
+	world.position = cam_focus * (1.0 - cam_zoom) + cam_off
+
+
+## 전장 좌표 → 화면 좌표 (떠오르는 글자는 UI 층에 있다)
+func to_screen(p: Vector2) -> Vector2:
+	return world.position + p * world.scale
+
+
+## 마법 빛이 캐릭터를 비춘다 (표시 전용). who: "player" / "enemy"
+func _actor_light(who: String, col: Color, amount: float, dur: float) -> void:
 	if _skip or quality == 0:
 		return
-	flash_rect.color = Color(col.r, col.g, col.b, clampf(strength, 0.0, 0.6))
-	create_tween().tween_property(flash_rect, "color:a", 0.0, 0.22)
+	# 빛은 두 캐릭터 사이(마법이 있는 쪽)에서 온다: 주인공은 오른쪽, 적은 왼쪽
+	if who == "player":
+		player.set_light(col, amount, dur, true)
+	else:
+		enemy.set_light(col, amount, dur, false)
+
+
+func _set_readonly(on: bool) -> void:
+	hand_root.modulate = Color(0.62, 0.62, 0.68) if on else Color.WHITE
+	exec_lbl.visible = on
+	keys_lbl.visible = not on
+	if on:
+		summary_lbl.text = _summary_text.replace("예상 결과", "확정된 결과 · 실행 중")
+	for d in slot_nodes:
+		for k in ["left", "remove", "right"]:
+			d[k].modulate.a = 0.35 if on else 1.0
+	for b in fuse_btns:
+		b.modulate.a = 0.35 if on else 1.0
 
 
 func _tint(col: Color, strength: float, sec: float) -> void:
@@ -1322,7 +1516,7 @@ func float_text(txt: String, pos: Vector2, col: Color, fsize: int) -> void:
 	l.add_theme_constant_override("outline_size", 10)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.size = Vector2(480, fsize * 1.5)
-	l.position = pos - Vector2(240, 0)
+	l.position = to_screen(pos) - Vector2(240, 0)
 	l.pivot_offset = l.size * 0.5
 	l.scale = Vector2(1.5, 1.5)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1341,7 +1535,7 @@ func _deal_anim() -> void:
 		if speed_mode == 2:
 			cv.show_face()
 		else:
-			cv.deal_in(0.07 * i, Vector2(1700, 760))
+			cv.deal_in(0.07 * i, Vector2(1700, 770))
 
 
 func toast(msg: String, dur: float) -> void:
@@ -1355,6 +1549,9 @@ func toast(msg: String, dur: float) -> void:
 func _process(delta: float) -> void:
 	if hud_fps == null:
 		return
+	_apply_cam()
+	if record_frames and busy:
+		frame_ms.append(delta * 1000.0 / maxf(Engine.time_scale, 0.001))
 	var fps := Engine.get_frames_per_second()
 	_fps_acc += delta
 	if _fps_acc >= 0.5:

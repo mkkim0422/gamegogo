@@ -164,18 +164,22 @@ func v03_fusions() -> void:
 	eq(data.fusions.size(), 6, "융합 6종")
 	var elem_card := {"fire": "fireball", "water": "wave", "earth": "rock", "wind": "gust", "light": "heal", "dark": "bolt"}
 	for f in data.fusions:
-		check(ResourceLoader.exists("res://" + f["art"]), "융합 이미지 존재 %s" % f["id"])
-		check(data.fx_profiles.has(f["id"]), "융합 FX 프로필 %s" % f["id"])
-		var a: String = f["first"]
-		var b: String = f["second"]
+		# 융합 데이터의 키는 a / b 이고 id 는 "a_b" 로 조합된다 (v1.0 테스트는 없는 키 id/first/second 를 읽다가
+		# 첫 줄에서 중단돼 이 묶음이 사실상 실행되지 않았다 — v1.1 에서 발견해 수정)
+		var a: String = f["a"]
+		var b: String = f["b"]
+		var fid := "%s_%s" % [a, b]
+		check(ResourceLoader.exists("res://" + String(f.get("art", "assets/cards/fusion/%s.png" % fid))), "융합 이미지 존재 %s" % fid)
+		check(data.fx_profiles.has(fid), "융합 FX 프로필 %s" % fid)
 		var r = battle("lava_golem", [elem_card[a], elem_card[b] if a != b else "flare", "heal", "heal", "heal", "heal"])
 		plan_of(r, [0, 1], [0])
-		check(r.plan.is_fusion_start(0), "융합 성립 %s" % f["id"])
+		check(r.plan.is_fusion_start(0), "융합 성립 %s" % fid)
 		var res: Dictionary = r.preview()
-		eq(pev(res, 0)["kind"], "fusion_hold", "%s 앞 칸은 대기" % f["id"])
-		eq(pev(res, 1)["kind"], "fusion", "%s 뒤 칸에서 발동" % f["id"])
-		eq(pev(res, 1)["id"], f["id"], "%s 이벤트 id" % f["id"])
-	check(data.get_recipe("fire", "wind")["id"] != data.get_recipe("wind", "fire")["id"], "화+풍 ≠ 풍+화")
+		eq(pev(res, 0)["kind"], "fusion_hold", "%s 앞 칸은 대기" % fid)
+		eq(pev(res, 1)["kind"], "fusion", "%s 뒤 칸에서 발동" % fid)
+		eq(pev(res, 1)["id"], fid, "%s 이벤트 id" % fid)
+		eq(pev(res, 1)["name"], f["ko"], "%s 이벤트 이름" % fid)
+	check(data.get_recipe("fire", "wind")["ko"] != data.get_recipe("wind", "fire")["ko"], "화+풍 ≠ 풍+화")
 	check(data.get_recipe("water", "light").is_empty(), "미지원 조합은 융합 불가")
 
 
