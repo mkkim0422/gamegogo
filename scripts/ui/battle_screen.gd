@@ -855,8 +855,9 @@ func _refresh_slot(i: int, pv: Dictionary, row: Array) -> void:
 			icon.texture = C.tex(src.get("art", ""))
 			name_l.text = src["ko"]
 			name_l.add_theme_color_override("font_color", elc.lightened(0.3))
-			val_l.text = (event_text(pe) if not pe.is_empty() else "처치 후 생략") if detailed_preview else effect_text(src)
-			val_l.add_theme_color_override("font_color", C.C_TEXT if not pe.is_empty() else C.C_DIM)
+			val_l.text = (event_text(pe) if not pe.is_empty() else "처치 후 생략") if detailed_preview else _simple_slot_text(src, st.enemy_element)
+			var weak_mark: bool = not detailed_preview and _slot_hits_weakness(src, st.enemy_element)
+			val_l.add_theme_color_override("font_color", C.C_DIM if pe.is_empty() else (C.C_GOLD_HI if weak_mark else C.C_TEXT))
 			border = C.C_PURPLE if act["kind"] == "fusion" else elc
 	d["box"].add_theme_stylebox_override("panel", C.sb(Color(0.16, 0.14, 0.2, 0.86), border, 2, 8))
 	d["remove"].disabled = plan.slots[i]["kind"] == TurnPlan.EMPTY
@@ -920,6 +921,20 @@ func effect_text(src: Dictionary, up := 0) -> String:
 		"guard_heal":
 			return "방어 %d · 회복 %d" % [src["value"], src["heal"]]
 	return ""
+
+
+## 간단 모드 행동 칸 전용: 약점 원소 공격인지(수치 계산 없이 발동 여부만).
+func _slot_hits_weakness(src: Dictionary, enemy_element: String) -> bool:
+	return src.get("effect", "") in ["damage", "expose_damage"] and data.is_weak(String(src.get("element", "")), enemy_element)
+
+
+## 간단 모드 행동 칸 글: 기본 수치 + 약점 공격일 때만 짧은 '약점' 표시. 손패 카드는 effect_text 를 그대로 쓴다.
+## '노출 N 후 피해 N' 은 글이 길어 칸 폭(206px)을 넘으므로 구분점 없이 붙인다(상세 모드의 '피해 N 약점' 과 같은 꼴).
+func _simple_slot_text(src: Dictionary, enemy_element: String) -> String:
+	var text := effect_text(src)
+	if _slot_hits_weakness(src, enemy_element):
+		text += " 약점" if src.get("effect", "") == "expose_damage" else " · 약점"
+	return text
 
 
 func event_text(ev: Dictionary) -> String:

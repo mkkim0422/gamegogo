@@ -151,7 +151,42 @@ func _ui() -> void:
 		await get_tree().process_frame
 	await wait(0.8)
 	await shot("ui_05_next_turn")
-	note("ui 캡처 5장 저장")
+	# 약점 표시 확인: 간단 모드 칸의 '약점' 글자(잘림·겹침)와 상세 모드 비교
+	var base_enemy := enemy_id
+	var base_tier := tier
+	# 용암 골렘(대지) ← 바람 공격이 약점
+	await _weak_shots("ui_06_weak_golem", ["blade", "fireball", "wall", "blade", "heal", "bolt"], [0, 1, 2, 3], [])
+	# 화염 짐승(불) ← 물 공격·물 융합(침식 붕괴: 가장 긴 글)이 약점, 침식(노출)은 표시 없음
+	enemy_id = "flame_beast"
+	tier = "normal"
+	await _weak_shots("ui_07_weak_beast", ["wave", "rock", "erosion", "wave", "fireball", "wall"], [0, 1, 2, 3], [0])
+	# 실험(융합 역할, 기본 꺼짐): 방해가 붙은 가장 긴 글 '피해 N · 방해 N · 약점'
+	enemy_id = "abyss_wraith"
+	exp_cfg = {"fusion_roles": true}
+	await _weak_shots("ui_08_weak_wraith_exp", ["fireball", "gust", "fireball", "wall", "heal", "rock"], [0, 1, 2, 3], [0])
+	exp_cfg = {}
+	enemy_id = base_enemy
+	tier = base_tier
+	note("ui 캡처 5장 + 약점 표시 6장 저장")
+
+
+func _weak_shots(name_: String, hand: Array, picks: Array, fuses: Array) -> void:
+	await _new_battle()
+	_set_hand(hand)
+	for i in picks:
+		bt.on_card_pressed(i)
+	for f in fuses:
+		bt.on_fuse(f)
+	await wait(2.4)      # 융합 알림·배너가 사라진 뒤 찍는다
+	var texts: Array = []
+	for d in bt.slot_nodes:
+		texts.append(d["val"].text)
+	note("%s 간단 모드 칸 글: %s" % [name_, str(texts)])
+	await shot(name_ + "_simple")
+	bt._toggle_preview()
+	await wait(0.3)
+	await shot(name_ + "_detail")
+	bt._toggle_preview()
 
 
 func _spell() -> void:
