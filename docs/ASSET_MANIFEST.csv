@@ -1,0 +1,51 @@
+﻿path,width,height,mode,source,status
+references/master_battle.png,1672,941,RGB,a_detailed_cinematic_game_ui_concept_art_for_el.png,기준 시안 / 규칙 오류 있음
+assets/backgrounds/battle/bg_act01_cathedral.png,1672,941,RGB,달빛과_용암의_폐허_성당.png,배경 후보 / 엔진 미검증
+assets/characters/player/player_idle.png,1199,1312,RGBA,a_highly_detailed_digital_illustration_character_c.png,RGBA 확인 / 엔진 미검증
+references/player_pose_sheet.png,1536,1024,RGBA,은빛_마도사의_여섯_가지_자세.png,원본 시트
+drafts/player_poses/idle.png,512,512,RGBA,은빛_마도사의_여섯_가지_자세.png,포즈 초안 / 배경 잔상·크기·접지점 보정 필요
+drafts/player_poses/cast.png,512,512,RGBA,은빛_마도사의_여섯_가지_자세.png,포즈 초안 / 배경 잔상·크기·접지점 보정 필요
+drafts/player_poses/guard.png,512,512,RGBA,은빛_마도사의_여섯_가지_자세.png,포즈 초안 / 배경 잔상·크기·접지점 보정 필요
+drafts/player_poses/hit.png,512,512,RGBA,은빛_마도사의_여섯_가지_자세.png,포즈 초안 / 배경 잔상·크기·접지점 보정 필요
+drafts/player_poses/victory.png,512,512,RGBA,은빛_마도사의_여섯_가지_자세.png,포즈 초안 / 배경 잔상·크기·접지점 보정 필요
+drafts/player_poses/defeat.png,512,512,RGBA,은빛_마도사의_여섯_가지_자세.png,포즈 초안 / 배경 잔상·크기·접지점 보정 필요
+references/enemy_sheet.png,1254,1254,RGBA,어둠과_불꽃의_사대_괴수.png,원본 시트
+assets/enemies/lava_golem.png,675,580,RGBA,어둠과_불꽃의_사대_괴수.png,분리 초안 / 가장자리 육안 검수 필요
+assets/enemies/undead_knight.png,604,580,RGBA,어둠과_불꽃의_사대_괴수.png,분리 초안 / 가장자리 육안 검수 필요
+assets/enemies/abyss_wraith.png,635,674,RGBA,어둠과_불꽃의_사대_괴수.png,분리 초안 / 가장자리 육안 검수 필요
+assets/enemies/flame_beast.png,619,664,RGBA,어둠과_불꽃의_사대_괴수.png,분리 초안 / 가장자리 육안 검수 필요
+references/ui_sheet.png,1448,1086,RGBA,다크_판타지_게임_ui_에셋_시트.png,원본 시트
+assets/ui/card_common.png,296,381,RGBA,다크_판타지_게임_ui_에셋_시트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/ui/card_rare.png,286,386,RGBA,다크_판타지_게임_ui_에셋_시트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/ui/card_epic.png,276,391,RGBA,다크_판타지_게임_ui_에셋_시트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/ui/card_legendary.png,296,432,RGBA,다크_판타지_게임_ui_에셋_시트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/ui/card_back.png,263,392,RGBA,다크_판타지_게임_ui_에셋_시트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/ui/fusion_card.png,348,402,RGBA,다크_판타지_게임_ui_에셋_시트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/ui/sequence_panel.png,718,278,RGBA,다크_판타지_게임_ui_에셋_시트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/ui/info_panel.png,372,257,RGBA,다크_판타지_게임_ui_에셋_시트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/ui/execute_button.png,567,304,RGBA,다크_판타지_게임_ui_에셋_시트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/ui/redeal_button.png,395,160,RGBA,다크_판타지_게임_ui_에셋_시트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/ui/large_panel.png,486,329,RGBA,다크_판타지_게임_ui_에셋_시트.png,분리 초안 / 가장자리 육안 검수 필요
+references/icon_sheet.png,1448,1086,RGBA,판타지_rpg_원소_ui_아이콘_세트.png,원본 시트
+assets/icons/elements/fire.png,222,237,RGBA,판타지_rpg_원소_ui_아이콘_세트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/icons/elements/water.png,222,237,RGBA,판타지_rpg_원소_ui_아이콘_세트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/icons/elements/earth.png,223,237,RGBA,판타지_rpg_원소_ui_아이콘_세트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/icons/elements/wind.png,222,237,RGBA,판타지_rpg_원소_ui_아이콘_세트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/icons/elements/light.png,223,237,RGBA,판타지_rpg_원소_ui_아이콘_세트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/icons/elements/dark.png,222,237,RGBA,판타지_rpg_원소_ui_아이콘_세트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/icons/status/burn.png,222,182,RGBA,판타지_rpg_원소_ui_아이콘_세트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/icons/status/wet.png,222,182,RGBA,판타지_rpg_원소_ui_아이콘_세트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/icons/status/armor.png,223,182,RGBA,판타지_rpg_원소_ui_아이콘_세트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/icons/status/curse.png,222,182,RGBA,판타지_rpg_원소_ui_아이콘_세트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/icons/status/bind.png,223,182,RGBA,판타지_rpg_원소_ui_아이콘_세트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/icons/status/buff.png,222,182,RGBA,판타지_rpg_원소_ui_아이콘_세트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/icons/interface/gold.png,187,180,RGBA,판타지_rpg_원소_ui_아이콘_세트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/icons/interface/aether.png,193,180,RGBA,판타지_rpg_원소_ui_아이콘_세트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/icons/interface/arrow.png,202,180,RGBA,판타지_rpg_원소_ui_아이콘_세트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/icons/interface/attack.png,197,180,RGBA,판타지_rpg_원소_ui_아이콘_세트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/icons/interface/guard.png,192,180,RGBA,판타지_rpg_원소_ui_아이콘_세트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/icons/interface/redeal.png,182,180,RGBA,판타지_rpg_원소_ui_아이콘_세트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/icons/interface/fusion.png,213,180,RGBA,판타지_rpg_원소_ui_아이콘_세트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/icons/interface/hp_bar.png,1185,103,RGBA,판타지_rpg_원소_ui_아이콘_세트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/icons/interface/guard_bar.png,1185,82,RGBA,판타지_rpg_원소_ui_아이콘_세트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/icons/interface/enemy_hp_bar.png,1392,165,RGBA,판타지_rpg_원소_ui_아이콘_세트.png,분리 초안 / 가장자리 육안 검수 필요

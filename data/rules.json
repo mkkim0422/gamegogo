@@ -1,0 +1,23 @@
+{
+  "player_hp": 120,
+  "hand_size": 6,
+  "slots": 4,
+  "free_redeal_per_battle": 1,
+  "weakness_multiplier": 1.25,
+  "weakness": {
+    "water": "earth",
+    "earth": "wind",
+    "wind": "fire",
+    "fire": "water",
+    "light": "dark",
+    "dark": "light"
+  },
+  "fallback_guard": 10,
+  "encounters": [
+    "undead_knight",
+    "abyss_wraith",
+    "flame_beast",
+    "lava_golem"
+  ],
+  "seed": 42
+}

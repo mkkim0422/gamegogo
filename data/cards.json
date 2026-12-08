@@ -1,0 +1,122 @@
+[
+  {
+    "id": "fireball",
+    "ko": "화염구",
+    "en": "Fireball",
+    "element": "fire",
+    "effect": "damage",
+    "value": 20,
+    "art": "assets/icons/elements/fire.png",
+    "art_status": "placeholder"
+  },
+  {
+    "id": "flare",
+    "ko": "화염 폭발",
+    "en": "Flare",
+    "element": "fire",
+    "effect": "damage",
+    "value": 24,
+    "art": "assets/icons/elements/fire.png",
+    "art_status": "placeholder"
+  },
+  {
+    "id": "wave",
+    "ko": "물의 파동",
+    "en": "Water Wave",
+    "element": "water",
+    "effect": "damage",
+    "value": 18,
+    "art": "assets/icons/elements/water.png",
+    "art_status": "placeholder"
+  },
+  {
+    "id": "erosion",
+    "ko": "침식",
+    "en": "Erosion",
+    "element": "water",
+    "effect": "expose",
+    "value": 6,
+    "art": "assets/icons/elements/water.png",
+    "art_status": "placeholder"
+  },
+  {
+    "id": "gust",
+    "ko": "돌풍",
+    "en": "Gust",
+    "element": "wind",
+    "effect": "damage",
+    "value": 16,
+    "art": "assets/icons/elements/wind.png",
+    "art_status": "placeholder"
+  },
+  {
+    "id": "blade",
+    "ko": "폭풍 칼날",
+    "en": "Gale Blade",
+    "element": "wind",
+    "effect": "damage",
+    "value": 23,
+    "art": "assets/icons/elements/wind.png",
+    "art_status": "placeholder"
+  },
+  {
+    "id": "wall",
+    "ko": "대지 방벽",
+    "en": "Earth Wall",
+    "element": "earth",
+    "effect": "guard",
+    "value": 26,
+    "art": "assets/icons/elements/earth.png",
+    "art_status": "placeholder"
+  },
+  {
+    "id": "rock",
+    "ko": "바위 충격",
+    "en": "Rock Impact",
+    "element": "earth",
+    "effect": "damage",
+    "value": 22,
+    "art": "assets/icons/elements/earth.png",
+    "art_status": "placeholder"
+  },
+  {
+    "id": "heal",
+    "ko": "빛의 회복",
+    "en": "Radiant Heal",
+    "element": "light",
+    "effect": "heal",
+    "value": 16,
+    "art": "assets/icons/elements/light.png",
+    "art_status": "placeholder"
+  },
+  {
+    "id": "purify",
+    "ko": "정화",
+    "en": "Purify",
+    "element": "light",
+    "effect": "cleanse",
+    "value": 0,
+    "art": "assets/icons/elements/light.png",
+    "art_status": "placeholder"
+  },
+  {
+    "id": "mark",
+    "ko": "암흑 표식",
+    "en": "Dark Mark",
+    "element": "dark",
+    "effect": "expose",
+    "value": 8,
+    "art": "assets/icons/elements/dark.png",
+    "art_status": "placeholder"
+  },
+  {
+    "id": "bolt",
+    "ko": "그림자 탄환",
+    "en": "Shadow Bolt",
+    "element": "dark",
+    "effect": "damage",
+    "value": 22,
+    "art": "assets/icons/elements/dark.png",
+    "art_status": "placeholder"
+  }
+]

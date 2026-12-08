@@ -1,0 +1,94 @@
+[
+  {
+    "id": "undead_knight",
+    "ko": "망자의 기사",
+    "en": "Undead Knight",
+    "element": "dark",
+    "hp": 95,
+    "armor": 0,
+    "pattern": [
+      [
+        0,
+        12,
+        0,
+        10
+      ],
+      [
+        8,
+        0,
+        16,
+        0
+      ]
+    ],
+    "art": "assets/enemies/undead_knight.png"
+  },
+  {
+    "id": "abyss_wraith",
+    "ko": "심연의 망령",
+    "en": "Abyss Wraith",
+    "element": "wind",
+    "hp": 105,
+    "armor": 0,
+    "pattern": [
+      [
+        0,
+        0,
+        25,
+        0
+      ],
+      [
+        10,
+        0,
+        0,
+        15
+      ]
+    ],
+    "art": "assets/enemies/abyss_wraith.png"
+  },
+  {
+    "id": "flame_beast",
+    "ko": "화염 포식자",
+    "en": "Flame Beast",
+    "element": "fire",
+    "hp": 125,
+    "armor": 0,
+    "pattern": [
+      [
+        10,
+        0,
+        18,
+        0
+      ],
+      [
+        0,
+        15,
+        0,
+        18
+      ]
+    ],
+    "art": "assets/enemies/flame_beast.png"
+  },
+  {
+    "id": "lava_golem",
+    "ko": "용암 골렘",
+    "en": "Lava Golem",
+    "element": "earth",
+    "hp": 180,
+    "armor": 8,
+    "pattern": [
+      [
+        0,
+        12,
+        0,
+        30
+      ],
+      [
+        15,
+        0,
+        25,
+        0
+      ]
+    ],
+    "art": "assets/enemies/lava_golem.png"
+  }
+]

@@ -1,0 +1,26 @@
+; Engine configuration file.
+; ELEMENTAL — 카드 조합 전투 프로토타입 (v0.2 handoff). 기존 3D/액션 프로젝트와 별개 프로젝트.
+
+config_version=5
+
+[application]
+
+config/name="ELEMENTAL Battle Prototype"
+config/description="딜러가 배분한 6장 중 최대 4장으로 행동 순서를 짜는 계획형 카드 전투 (4전투 연결)"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1600
+window/size/window_height_override=900
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.0784, 0.0706, 0.0941, 1)

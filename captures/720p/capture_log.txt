@@ -1,0 +1,9 @@
+window=1280x720
+mouse_clicks: filled=4 fusions=[0]
+plan02 fusions=[0] filled=4
+input_lock: busy=true plan_before=0 plan_after=0 hand_same=true
+turn1 preview={ "player_hp_before": 120, "player_hp_after": 120, "enemy_hp_before": 95, "enemy_hp_after": 41, "dealt": 54, "taken": 12, "absorbed": 10, "guard_gained": 10, "guard_left": 0, "healed": 12, "outcome": "ongoing", "expose": 0 }
+turn1 actual player_hp=120 enemy_hp=41
+idle_fps_samples=[61.0, 46.0, 46.0, 61.0, 61.0, 60.0]
+run_outcome=victory battle=4 hp=63 turns_auto=8
+fps_all_samples=[61.0, 46.0, 46.0, 61.0, 61.0, 60.0, 60.0, 56.0, 56.0, 50.0, 50.0, 47.0, 47.0, 54.0, 35.0, 35.0, 47.0, 43.0, 43.0, 46.0, 46.0, 60.0]

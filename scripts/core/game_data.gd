@@ -1,0 +1,156 @@
+extends RefCounted
+## data/*.json 로더 + 검증. 모든 수치/순서의 단일 기준은 JSON이다.
+## UI와 무관한 순수 데이터 모듈 (헤드리스 테스트에서 그대로 사용).
+
+const ELEMENTS := ["fire", "water", "earth", "wind", "light", "dark"]
+const CARD_EFFECTS := ["damage", "expose", "guard", "heal", "cleanse"]
+const FUSION_EFFECTS := ["damage", "expose_damage", "guard_heal"]
+## 배분 풀에서 제외하는 효과: 정화는 현재 적이 디버프를 부여하지 않아 실질 효과가 없다 (GAME_DESIGN 판정 순서).
+const DEAL_EXCLUDED_EFFECTS := ["cleanse"]
+
+const ELEMENT_KO := {
+	"fire": "화(火)", "water": "수(水)", "earth": "토(土)",
+	"wind": "풍(風)", "light": "빛", "dark": "암흑",
+}
+const ELEMENT_COLOR := {
+	"fire": Color("#E65A32"), "water": Color("#478ED1"), "earth": Color("#A58A59"),
+	"wind": Color("#62C6AD"), "light": Color("#EACB72"), "dark": Color("#9564D2"),
+}
+
+var root := "res://"
+var cards: Array = []
+var card_by_id: Dictionary = {}
+var deal_pool: Array = []          # 배분 가능한 카드 id
+var fusions: Array = []
+var fusion_by_pair: Dictionary = {} # "a|b" -> recipe (a = 앞 슬롯 원소, b = 뒤 슬롯 원소)
+var enemies: Array = []
+var enemy_by_id: Dictionary = {}
+var rules: Dictionary = {}
+var load_errors: Array = []
+
+
+func load_all(root_path := "res://") -> bool:
+	root = root_path
+	load_errors.clear()
+	cards = _read_json("data/cards.json", [])
+	fusions = _read_json("data/fusions.json", [])
+	enemies = _read_json("data/enemies.json", [])
+	rules = _read_json("data/rules.json", {})
+	card_by_id.clear()
+	deal_pool.clear()
+	for c in cards:
+		c["value"] = int(c.get("value", 0))
+		card_by_id[c["id"]] = c
+		if not (c["effect"] in DEAL_EXCLUDED_EFFECTS):
+			deal_pool.append(c["id"])
+	fusion_by_pair.clear()
+	for f in fusions:
+		f["value"] = int(f.get("value", 0))
+		if f.has("expose"):
+			f["expose"] = int(f["expose"])
+		if f.has("heal"):
+			f["heal"] = int(f["heal"])
+		fusion_by_pair[pair_key(f["a"], f["b"])] = f
+	enemy_by_id.clear()
+	for e in enemies:
+		e["hp"] = int(e["hp"])
+		e["armor"] = int(e.get("armor", 0))
+		var pat: Array = []
+		for row in e["pattern"]:
+			var r: Array = []
+			for v in row:
+				r.append(int(v))
+			pat.append(r)
+		e["pattern"] = pat
+		enemy_by_id[e["id"]] = e
+	for k in ["player_hp", "hand_size", "slots", "free_redeal_per_battle", "fallback_guard", "seed"]:
+		if rules.has(k):
+			rules[k] = int(rules[k])
+	return load_errors.is_empty()
+
+
+static func pair_key(a: String, b: String) -> String:
+	return a + "|" + b
+
+
+func get_recipe(elem_a: String, elem_b: String) -> Dictionary:
+	return fusion_by_pair.get(pair_key(elem_a, elem_b), {})
+
+
+## rules.weakness 해석: key = 방어자 원소, value = 그 원소가 약한 공격 원소.
+## (예: "fire": "water" → 화 속성 적은 수 속성 공격에 약하다.)
+func is_weak(attack_element: String, defender_element: String) -> bool:
+	return String(rules.get("weakness", {}).get(defender_element, "")) == attack_element
+
+
+func weakness_of(defender_element: String) -> String:
+	return String(rules.get("weakness", {}).get(defender_element, ""))
+
+
+func encounter_count() -> int:
+	return rules.get("encounters", []).size()
+
+
+func validate() -> Array:
+	var errs: Array = load_errors.duplicate()
+	var ids := {}
+	for c in cards:
+		if ids.has(c["id"]):
+			errs.append("중복 카드 id: %s" % c["id"])
+		ids[c["id"]] = true
+		if not (c["element"] in ELEMENTS):
+			errs.append("카드 %s: 알 수 없는 원소 %s" % [c["id"], c["element"]])
+		if not (c["effect"] in CARD_EFFECTS):
+			errs.append("카드 %s: 알 수 없는 효과 %s" % [c["id"], c["effect"]])
+		if not FileAccess.file_exists(root + String(c.get("art", ""))):
+			errs.append("카드 %s: 아트 없음 %s" % [c["id"], c.get("art", "")])
+	var pairs := {}
+	for f in fusions:
+		var k := pair_key(f["a"], f["b"])
+		if pairs.has(k):
+			errs.append("중복 융합 레시피: %s" % k)
+		pairs[k] = true
+		for el in [f["a"], f["b"], f["element"]]:
+			if not (el in ELEMENTS):
+				errs.append("융합 %s: 알 수 없는 원소 %s" % [k, el])
+		if not (f["effect"] in FUSION_EFFECTS):
+			errs.append("융합 %s: 알 수 없는 효과 %s" % [k, f["effect"]])
+		if f["effect"] == "expose_damage" and not f.has("expose"):
+			errs.append("융합 %s: expose 값 없음" % k)
+		if f["effect"] == "guard_heal" and not f.has("heal"):
+			errs.append("융합 %s: heal 값 없음" % k)
+	var slots := int(rules.get("slots", 0))
+	for e in enemies:
+		if not (e["element"] in ELEMENTS):
+			errs.append("적 %s: 알 수 없는 원소" % e["id"])
+		if e["pattern"].is_empty():
+			errs.append("적 %s: 패턴 없음" % e["id"])
+		for row in e["pattern"]:
+			if row.size() != slots:
+				errs.append("적 %s: 패턴 길이 %d != 슬롯 %d" % [e["id"], row.size(), slots])
+		if not FileAccess.file_exists(root + String(e.get("art", ""))):
+			errs.append("적 %s: 아트 없음" % e["id"])
+	for enc in rules.get("encounters", []):
+		if not enemy_by_id.has(enc):
+			errs.append("encounters에 없는 적: %s" % enc)
+	for el in ELEMENTS:
+		if not rules.get("weakness", {}).has(el):
+			errs.append("weakness 누락: %s" % el)
+	if deal_pool.is_empty():
+		errs.append("배분 풀이 비어 있음")
+	for k in ["player_hp", "hand_size", "slots", "free_redeal_per_battle", "weakness_multiplier", "fallback_guard", "encounters", "seed"]:
+		if not rules.has(k):
+			errs.append("rules.json 누락 키: %s" % k)
+	return errs
+
+
+func _read_json(rel: String, fallback):
+	var path := root + rel
+	if not FileAccess.file_exists(path):
+		load_errors.append("파일 없음: " + path)
+		return fallback
+	var parsed = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if parsed == null:
+		load_errors.append("JSON 파싱 실패: " + path)
+		return fallback
+	return parsed

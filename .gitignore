@@ -1,0 +1,4 @@
+.godot/
+captures/**/*.png
+*.tmp
+build/
