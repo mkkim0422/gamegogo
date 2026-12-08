@@ -1,0 +1,42 @@
+{
+ "task": "P0-02",
+ "variant": "A",
+ "compared_fields": [
+  "outcome",
+  "turns"
+ ],
+ "key": [
+  "policy",
+  "seed"
+ ],
+ "policies": [
+  "simple",
+  "greedy",
+  "survival"
+ ],
+ "seed_from": 0,
+ "seed_to_inclusive": 59,
+ "expected_keys": 180,
+ "baseline_rows_A": 180,
+ "new_rows_A": 180,
+ "matched": 180,
+ "mismatch_count": 0,
+ "mismatches": [],
+ "missing_in_baseline": [],
+ "missing_in_new": [],
+ "duplicates": [],
+ "duplicate_count": 0,
+ "rows_with_unreadable_fields": {
+  "baseline": 0,
+  "new": 0
+ },
+ "other_field_diffs_info": {
+  "note": "outcome·turns 외 필드(ms, p0_02 제외) 차이. 판정에는 쓰지 않는 참고 값.",
+  "count": 0,
+  "rows": []
+ },
+ "ok": true,
+ "reason": "키 180개 전부 outcome·turns 일치",
+ "baseline_dir": "captures/sim_v13",
+ "input_dir": "captures/sim_p0_02/raw"
+}

@@ -4,12 +4,17 @@ extends SceneTree
 ##   variant: A(현행) / B(공명) / C_water_light / C_dark_water / C_wind_dark / E(골렘 갑옷 균열)
 ##   policy : simple(앞의 4장, 가능한 융합) / greedy(피해 우선 탐색) / survival(피해 회피 우선 탐색)
 ## 같은 시드 = 같은 지도·같은 경로 선택·같은 보상 추첨. 달라지는 것은 실험 규칙뿐이다.
+## P0-02 지표 계측(기본 꺼짐): --metrics=1 을 붙이면 각 회차 행에 "p0_02" 카운터가 추가되고,
+##   같은 폴더에 <이름>.turns.jsonl(턴별 손패·제출 계획·대조 계획)과 <이름>.meta.json(카드·융합·적 id 목록)을 쓴다.
+##   예: -- --variant=A --policy=greedy --from=0 --to=60 --out=captures/sim_p0_02/raw --metrics=1
+##   계측은 상태를 읽기만 하고 회차·전투 RNG 를 쓰지 않는다 (정의: tests/sim_metrics_p0_02.gd).
 
 const GameData = preload("res://scripts/core/game_data.gd")
 const GameRun = preload("res://scripts/core/game_run.gd")
 const BattleEngine = preload("res://scripts/core/battle_engine.gd")
 const AutoPlayer = preload("res://scripts/core/auto_player.gd")
 const TurnPlan = preload("res://scripts/core/turn_plan.gd")
+const Metrics = preload("res://tests/sim_metrics_p0_02.gd")
 
 const VARIANTS := {
 	"A": {},
@@ -25,6 +30,9 @@ const VARIANTS := {
 }
 
 var data
+var metrics_on := false
+var turn_log: FileAccess = null
+var cur_variant := ""
 
 
 func _init() -> void:
@@ -39,11 +47,29 @@ func _init() -> void:
 		elif a.begins_with("--from="): s0 = int(a.substr(7))
 		elif a.begins_with("--to="): s1 = int(a.substr(5))
 		elif a.begins_with("--out="): out = a.substr(6)
+		elif a.begins_with("--metrics="): metrics_on = a.substr(10) in ["1", "true", "on"]
 	data = GameData.new()
 	data.load_all("res://")
+	var base_fusions: Array = Metrics.base_fusion_ids(data)   # 기본 실험 설정(전부 꺼짐)에서 읽은 기존 융합 id
 	data.set_experiments(VARIANTS.get(variant, {}))
+	cur_variant = variant
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://" + out))
-	var f := FileAccess.open("res://%s/%s__%s__%d_%d.jsonl" % [out, variant, policy, s0, s1], FileAccess.WRITE)
+	var stem := "res://%s/%s__%s__%d_%d" % [out, variant, policy, s0, s1]
+	var f := FileAccess.open(stem + ".jsonl", FileAccess.WRITE)
+	if metrics_on:
+		var card_ids: Array = []
+		for c in data.cards:
+			card_ids.append(c["id"])
+		var enemy_ids: Array = []
+		for e in data.enemies:
+			enemy_ids.append(e["id"])
+		enemy_ids.sort()
+		var mf := FileAccess.open(stem + ".meta.json", FileAccess.WRITE)
+		mf.store_string(JSON.stringify({"variant": variant, "policy": policy, "from": s0, "to": s1,
+			"card_ids": card_ids, "base_fusion_ids": base_fusions, "enemy_ids_sorted": enemy_ids,
+			"experiments": data.exp, "strategy_search": Metrics.policy_uses_search(policy)}, " "))
+		mf.close()
+		turn_log = FileAccess.open(stem + ".turns.jsonl", FileAccess.WRITE)
 	for sd in range(s0, s1):
 		var t0 := Time.get_ticks_msec()
 		var r := _run(sd, policy)
@@ -53,20 +79,14 @@ func _init() -> void:
 		r["ms"] = Time.get_ticks_msec() - t0
 		f.store_line(JSON.stringify(r))
 	f.close()
+	if turn_log != null:
+		turn_log.close()
 	quit(0)
 
 
 func _plan_for(s, policy: String):
-	if policy == "simple":
-		var p = TurnPlan.new(4)
-		for i in 4:
-			p.add_card(i)
-		p.fuse(0, data, s.state.hand)
-		p.fuse(2, data, s.state.hand)
-		return p
-	if policy == "survival":
-		return AutoPlayer.best_plan(data, s.state, 4, 3.0, 1.5)
-	return AutoPlayer.best_plan(data, s.state)
+	# 정책 본문은 Metrics.plan_for_state 로 옮겼다 (내용 동일). 대조 평가가 같은 함수를 쓰게 하기 위함.
+	return Metrics.plan_for_state(data, s.state, policy)
 
 
 func _bump(d: Dictionary, k: String, n := 1) -> void:
@@ -81,6 +101,12 @@ func _run(seed_in: int, policy: String) -> Dictionary:
 	var st := {"turns": 0, "battles": 0, "cards": {}, "fusions": {}, "reso": {}, "reso_turns": {}, "ind_actions": 0, "fusion_actions": 0,
 		"guard_actions": 0, "new_opp": 0, "new_used": 0, "dealt": 0, "taken": 0, "healed": 0, "guard_gained": 0,
 		"break": 0, "boss_reached": 0, "boss_turns": 0, "death_enemy": "", "death_floor": -1, "max_hit": 0}
+	var m: Dictionary = {}
+	var seq := 0
+	var battle_no := 0
+	if metrics_on:
+		m = Metrics.new_counters(data, policy)
+		st["p0_02"] = m
 	var rec: Dictionary = {}
 	for r in data.exp_def.get("recipes", []):
 		if r["id"] == data.exp["recipe"]:
@@ -103,6 +129,7 @@ func _run(seed_in: int, policy: String) -> Dictionary:
 				if boss:
 					st["boss_reached"] = 1
 				var t := 0
+				battle_no += 1
 				while s.state.outcome == "ongoing" and t < 60:
 					if not rec.is_empty():
 						var ia := -1
@@ -118,6 +145,15 @@ func _run(seed_in: int, policy: String) -> Dictionary:
 					s.plan = _plan_for(s, policy)
 					if s.plan.filled_count() == 0:
 						s.plan.add_guard()
+					if metrics_on:
+						# 제출 직전의 최종 손패·계획 (이 시뮬은 재배분을 쓰지 않는다. 쓰더라도 이 시점은 재배분 후다).
+						var row: Dictionary = Metrics.record_turn(m, data, s.state, s.plan, policy, seq)
+						row["variant"] = cur_variant
+						row["policy"] = policy
+						row["seed"] = seed_in
+						row["battle"] = battle_no
+						turn_log.store_line(JSON.stringify(row))
+						seq += 1
 					var rs: Dictionary = BattleEngine.resonance_of(data, s.plan, s.state.hand)
 					if not rs.is_empty():
 						_bump(st["reso_turns"], rs["type"])

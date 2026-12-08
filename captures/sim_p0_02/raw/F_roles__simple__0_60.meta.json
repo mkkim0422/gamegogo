@@ -1,0 +1,43 @@
+{
+ "base_fusion_ids": [
+  "fire_wind",
+  "wind_fire",
+  "water_earth",
+  "dark_fire",
+  "fire_fire",
+  "earth_light"
+ ],
+ "card_ids": [
+  "fireball",
+  "flare",
+  "wave",
+  "erosion",
+  "gust",
+  "blade",
+  "wall",
+  "rock",
+  "heal",
+  "purify",
+  "mark",
+  "bolt"
+ ],
+ "enemy_ids_sorted": [
+  "abyss_wraith",
+  "flame_beast",
+  "lava_golem",
+  "undead_knight"
+ ],
+ "experiments": {
+  "fusion_roles": true,
+  "golem_break": false,
+  "growth_relics": false,
+  "growth_rewards": false,
+  "recipe": "",
+  "resonance": false
+ },
+ "from": 0,
+ "policy": "simple",
+ "strategy_search": false,
+ "to": 60,
+ "variant": "F_roles"
+}
