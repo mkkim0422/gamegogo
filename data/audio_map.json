@@ -1,0 +1,49 @@
+{
+  "bgm": {
+    "title": "res://assets/v10/audio/bgm/title.ogg",
+    "dealer": "res://assets/v10/audio/bgm/dealer.ogg",
+    "battle": "res://assets/v10/audio/bgm/battle.ogg",
+    "boss": "res://assets/v10/audio/bgm/boss.ogg",
+    "rest": "res://assets/v10/audio/bgm/rest.ogg",
+    "victory": "res://assets/v10/audio/bgm/victory.ogg"
+  },
+  "spell_sfx": {
+    "fireball": "res://assets/v10/audio/sfx/fireball.wav",
+    "flare": "res://assets/v10/audio/sfx/flare.wav",
+    "wave": "res://assets/v10/audio/sfx/wave.wav",
+    "erosion": "res://assets/v10/audio/sfx/erosion.wav",
+    "wall": "res://assets/v10/audio/sfx/wall.wav",
+    "rock": "res://assets/v10/audio/sfx/rock.wav",
+    "gust": "res://assets/v10/audio/sfx/gust.wav",
+    "blade": "res://assets/v10/audio/sfx/blade.wav",
+    "heal": "res://assets/v10/audio/sfx/heal.wav",
+    "purify": "res://assets/v10/audio/sfx/purify.wav",
+    "mark": "res://assets/v10/audio/sfx/mark.wav",
+    "bolt": "res://assets/v10/audio/sfx/bolt.wav",
+    "fire_wind": "res://assets/v10/audio/sfx/fire_wind.wav",
+    "wind_fire": "res://assets/v10/audio/sfx/wind_fire.wav",
+    "water_earth": "res://assets/v10/audio/sfx/water_earth.wav",
+    "dark_fire": "res://assets/v10/audio/sfx/dark_fire.wav",
+    "fire_fire": "res://assets/v10/audio/sfx/fire_fire.wav",
+    "earth_light": "res://assets/v10/audio/sfx/earth_light.wav"
+  },
+  "ui_sfx": {
+    "card_deal": "res://assets/v10/audio/sfx/card_deal.wav",
+    "card_select": "res://assets/v10/audio/sfx/card_select.wav",
+    "card_cancel": "res://assets/v10/audio/sfx/card_cancel.wav",
+    "card_fuse": "res://assets/v10/audio/sfx/card_fuse.wav",
+    "redeal": "res://assets/v10/audio/sfx/redeal.wav",
+    "impact": "res://assets/v10/audio/sfx/impact.wav",
+    "guard": "res://assets/v10/audio/sfx/guard.wav",
+    "enemy_attack": "res://assets/v10/audio/sfx/enemy_attack.wav",
+    "enemy_death": "res://assets/v10/audio/sfx/enemy_death.wav",
+    "reward": "res://assets/v10/audio/sfx/reward.wav",
+    "ui_click": "res://assets/v10/audio/sfx/ui_click.wav",
+    "defeat": "res://assets/v10/audio/sfx/defeat.wav",
+    "victory": "res://assets/v10/audio/sfx/victory.wav",
+    "weakness": "res://assets/v10/audio/sfx/weakness.wav",
+    "gold": "res://assets/v10/audio/sfx/gold.wav",
+    "warning": "res://assets/v10/audio/sfx/warning.wav"
+  },
+  "timing": "Play spell SFX on cast; do not apply damage from audio callback. BGM loop via Godot AudioStreamOggVorbis.loop."
+}

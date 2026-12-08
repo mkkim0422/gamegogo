@@ -1,0 +1,156 @@
+{
+ "abyss_wraith": {
+  "w": 608,
+  "h": 634,
+  "top": 3,
+  "bottom": 629,
+  "left": 3,
+  "right": 603,
+  "foot_x": 355.4,
+  "foot_span": [
+   187,
+   563
+  ],
+  "mass_x": 303.7
+ },
+ "flame_beast": {
+  "w": 618,
+  "h": 560,
+  "top": 3,
+  "bottom": 556,
+  "left": 0,
+  "right": 612,
+  "foot_x": 166.0,
+  "foot_span": [
+   113,
+   238
+  ],
+  "mass_x": 307.7
+ },
+ "lava_golem": {
+  "w": 665,
+  "h": 505,
+  "top": 3,
+  "bottom": 501,
+  "left": 5,
+  "right": 660,
+  "foot_x": 345.5,
+  "foot_span": [
+   85,
+   606
+  ],
+  "mass_x": 344.4
+ },
+ "player": {
+  "w": 1124,
+  "h": 1293,
+  "top": 2,
+  "bottom": 1288,
+  "left": 4,
+  "right": 1119,
+  "foot_x": 665.0,
+  "foot_span": [
+   159,
+   871
+  ],
+  "mass_x": 557.7
+ },
+ "player_cast": {
+  "w": 450,
+  "h": 469,
+  "top": 3,
+  "bottom": 464,
+  "left": 4,
+  "right": 446,
+  "foot_x": 253.2,
+  "foot_span": [
+   148,
+   328
+  ],
+  "mass_x": 220.2
+ },
+ "player_defeat": {
+  "w": 502,
+  "h": 325,
+  "top": 4,
+  "bottom": 320,
+  "left": 0,
+  "right": 498,
+  "foot_x": 247.0,
+  "foot_span": [
+   0,
+   494
+  ],
+  "mass_x": 266.6
+ },
+ "player_guard": {
+  "w": 422,
+  "h": 437,
+  "top": 3,
+  "bottom": 432,
+  "left": 4,
+  "right": 418,
+  "foot_x": 261.8,
+  "foot_span": [
+   100,
+   378
+  ],
+  "mass_x": 212.4
+ },
+ "player_hit": {
+  "w": 396,
+  "h": 480,
+  "top": 4,
+  "bottom": 475,
+  "left": 3,
+  "right": 392,
+  "foot_x": 235.9,
+  "foot_span": [
+   122,
+   325
+  ],
+  "mass_x": 203.8
+ },
+ "player_idle": {
+  "w": 383,
+  "h": 471,
+  "top": 4,
+  "bottom": 466,
+  "left": 4,
+  "right": 378,
+  "foot_x": 238.6,
+  "foot_span": [
+   51,
+   319
+  ],
+  "mass_x": 199.7
+ },
+ "player_victory": {
+  "w": 460,
+  "h": 492,
+  "top": 0,
+  "bottom": 487,
+  "left": 0,
+  "right": 455,
+  "foot_x": 255.1,
+  "foot_span": [
+   38,
+   356
+  ],
+  "mass_x": 228.5
+ },
+ "undead_knight": {
+  "w": 594,
+  "h": 510,
+  "top": 3,
+  "bottom": 506,
+  "left": 3,
+  "right": 589,
+  "foot_x": 304.4,
+  "foot_span": [
+   3,
+   586
+  ],
+  "mass_x": 345.9
+ }
+}

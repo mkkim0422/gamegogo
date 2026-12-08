@@ -1,0 +1,222 @@
+{
+ "region": {
+  "id": "act01",
+  "ko": "봉괴한 성당",
+  "background": "assets/backgrounds/battle/bg_act01_cathedral.png"
+ },
+ "layers": [
+  {
+   "count": [
+    1,
+    1
+   ],
+   "types": {
+    "battle": 1
+   }
+  },
+  {
+   "count": [
+    2,
+    3
+   ],
+   "types": {
+    "battle": 3,
+    "event": 2
+   }
+  },
+  {
+   "count": [
+    2,
+    3
+   ],
+   "types": {
+    "battle": 2,
+    "treasure": 2,
+    "event": 1
+   }
+  },
+  {
+   "count": [
+    2,
+    2
+   ],
+   "types": {
+    "shop": 1,
+    "rest": 1
+   },
+   "distinct": true
+  },
+  {
+   "count": [
+    2,
+    3
+   ],
+   "types": {
+    "elite": 2,
+    "battle": 2
+   }
+  },
+  {
+   "count": [
+    2,
+    2
+   ],
+   "types": {
+    "rest": 1,
+    "shop": 1
+   },
+   "distinct": true
+  },
+  {
+   "count": [
+    1,
+    1
+   ],
+   "types": {
+    "boss": 1
+   }
+  }
+ ],
+ "enemy_pool": {
+  "battle": [
+   "undead_knight",
+   "abyss_wraith",
+   "flame_beast"
+  ],
+  "elite": [
+   "abyss_wraith",
+   "flame_beast",
+   "undead_knight"
+  ],
+  "boss": [
+   "lava_golem"
+  ]
+ },
+ "elite": {
+  "hp_mult": 1.3,
+  "attack_bonus": 4,
+  "armor_bonus": 3
+ },
+ "start_gold": 40,
+ "rewards": {
+  "battle": {
+   "gold": [
+    18,
+    26
+   ],
+   "relic_choices": 0
+  },
+  "first_battle": {
+   "relic_choices": 3
+  },
+  "elite": {
+   "gold": [
+    36,
+    46
+   ],
+   "relic_choices": 3,
+   "aether": 2
+  },
+  "treasure": {
+   "gold": [
+    20,
+    30
+   ],
+   "relic_choices": 2
+  },
+  "boss": {
+   "gold": [
+    60,
+    60
+   ],
+   "aether": 6
+  },
+  "node_aether": 1
+ },
+ "rest": {
+  "heal": 30
+ },
+ "shop": {
+  "relic_slots": 3,
+  "heal_price": 25,
+  "heal_amount": 25,
+  "upgrade_price": 40,
+  "upgrade_bonus": 3,
+  "upgrade_max_level": 2,
+  "upgrade_offers": 3,
+  "redeal_charm_price": 30,
+  "redeal_charm_max": 2
+ },
+ "events": [
+  {
+   "id": "dealer_bet",
+   "ko": "딜러의 내기",
+   "text": "딜러가 카드 한 장을 뒤집어 놓고 웃는다. \"피 한 방울이면 금화를 두 배로 불려 주지.\"",
+   "choices": [
+    {
+     "ko": "응한다 (HP -10, 골드 +35)",
+     "hp": -10,
+     "gold": 35
+    },
+    {
+     "ko": "거절한다",
+     "hp": 0,
+     "gold": 0
+    }
+   ]
+  },
+  {
+   "id": "old_altar",
+   "ko": "잊힌 제단",
+   "text": "부서진 제단 위에 희미한 빛이 남아 있다.",
+   "choices": [
+    {
+     "ko": "기도한다 (HP +20)",
+     "hp": 20
+    },
+    {
+     "ko": "제물을 바친다 (골드 -25, 무작위 마법 강화)",
+     "gold": -25,
+     "upgrade_random": 1
+    },
+    {
+     "ko": "유물을 꺼낸다 (HP -14, 무작위 유물)",
+     "hp": -14,
+     "relic_random": 1
+    }
+   ]
+  },
+  {
+   "id": "cracked_seal",
+   "ko": "금 간 봉인",
+   "text": "바닥의 봉인에서 에테르가 새어 나온다.",
+   "choices": [
+    {
+     "ko": "흡수한다 (에테르 +2, HP -8)",
+     "aether": 2,
+     "hp": -8
+    },
+    {
+     "ko": "봉인을 고친다 (골드 +20)",
+     "gold": 20
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "unlocks": [
+   {
+    "id": "dealer_favor",
+    "ko": "딜러의 호의",
+    "desc": "회차 시작 시 유물 3개 중 1개를 고른다.",
+    "cost": 10
+   },
+   {
+    "id": "deep_pockets",
+    "ko": "두둑한 주머니",
+    "desc": "회차 시작 골드 +30.",
+    "cost": 8
+   }
+  ]
+ }
+}

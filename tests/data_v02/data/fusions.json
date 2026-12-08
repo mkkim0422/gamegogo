@@ -1,0 +1,58 @@
+[
+  {
+    "a": "fire",
+    "b": "wind",
+    "ko": "화염 폭풍",
+    "en": "Firestorm",
+    "element": "fire",
+    "effect": "damage",
+    "value": 46
+  },
+  {
+    "a": "wind",
+    "b": "fire",
+    "ko": "집중 화염",
+    "en": "Focused Flame",
+    "element": "fire",
+    "effect": "damage",
+    "value": 50
+  },
+  {
+    "a": "water",
+    "b": "earth",
+    "ko": "침식 붕괴",
+    "en": "Erosion Break",
+    "element": "water",
+    "effect": "expose_damage",
+    "value": 32,
+    "expose": 8
+  },
+  {
+    "a": "dark",
+    "b": "fire",
+    "ko": "흑염",
+    "en": "Black Flame",
+    "element": "dark",
+    "effect": "damage",
+    "value": 48
+  },
+  {
+    "a": "fire",
+    "b": "fire",
+    "ko": "대폭발",
+    "en": "Inferno",
+    "element": "fire",
+    "effect": "damage",
+    "value": 54
+  },
+  {
+    "a": "earth",
+    "b": "light",
+    "ko": "성역",
+    "en": "Sanctuary",
+    "element": "earth",
+    "effect": "guard_heal",
+    "value": 36,
+    "heal": 12
+  }
+]

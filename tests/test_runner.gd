@@ -19,7 +19,7 @@ var _cur := ""
 
 func _init() -> void:
 	data = GameData.new()
-	data.load_all("res://")
+	data.load_all("res://", "tests/data_v02/data/")  # v0.2 고정 데이터로 회귀 검증
 	var tests := [
 		"t01_data_validation", "t02_deal_six_with_duplicates", "t03_seed_reproducibility",
 		"t04_max_four_slots", "t05_fallback_guard", "t06_redeal_limit", "t07_adjacent_fusion",

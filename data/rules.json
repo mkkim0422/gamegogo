@@ -1,23 +1,78 @@
 {
-  "player_hp": 120,
-  "hand_size": 6,
-  "slots": 4,
-  "free_redeal_per_battle": 1,
-  "weakness_multiplier": 1.25,
-  "weakness": {
-    "water": "earth",
-    "earth": "wind",
-    "wind": "fire",
-    "fire": "water",
-    "light": "dark",
-    "dark": "light"
+ "player_hp": 120,
+ "hand_size": 6,
+ "slots": 4,
+ "free_redeal_per_battle": 1,
+ "weakness_multiplier": 1.25,
+ "weakness": {
+  "water": "earth",
+  "earth": "wind",
+  "wind": "fire",
+  "fire": "water",
+  "light": "dark",
+  "dark": "light"
+ },
+ "fallback_guard": 10,
+ "encounters": [
+  "undead_knight",
+  "abyss_wraith",
+  "flame_beast",
+  "lava_golem"
+ ],
+ "seed": 42,
+ "statuses": {
+  "burn": {
+   "ko": "화상",
+   "element": "fire",
+   "on": [
+    "damage",
+    "expose_damage"
+   ],
+   "stacks_per_hit": 1,
+   "max_stacks": 3,
+   "damage_per_stack": 2,
+   "decay_per_turn": 1,
+   "icon": "assets/icons/status/burn.png",
+   "desc": "턴 종료 시 중첩당 2 피해(방어 무시), 이후 1 감소. 최대 3."
   },
-  "fallback_guard": 10,
-  "encounters": [
-    "undead_knight",
-    "abyss_wraith",
-    "flame_beast",
-    "lava_golem"
-  ],
-  "seed": 42
+  "disrupt": {
+   "ko": "방해",
+   "element": "wind",
+   "on": [
+    "damage",
+    "expose_damage"
+   ],
+   "reduction": 4,
+   "boss_reduction": 2,
+   "max_per_turn": 1,
+   "icon": "assets/icons/status/bind.png",
+   "desc": "풍 공격 명중 후 이번 턴 적의 다음 공격 -4 (보스 -2). 턴당 1회."
+  },
+  "fortify": {
+   "ko": "견고",
+   "element": "earth",
+   "on": [
+    "damage",
+    "expose_damage"
+   ],
+   "guard": 4,
+   "icon": "assets/icons/status/armor.png",
+   "desc": "토 공격 명중 시 방어 +4 (이번 턴)."
+  },
+  "curse": {
+   "ko": "저주",
+   "element": "dark",
+   "on": [
+    "damage",
+    "expose",
+    "expose_damage"
+   ],
+   "stacks_per_hit": 1,
+   "max_stacks": 2,
+   "bonus_damage": 4,
+   "icon": "assets/icons/status/curse.png",
+   "desc": "적이 받는 다음 피해 +4, 1 소모. 최대 2."
+  }
+ },
+ "random_seed_in_game": true
 }

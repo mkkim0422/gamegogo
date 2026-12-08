@@ -18,6 +18,11 @@ const ELEMENT_COLOR := {
 }
 
 var root := "res://"
+var data_dir := "data/"
+var relics: Array = []
+var relic_by_id: Dictionary = {}
+var dungeon: Dictionary = {}
+var fx_profiles: Dictionary = {}
 var cards: Array = []
 var card_by_id: Dictionary = {}
 var deal_pool: Array = []          # 배분 가능한 카드 id
@@ -29,13 +34,20 @@ var rules: Dictionary = {}
 var load_errors: Array = []
 
 
-func load_all(root_path := "res://") -> bool:
+func load_all(root_path := "res://", data_path := "data/") -> bool:
 	root = root_path
+	data_dir = data_path
 	load_errors.clear()
-	cards = _read_json("data/cards.json", [])
-	fusions = _read_json("data/fusions.json", [])
-	enemies = _read_json("data/enemies.json", [])
-	rules = _read_json("data/rules.json", {})
+	cards = _read_json(data_dir + "cards.json", [])
+	fusions = _read_json(data_dir + "fusions.json", [])
+	enemies = _read_json(data_dir + "enemies.json", [])
+	rules = _read_json(data_dir + "rules.json", {})
+	relics = _read_json(data_dir + "relics.json", [], true)
+	dungeon = _read_json(data_dir + "dungeon.json", {}, true)
+	fx_profiles = _read_json(data_dir + "fx_profiles.json", {}, true)
+	relic_by_id.clear()
+	for r in relics:
+		relic_by_id[r["id"]] = r
 	card_by_id.clear()
 	deal_pool.clear()
 	for c in cards:
@@ -144,10 +156,30 @@ func validate() -> Array:
 	return errs
 
 
-func _read_json(rel: String, fallback):
+func statuses() -> Dictionary:
+	return rules.get("statuses", {})
+
+
+func validate_relics() -> Array:
+	var errs: Array = []
+	var ids := {}
+	for r in relics:
+		if ids.has(r["id"]):
+			errs.append("중복 유물 id: %s" % r["id"])
+		ids[r["id"]] = true
+		for k in ["ko", "desc", "rarity", "price", "hook", "icon", "limit", "stackable", "source"]:
+			if not r.has(k):
+				errs.append("유물 %s: %s 누락" % [r["id"], k])
+		if not FileAccess.file_exists(root + String(r.get("icon", ""))):
+			errs.append("유물 %s: 아이콘 없음" % r["id"])
+	return errs
+
+
+func _read_json(rel: String, fallback, optional := false):
 	var path := root + rel
 	if not FileAccess.file_exists(path):
-		load_errors.append("파일 없음: " + path)
+		if not optional:
+			load_errors.append("파일 없음: " + path)
 		return fallback
 	var parsed = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if parsed == null:
