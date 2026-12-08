@@ -19,7 +19,7 @@ func _init() -> void:
 	data.load_all("res://")
 	for t in ["e01_default_off", "e02_resonance_quad", "e03_resonance_triple", "e04_resonance_pairs_diverse",
 			"e05_recipes", "e06_golem_break", "e07_preview_equals_actual", "e08_off_equals_baseline",
-			"e09_card_roles", "e10_fusion_roles_restore"]:
+			"e09_card_roles", "e10_fusion_roles_restore", "e11_growth_relics_add"]:
 		_cur = t
 		data.set_experiments({})
 		var before := failed
@@ -528,3 +528,120 @@ func e10_fusion_roles_restore() -> void:
 	plan_of(r2, [0, 1], [0])
 	eq(pev(r2.preview(), 1)["damage"], 46, "끈 뒤 화염 폭풍 46")
 	eq(eev(r2.preview(), 2)["disrupted"], 0, "끈 뒤 방해 없음")
+
+
+# ---------------------------------------------------------------- P0-04: 추가형 growth_relics_add (기본 꺼짐)
+
+func e11_growth_relics_add() -> void:
+	var A := {}
+	var REPLACE := {"growth_relics": true}
+	var ADD := {"growth_relics_add": true}
+	var BOTH := {"growth_relics": true, "growth_relics_add": true}
+	var six := ["phoenix_heart", "ember_shard", "frozen_heart", "jade_whistle", "sun_medallion", "moon_pendant"]
+	# 1) 기본 꺼짐: experiments.json default, 코드 기본값(로드 전·후)
+	check(data.exp_def["default"].has("growth_relics_add"), "experiments.json default 에 growth_relics_add 등록")
+	eq(data.exp_def["default"].get("growth_relics_add", true), false, "experiments.json default.growth_relics_add = false")
+	eq(data.exp_def["default"].get("growth_relics", true), false, "experiments.json default.growth_relics = false (교체형도 꺼짐 유지)")
+	eq(GameData.new().exp.get("growth_relics_add", true), false, "GameData.exp.growth_relics_add 초기값 false")
+	var fresh = fresh_data()
+	eq(fresh.exp.get("growth_relics_add", true), false, "로드 직후 growth_relics_add false")
+	check(not fresh.exp_on("growth_relics_add"), "로드 직후 exp_on(growth_relics_add) 꺼짐")
+	check(not data.exp_on("growth_relics_add"), "기본 상태에서 growth_relics_add 꺼짐")
+	eq(fresh.validate_relics(), [], "기본 상태 validate_relics 오류 없음")
+	var def_snap := JSON.stringify(data.exp_def)
+	var base_snap := snapshot(fresh)
+	var base_trace := battle_trace(fresh, [920, 921, 922, 923])
+	var base_six := six_turn(fresh, six)
+	eq(snapshot(data), base_snap, "시작 상태 = 새 인스턴스")
+	# 2) 동시 활성 거부: 반환 false + 사유, 이전 설정·데이터 그대로 (A / 교체형 / 추가형 어느 상태에서 넣어도)
+	for prev in [A, REPLACE, ADD]:
+		check(data.set_experiments(prev), "set_experiments(%s) 적용" % str(prev))
+		eq(data.exp_error, "", "적용된 설정에는 거부 사유 없음")
+		var before := snapshot(data)
+		var before_six := six_turn(data, six)
+		eq(data.set_experiments(BOTH), false, "두 플래그 동시 입력 거부 (이전 %s)" % str(prev))
+		check(data.exp_error.find("growth_relics") >= 0 and data.exp_error.find("growth_relics_add") >= 0, "거부 사유에 두 실험 이름 (%s)" % data.exp_error)
+		eq(snapshot(data), before, "거부 뒤 설정·데이터 그대로 (이전 %s)" % str(prev))
+		eq(six_turn(data, six), before_six, "거부 뒤 전투 결과 그대로 (이전 %s)" % str(prev))
+		check(not (data.exp["growth_relics"] and data.exp["growth_relics_add"]), "두 플래그가 함께 켜진 상태는 없다")
+		eq(data.validate_relics(), [], "거부 뒤 validate_relics 오류 없음")
+	# 다른 실험과 함께 넣어도 거부
+	check(data.set_experiments(A), "A 로 복귀")
+	eq(data.set_experiments({"growth_relics": true, "growth_relics_add": true, "fusion_roles": true, "resonance": true}), false, "다른 실험이 섞여도 거부")
+	eq(snapshot(data), base_snap, "섞인 입력 거부 뒤에도 A 그대로")
+	# validate_relics 가 잘못된 설정을 보고하는지 (exp 를 직접 깨뜨린 사본에서)
+	var broken = fresh_data()
+	broken.exp["growth_relics"] = true
+	broken.exp["growth_relics_add"] = true
+	check(not broken.validate_relics().is_empty(), "validate_relics: 두 플래그가 함께 켜진 설정을 오류로 보고")
+	var broken2 = fresh_data()
+	broken2.exp_def["default"]["growth_relics"] = true
+	broken2.exp_def["default"]["growth_relics_add"] = true
+	check(not broken2.validate_relics().is_empty(), "validate_relics: default 에 두 플래그가 함께 켜지면 오류로 보고")
+	var broken3 = fresh_data()
+	check(broken3.set_experiments(ADD), "사본 추가형")
+	broken3.relic_by_id["ember_shard"]["hook"] = "burn_bonus"
+	check(not broken3.validate_relics().is_empty(), "validate_relics: 추가형에서 원래 훅이 바뀌면 오류로 보고")
+	# 3) 변형별 데이터: 교체형은 hook 교체·aux 없음, 추가형은 원래 정의 + aux(같은 정의 사전)
+	check(data.set_experiments(REPLACE), "교체형")
+	var rep_snap := snapshot(data)
+	var rep_six := six_turn(data, six)
+	for id in six:
+		check(not data.relic_by_id[id].has("aux"), "교체형: %s 에 aux 없음" % id)
+		eq(data.relic_by_id[id]["hook"], data.exp_def["growth_relics"][id]["hook"], "교체형: %s 훅 교체" % id)
+	check(data.set_experiments(ADD), "추가형")
+	check(data.exp_on("growth_relics_add") and not data.exp_on("growth_relics"), "추가형만 켜짐")
+	var add_snap := snapshot(data)
+	var add_six := six_turn(data, six)
+	eq(data.validate_relics(), [], "추가형 validate_relics 오류 없음")
+	for r in data.relics:
+		var b: Dictionary = fresh.relic_by_id[r["id"]]
+		check(is_same(data.relic_by_id[r["id"]], r), "추가형: 인덱스가 배열의 사전을 가리킨다 (%s)" % r["id"])
+		for k in ["hook", "amount", "limit", "when", "rarity", "price", "icon", "ko"]:
+			eq(JSON.stringify(r.get(k)), JSON.stringify(b.get(k)), "추가형: %s 의 %s 원본 그대로" % [r["id"], k])
+		if r["id"] in six:
+			check(is_same(r.get("aux"), data.exp_def["growth_relics"][r["id"]]), "추가형: %s aux = growth_relics 의 같은 정의 사전" % r["id"])
+		else:
+			check(not r.has("aux"), "추가형: 대상이 아닌 %s 에 aux 없음" % r["id"])
+			eq(JSON.stringify(r), JSON.stringify(b), "추가형: 대상이 아닌 %s 전체 그대로" % r["id"])
+	check(add_six != base_six and add_six != rep_six and rep_six != base_six, "세 변형의 6종 대표 턴 결과가 서로 다르다")
+	eq(JSON.stringify(data.cards), base_snap["cards"], "추가형: 카드 그대로")
+	eq(JSON.stringify(data.fusions), base_snap["fusions"], "추가형: 융합 그대로")
+	# 4) 반복 전환 A → 교체형 → 추가형 → A: 누적·원본 변형 없음
+	for round_ in 3:
+		check(data.set_experiments(A), "A (%d회차)" % round_)
+		eq(snapshot(data), base_snap, "A 데이터 = 새 인스턴스 (%d회차)" % round_)
+		eq(six_turn(data, six), base_six, "A 6종 대표 턴 = 새 인스턴스 (%d회차)" % round_)
+		check(data.set_experiments(REPLACE), "교체형 (%d회차)" % round_)
+		eq(snapshot(data), rep_snap, "교체형 데이터 동일 (%d회차)" % round_)
+		eq(six_turn(data, six), rep_six, "교체형 6종 대표 턴 동일 (%d회차)" % round_)
+		check(data.set_experiments(ADD), "추가형 (%d회차)" % round_)
+		check(data.set_experiments(ADD), "추가형 반복 적용 (%d회차)" % round_)
+		eq(snapshot(data), add_snap, "추가형 데이터 동일 — 설명·효과 누적 없음 (%d회차)" % round_)
+		eq(six_turn(data, six), add_six, "추가형 6종 대표 턴 동일 (%d회차)" % round_)
+		eq(JSON.stringify(data.exp_def), def_snap, "실험 정의(exp_def) 변형 없음 (%d회차)" % round_)
+	check(data.set_experiments(A), "마지막 A 복원")
+	eq(snapshot(data), base_snap, "반복 전환 뒤 A 데이터 = 새 인스턴스")
+	eq(battle_trace(data, [920, 921, 922, 923]), base_trace, "반복 전환 뒤 A 대표 전투 = 새 인스턴스")
+	eq(six_turn(data, six), base_six, "반복 전환 뒤 A 6종 대표 턴 = 새 인스턴스")
+	eq(JSON.stringify(data.exp_def), def_snap, "반복 전환 뒤 실험 정의 변형 없음")
+	for id in six:
+		check(not data.relic_by_id[id].has("aux"), "A 복원 뒤 %s 에 aux 없음" % id)
+	eq(data.validate_relics(), [], "A 복원 뒤 validate_relics 오류 없음")
+
+
+## 유물 6종을 모두 든 고정 손패 2턴의 이벤트 문자열 (변형 간 비교·복원 확인용).
+func six_turn(d, relics: Array) -> String:
+	var out: Array = []
+	var r = RunState.new(d, 7, {"encounters": [{"id": "undead_knight", "tier": "normal"}], "relics": relics})
+	r.state.player_hp = 100
+	r.state.curse = 1
+	for hand in [["fireball", "erosion", "gust", "heal", "bolt", "wave"], ["flare", "fireball", "heal", "bolt", "gust", "erosion"]]:
+		if r.state.outcome != "ongoing":
+			break
+		r.state.hand = hand.duplicate()
+		r.plan.clear()
+		for i in 4:
+			r.plan.add_card(i)
+		out.append(JSON.stringify(r.execute()["events"]))
+	return "|".join(out)

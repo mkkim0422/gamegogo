@@ -1,0 +1,25 @@
+command: "C:/tools/godot/Godot_v4.7.2-stable_win64_console.exe" --headless --path . --script res://tests/test_runner.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS  t01_data_validation
+PASS  t02_deal_six_with_duplicates
+PASS  t03_seed_reproducibility
+PASS  t04_max_four_slots
+PASS  t05_fallback_guard
+PASS  t06_redeal_limit
+PASS  t07_adjacent_fusion
+PASS  t08_fusion_fires_on_second_slot
+PASS  t09_order_matters
+PASS  t10_weakness_multiplier
+PASS  t11_armor_and_expose
+PASS  t12_heal_cap
+PASS  t13_death_and_victory_stop
+      preview=actual 비교 턴 수: 467
+PASS  t14_preview_equals_actual
+PASS  t15_hp_carry_over
+PASS  t16_restart
+PASS  t17_enemy_timeline_matches_execution
+PASS  t18_run_outcomes
+
+RESULT: 1110 checks passed, 0 failed
+exit_code: 0

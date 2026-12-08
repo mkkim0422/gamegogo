@@ -1,0 +1,3 @@
+command: python automation/tools/aggregate_sim_p0_02.py --self-test
+SELF-TEST: 63 passed, 0 failed
+exit_code: 0

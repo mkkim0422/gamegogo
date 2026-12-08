@@ -1,0 +1,7 @@
+command: python automation/tools/aggregate_sim_p0_02.py --input captures/sim_p0_04/raw --baseline captures/sim_v13 --out captures/sim_p0_04
+task=P0-04 groups=9 rows=1465 checks_ok=True csv_matches_json=True
+baseline[A] ok=True matched=180/180 mismatch=0 (키 180개 전부 공통 필드 28개 일치)
+baseline[D_relics] ok=True matched=180/180 mismatch=0 (키 180개 전부 공통 필드 28개 일치)
+baseline[D_relics_add] ok=None matched=None/180 mismatch=None (기준 폴더에 D_relics_add__*.jsonl 원기록 없음: captures/sim_v13)
+baseline ok=True expected=180 matched=180 mismatch=0 missing_base=0 missing_new=0 dup=0
+exit_code: 0

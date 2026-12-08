@@ -10,6 +10,12 @@ const DEAL_EXCLUDED_EFFECTS := ["cleanse"]
 ## 실험 card_roles 가 켜졌을 때만 카드에 허용하는 효과 (기본 데이터에는 없다).
 const CARD_EFFECTS_EXPERIMENT := ["expose_damage"]
 
+## 성장 유물 실험의 두 변형(교체형 growth_relics / 추가형 growth_relics_add)은 같은 정의(exp_def.growth_relics)를 쓰며 동시에 켤 수 없다.
+const GROWTH_RELIC_DEF := "growth_relics"
+const EXCLUSIVE_EXPERIMENTS := [["growth_relics", "growth_relics_add"]]
+## 성장 유물 정의가 쓸 수 있는 훅 (BattleEngine.resolve_turn 이 성장 실험이 켜졌을 때만 평가한다).
+const GROWTH_RELIC_HOOKS := ["burn_catalyst", "burn_bonus", "expose_bonus", "disrupt_bonus", "overheal_guard", "curse_consume_bonus"]
+
 const ELEMENT_KO := {
 	"fire": "화(火)", "water": "수(水)", "earth": "토(土)",
 	"wind": "풍(風)", "light": "빛", "dark": "암흑",
@@ -36,7 +42,9 @@ var rules: Dictionary = {}
 var load_errors: Array = []
 ## 게임성 실험 (data/experiments.json). exp 가 비어 있거나 전부 꺼져 있으면 v1.0 과 같은 결과.
 var exp_def: Dictionary = {}
-var exp: Dictionary = {"resonance": false, "recipe": "", "golem_break": false, "fusion_roles": false, "growth_relics": false, "growth_rewards": false, "card_roles": false}
+var exp: Dictionary = {"resonance": false, "recipe": "", "golem_break": false, "fusion_roles": false, "growth_relics": false, "growth_rewards": false, "card_roles": false, "growth_relics_add": false}
+## 마지막 set_experiments() 가 거부된 사유 ("" = 거부되지 않음).
+var exp_error := ""
 var _base_cards: Array = []
 var _base_fusions: Array = []
 var _base_relics: Array = []
@@ -105,10 +113,14 @@ func _index_cards() -> void:
 
 ## 실험 켜기/끄기. cfg: {"resonance": bool, "recipe": "water_light" 또는 "", "golem_break": bool}
 ## 신규 융합은 한 번에 최대 1종만 활성 (기존 6종은 항상 유지).
-func set_experiments(cfg: Dictionary) -> void:
+## 반환: true = 적용됨. false = 거부됨(동시에 켤 수 없는 실험이 함께 켜진 입력) — 이전 설정·데이터를 그대로 두고 exp_error 에 사유를 남긴다.
+func set_experiments(cfg: Dictionary) -> bool:
+	exp_error = _exclusive_conflict(cfg)
+	if exp_error != "":
+		return false
 	exp = {"resonance": bool(cfg.get("resonance", false)), "recipe": String(cfg.get("recipe", "")), "golem_break": bool(cfg.get("golem_break", false)),
 		"fusion_roles": bool(cfg.get("fusion_roles", false)), "growth_relics": bool(cfg.get("growth_relics", false)), "growth_rewards": bool(cfg.get("growth_rewards", false)),
-		"card_roles": bool(cfg.get("card_roles", false))}
+		"card_roles": bool(cfg.get("card_roles", false)), "growth_relics_add": bool(cfg.get("growth_relics_add", false))}
 	# 항상 기본 데이터를 먼저 복원한 다음 켜진 패치만 적용한다 (반복 호출·끄기에 잔여 상태 없음).
 	cards = _base_cards.duplicate(true)
 	if exp_on("card_roles"):
@@ -130,6 +142,20 @@ func set_experiments(cfg: Dictionary) -> void:
 		for r in relics:
 			var patch_values: Dictionary = exp_def["growth_relics"].get(r["id"], {})
 			r.merge(patch_values, true)
+	elif exp_on("growth_relics_add"):
+		# 추가형: 원래 정의(hook·when·limit·amount)는 그대로 두고, 교체형과 같은 정의 사전을 보조 효과("aux")로 연결한다.
+		# aux 는 exp_def 의 사전을 복사하지 않고 그대로 가리킨다 (읽기 전용 — 엔진은 값을 읽기만 한다).
+		for r in relics:
+			var defs: Dictionary = exp_def.get(GROWTH_RELIC_DEF, {})
+			if not defs.has(r["id"]):
+				continue
+			var aux: Dictionary = defs[r["id"]]
+			r["aux"] = aux
+			r["desc"] = "%s 추가: %s" % [String(r["desc"]), String(aux.get("desc", ""))]
+			# 보상 후보 풀은 교체형과 같게 둔다 (달의 목걸이: 보조 효과는 1지역에서도 발동 가능).
+			for k in ["available", "unavailable_reason"]:
+				if aux.has(k):
+					r[k] = aux[k]
 	relic_by_id.clear()
 	for r in relics:
 		relic_by_id[r["id"]] = r
@@ -143,9 +169,25 @@ func set_experiments(cfg: Dictionary) -> void:
 			found = true
 	if not found:
 		exp["recipe"] = ""
+	return true
+
+
+## 동시에 켤 수 없는 실험이 함께 켜져 있으면 사유 문자열, 아니면 "".
+static func _exclusive_conflict(cfg: Dictionary) -> String:
+	for group in EXCLUSIVE_EXPERIMENTS:
+		var on: Array = []
+		for k in group:
+			if bool(cfg.get(k, false)):
+				on.append(k)
+		if on.size() > 1:
+			return "동시에 켤 수 없는 실험: " + " + ".join(on)
+	return ""
 
 
 func exp_on(key: String) -> bool:
+	if key == "growth_relics_add":
+		# 추가형은 교체형과 같은 정의(exp_def.growth_relics)를 쓴다.
+		return bool(exp.get(key, false)) and exp_def.has(key) and exp_def.has(GROWTH_RELIC_DEF)
 	return bool(exp.get(key, false)) and exp_def.has(key)
 
 
@@ -242,6 +284,46 @@ func validate_relics() -> Array:
 				errs.append("유물 %s: %s 누락" % [r["id"], k])
 		if not FileAccess.file_exists(root + String(r.get("icon", ""))):
 			errs.append("유물 %s: 아이콘 없음" % r["id"])
+	# --- 성장 유물 실험 (교체형·추가형 공통 정의)
+	var conflict := _exclusive_conflict(exp)
+	if conflict != "":
+		errs.append("실험 설정: " + conflict)
+	conflict = _exclusive_conflict(exp_def.get("default", {}))
+	if conflict != "":
+		errs.append("experiments.json default: " + conflict)
+	var base_by_id := {}
+	for r in _base_relics:
+		base_by_id[r["id"]] = r
+	var defs: Dictionary = exp_def.get(GROWTH_RELIC_DEF, {})
+	for id in defs.keys():
+		var d: Dictionary = defs[id]
+		if not base_by_id.has(id):
+			errs.append("성장 유물 정의 %s: 기본 유물에 없는 id" % id)
+		if not (String(d.get("hook", "")) in GROWTH_RELIC_HOOKS):
+			errs.append("성장 유물 정의 %s: 알 수 없는 훅 %s" % [id, d.get("hook", "")])
+		for k in ["amount", "limit", "when", "desc"]:
+			if not d.has(k):
+				errs.append("성장 유물 정의 %s: %s 누락" % [id, k])
+		if not (String(d.get("limit", "")) in ["turn", "battle", "none"]):
+			errs.append("성장 유물 정의 %s: 알 수 없는 limit %s" % [id, d.get("limit", "")])
+	for r in relics:
+		if not r.has("aux"):
+			continue
+		var id: String = r["id"]
+		if not exp_on("growth_relics_add"):
+			errs.append("유물 %s: 추가형이 꺼져 있는데 보조 효과가 연결됨" % id)
+		if not defs.has(id) or not is_same(r["aux"], defs[id]):
+			errs.append("유물 %s: 보조 효과가 성장 유물 정의를 가리키지 않음" % id)
+		var b: Dictionary = base_by_id.get(id, {})
+		for k in ["hook", "amount", "limit", "when"]:
+			if b.is_empty() or r.get(k) != b.get(k):
+				errs.append("유물 %s: 추가형에서 원래 %s 이(가) 바뀜" % [id, k])
+		if String(r["aux"].get("hook", "")) == String(r.get("hook", "")):
+			errs.append("유물 %s: 보조 효과 훅이 원래 훅과 같음" % id)
+	if exp_on("growth_relics_add"):
+		for id in defs.keys():
+			if relic_by_id.has(id) and not relic_by_id[id].has("aux"):
+				errs.append("유물 %s: 추가형인데 보조 효과가 연결되지 않음" % id)
 	return errs
 
 

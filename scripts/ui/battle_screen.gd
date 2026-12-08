@@ -1352,7 +1352,7 @@ func _apply_player_impact(ev: Dictionary, col: Color) -> void:
 	var pc := player.center()
 	var is_fusion: bool = ev["kind"] == "fusion"
 	var eff: String = ev["effect"]
-	_relic_fx(ev.get("relics", []), player.head())
+	_relic_fx(ev.get("relics", []) + ev.get("aux_relics", []).filter(func(id): return not (id in ev.get("relics", []))), player.head())
 	if ev["expose_set"] >= 0:
 		float_text("노출 %d" % ev["expose_set"], ec + Vector2(-130, -190), C.C_PURPLE, 32)
 		_set_armor_text(int(ev.get("expose", ev["expose_set"])))

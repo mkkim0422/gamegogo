@@ -18,6 +18,9 @@ extends RefCounted
 
 const TurnPlan = preload("res://scripts/core/turn_plan.gd")
 
+## 보조 효과(실험 growth_relics_add)의 사용 기록 키 접두어. 유물 id 와 겹치지 않는다.
+const AUX_USE_PREFIX := "aux:"
+
 
 ## 적 행동 타임라인 원본 (패턴 그대로). 0 = 대기.
 static func enemy_actions(data, enemy_id: String, turn: int) -> Array:
@@ -128,26 +131,43 @@ static func _when_ok(w: Dictionary, ctx: Dictionary) -> bool:
 	return true
 
 
+## 유물 효과 1개(기존 정의 또는 보조 효과 정의)의 조건·횟수 제한 판정. 통과하면 use_key 로 사용 기록을 남긴다.
+## 조건(when)을 충족하지 않으면 사용 기록을 남기지 않는다 → 발동 횟수를 소비하지 않는다.
+static func _relic_ready(def: Dictionary, use_key: String, s, turn_used: Dictionary, ctx: Dictionary) -> bool:
+	if not _when_ok(def.get("when", {}), ctx):
+		return false
+	var lim: String = def.get("limit", "none")
+	if lim == "turn":
+		if turn_used.has(use_key):
+			return false
+		turn_used[use_key] = true
+	elif lim == "battle":
+		if s.relic_used.has(use_key):
+			return false
+		s.relic_used[use_key] = true
+	return true
+
+
 ## hook 에 해당하는 보유 유물의 amount 합. 조건·횟수 제한을 통과한 유물만, 통과 시 사용 기록.
-static func _relic_sum(data, s, turn_used: Dictionary, hook: String, ctx: Dictionary, triggered: Array) -> float:
+## 실험 growth_relics_add: 유물에 "aux"(보조 효과 정의)가 연결돼 있으면 기존 효과와 보조 효과를 각자의 hook 으로 따로 평가한다.
+##  - 기존 효과의 사용 기록 키 = 유물 id (종전과 같음), 보조 효과의 키 = AUX_USE_PREFIX + id → 서로의 횟수를 소비하지 않는다.
+##  - 발동 기록: 기존 효과 → triggered, 보조 효과 → aux_triggered (없으면 triggered).
+static func _relic_sum(data, s, turn_used: Dictionary, hook: String, ctx: Dictionary, triggered: Array, aux_triggered = null) -> float:
 	var total := 0.0
 	for id in s.relics:
 		var r: Dictionary = data.relic_by_id.get(id, {})
-		if r.is_empty() or r["hook"] != hook:
+		if r.is_empty():
 			continue
-		if not _when_ok(r.get("when", {}), ctx):
-			continue
-		var lim: String = r.get("limit", "none")
-		if lim == "turn" and turn_used.has(id):
-			continue
-		if lim == "battle" and s.relic_used.has(id):
-			continue
-		if lim == "turn":
-			turn_used[id] = true
-		elif lim == "battle":
-			s.relic_used[id] = true
-		triggered.append(id)
-		total += float(r.get("amount", 0))
+		if r["hook"] == hook and _relic_ready(r, id, s, turn_used, ctx):
+			triggered.append(id)
+			total += float(r.get("amount", 0))
+		var aux: Dictionary = r.get("aux", {})
+		if not aux.is_empty() and aux.get("hook", "") == hook and _relic_ready(aux, AUX_USE_PREFIX + String(id), s, turn_used, ctx):
+			if aux_triggered != null:
+				aux_triggered.append(id)
+			else:
+				triggered.append(id)
+			total += float(aux.get("amount", 0))
 	return total
 
 
@@ -185,6 +205,9 @@ static func resolve_turn(data, state, plan) -> Dictionary:
 	var reso_used := false
 	var end_heal_pending := 0                                  # 실험 C(생명의 샘): 같은 턴 종료 시 회복
 	var row: Array = enemy_row_for(data, s)
+	# 실험 D 성장 유물: 교체형(growth_relics) 또는 추가형(growth_relics_add). 두 변형이 같은 성장 훅·같은 조건을 쓴다.
+	var growth_add: bool = data.exp_on("growth_relics_add")
+	var growth: bool = growth_add or data.exp_on("growth_relics")
 	for i in plan.slot_count:
 		if s.outcome != "ongoing":
 			break
@@ -213,6 +236,10 @@ static func resolve_turn(data, state, plan) -> Dictionary:
 			var ctx := {"individual": is_card, "fusion": is_fusion, "fallback": kind == "guard",
 				"element": el, "recipe": recipe_key, "card": src.get("id", "")}
 			var trig: Array = ev["relics"]
+			var aux_trig = null       # 추가형에서만: 보조 효과 발동 기록 (기존 효과 기록 ev.relics 와 분리)
+			if growth_add:
+				ev["aux_relics"] = []
+				aux_trig = ev["aux_relics"]
 			var rb_dmg := 0
 			var rb_guard := 0
 			var rb_heal := 0
@@ -244,7 +271,7 @@ static func resolve_turn(data, state, plan) -> Dictionary:
 							rb_guard = 0
 			if eff == "expose" or eff == "expose_damage":
 				var ex: int = val if eff == "expose" else int(src["expose"])
-				ex += int(_relic_sum(data, s, turn_used, "expose_bonus", ctx, trig))
+				ex += int(_relic_sum(data, s, turn_used, "expose_bonus", ctx, trig, aux_trig))
 				s.expose = maxi(s.expose, ex)
 				ev["expose_set"] = s.expose
 			if eff == "damage" or eff == "expose_damage":
@@ -257,8 +284,8 @@ static func resolve_turn(data, state, plan) -> Dictionary:
 				ctx["nth_fusion_damage"] = fusion_damage_n if is_fusion else 0
 				ctx["after_individual_wind"] = prev_ind_wind and is_card
 				var base := val + rb_dmg + int(_relic_sum(data, s, turn_used, "damage_bonus", ctx, trig))
-				if data.exp_on("growth_relics") and s.burn > 0:
-					var catalyst := int(_relic_sum(data, s, turn_used, "burn_catalyst", ctx, trig))
+				if growth and s.burn > 0:
+					var catalyst := int(_relic_sum(data, s, turn_used, "burn_catalyst", ctx, trig, aux_trig))
 					if catalyst > 0:
 						var consumed := mini(2, s.burn)
 						s.burn -= consumed
@@ -266,8 +293,8 @@ static func resolve_turn(data, state, plan) -> Dictionary:
 						ev["burn_consumed"] = consumed
 				if s.curse > 0 and st.has("curse"):
 					var cb := int(st["curse"].get("bonus_damage", 0))
-					if data.exp_on("growth_relics"):
-						cb += int(_relic_sum(data, s, turn_used, "curse_consume_bonus", ctx, trig))
+					if growth:
+						cb += int(_relic_sum(data, s, turn_used, "curse_consume_bonus", ctx, trig, aux_trig))
 					base += cb
 					ev["curse_bonus"] = cb
 					s.curse -= 1
@@ -295,8 +322,8 @@ static func resolve_turn(data, state, plan) -> Dictionary:
 				s.player_hp += gain
 				ev["heal"] = gain
 				healed += gain
-				if data.exp_on("growth_relics") and amount > gain:
-					var overflow_cap := int(_relic_sum(data, s, turn_used, "overheal_guard", ctx, trig))
+				if growth and amount > gain:
+					var overflow_cap := int(_relic_sum(data, s, turn_used, "overheal_guard", ctx, trig, aux_trig))
 					var overflow_guard := mini(overflow_cap, amount - gain)
 					if overflow_guard > 0:
 						s.guard += overflow_guard
@@ -318,8 +345,8 @@ static func resolve_turn(data, state, plan) -> Dictionary:
 			if not st.is_empty() and kind != "guard" and s.enemy_hp > 0:
 				if _apply_status(st, "burn", el, eff):
 					var burn_gain := int(st["burn"].get("stacks_per_hit", 1))
-					if data.exp_on("growth_relics") and s.burn + burn_gain < int(st["burn"]["max_stacks"]):
-						burn_gain += int(_relic_sum(data, s, turn_used, "burn_bonus", ctx, trig))
+					if growth and s.burn + burn_gain < int(st["burn"]["max_stacks"]):
+						burn_gain += int(_relic_sum(data, s, turn_used, "burn_bonus", ctx, trig, aux_trig))
 					s.burn = mini(int(st["burn"]["max_stacks"]), s.burn + burn_gain)
 					ev["status"].append("burn")
 				if _apply_status(st, "curse", el, eff):
@@ -334,8 +361,8 @@ static func resolve_turn(data, state, plan) -> Dictionary:
 				if _apply_status(st, "disrupt", el, eff) and disrupt_count < int(st["disrupt"].get("max_per_turn", 1)):
 					disrupt_count += 1
 					var disruption := int(st["disrupt"]["boss_reduction"] if s.enemy_tier == "boss" else st["disrupt"]["reduction"])
-					if data.exp_on("growth_relics"):
-						var bonus := int(_relic_sum(data, s, turn_used, "disrupt_bonus", ctx, trig))
+					if growth:
+						var bonus := int(_relic_sum(data, s, turn_used, "disrupt_bonus", ctx, trig, aux_trig))
 						disruption += mini(2, bonus) if s.enemy_tier == "boss" else bonus
 					disrupt_pending += disruption
 					ev["status"].append("disrupt")

@@ -7,7 +7,8 @@
     "fusion_roles": false,
     "growth_relics": false,
     "growth_rewards": false,
-    "card_roles": false
+    "card_roles": false,
+    "growth_relics_add": false
   },
   "resonance": {
     "quad": {
@@ -84,6 +85,10 @@
       "value": 12,
       "expose": 6
     }
+  },
+  "growth_relics_add": {
+    "_doc": "P0-04 추가형. 유물 6종의 원래 효과를 그대로 두고 growth_relics 의 같은 정의를 보조 효과로 더한다 (growth_relics 는 원래 효과를 바꾸는 교체형). 두 변형은 동시에 켤 수 없다. 기본 꺼짐, 채택된 규칙이 아니다.",
+    "source": "growth_relics"
   },
   "growth_relics": {
     "phoenix_heart": {

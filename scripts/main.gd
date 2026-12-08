@@ -60,7 +60,7 @@ func _ready() -> void:
 					cfg["resonance"] = true
 				elif tok == "golem":
 					cfg["golem_break"] = true
-				elif tok in ["fusion_roles", "growth_relics", "growth_rewards"]:
+				elif tok in ["fusion_roles", "growth_relics", "growth_rewards", "growth_relics_add"]:
 					cfg[tok] = true
 				elif tok.begins_with("recipe:"):
 					cfg["recipe"] = tok.substr(7)
@@ -69,9 +69,11 @@ func _ready() -> void:
 			if data.exp["resonance"]: on.append("공명")
 			if data.exp["recipe"] != "": on.append("신규 융합 " + data.exp["recipe"])
 			if data.exp["golem_break"]: on.append("골렘 갑옷 균열")
-			for flag in ["fusion_roles", "growth_relics", "growth_rewards"]:
+			for flag in ["fusion_roles", "growth_relics", "growth_rewards", "growth_relics_add"]:
 				if data.exp.get(flag, false): on.append(flag)
 			exp_label = "실험판: " + (", ".join(on) if not on.is_empty() else "없음")
+			if data.exp_error != "":
+				exp_label = "실험판 거부 — " + data.exp_error
 			DisplayServer.window_set_title("ELEMENTAL — " + exp_label)
 		elif a == "--dev-battle":
 			start = "dev"

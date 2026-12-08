@@ -19,7 +19,17 @@
 
 자동 정책의 선택을 센 값이다. 사람의 선택이나 재미의 근거가 아니다.
 
-종료 코드: 0 = 정상, 1 = A 회귀 불일치 또는 내부 검산 실패, 2 = 입력 없음/인자 오류.
+P0-04 확장 (입력 회차 행에 "p0_04" 가 있을 때만 추가된다. 없으면 metrics.csv 는 P0-02 와 같다):
+  reward_pick       유물 id 가 보상 화면에서 선택된 횟수 / 후보로 제시된 횟수 (자동 정책은 항상 첫 후보)   (표본 단위: 후보 제시 1회)
+  reward_screens    보상 화면 수 합 / 회차 수 (평균, 비율 아님)
+  timeouts          outcome == timeout 인 회차 수 / 전체 회차 수 (0건이어도 행을 남긴다. 집계에서 제외하지 않는다)
+  heal_per_run      max = 회차 healed 의 최대, sum = 합(평균은 mean), max_turn = 한 턴 회복의 최대 (비율 아님)
+  relic_trigger     성장 유물 6종의 기존 효과(original)·보조 효과(aux) 발동 횟수 합 / 회차 수 (평균, 비율 아님)
+  + comparison.md   변형×정책 비교표 (metrics.json 의 값만으로 만든다)
+  + baseline_check.json 의 "variants": 기준 폴더에 같은 이름의 원기록이 있는 변형마다 (정책, 시드) 키로
+    양쪽에 모두 있는 게임 결과 필드 전부(ms·p0_* 제외)를 비교한다. 원기록이 없는 변형은 ok = null.
+
+종료 코드: 0 = 정상, 1 = 기준 회귀 불일치(A 또는 원기록이 있는 변형) 또는 내부 검산 실패, 2 = 입력 없음/인자 오류.
 """
 import argparse
 import csv
@@ -30,12 +40,14 @@ import os
 import sys
 
 VARIANT_ORDER = ["A", "B", "C_water_light", "C_dark_water", "C_wind_dark", "E",
-                 "F_roles", "D_relics", "D_rewards", "D_combined"]
+                 "F_roles", "D_relics", "D_relics_add", "D_rewards", "D_combined"]
 POLICY_ORDER = ["simple", "greedy", "survival"]
 COMPLETE_OUTCOMES = ("victory", "defeat")
 CSV_COLUMNS = ["variant", "policy", "metric", "key", "kind", "numerator", "denominator", "rate", "mean"]
 EMPTY_COMBO = "(none)"
 RATE_DIGITS = 6
+# 기준 대조에서 게임 결과가 아닌 필드 (실행 시간·계측 카운터)
+NON_RESULT_FIELDS = {"ms", "p0_02", "p0_03", "p0_04"}
 
 
 # ---------------------------------------------------------------- 공통
@@ -225,6 +237,25 @@ def aggregate_group(variant, policy, rows, meta, turns=None, a_rows=None):
         w2l = sum(1 for r in common if a_by_seed[int(r["seed"])] == "victory" and r.get("outcome") != "victory")
         add("same_seed_vs_A", "loss_to_win", "", l2w, len(common))
         add("same_seed_vs_A", "win_to_loss", "", w2l, len(common))
+    # 6) P0-04: 보상 선택률·타임아웃·회복량·성장 유물 발동 (회차 행에 p0_04 가 있을 때만)
+    p4 = sum_p0_04(rows)
+    if p4 is not None:
+        relic_ids = list(meta.get("relic_ids") or [])
+        seen_ids = set(p4["reward_offered"]) | set(p4["reward_taken"])
+        for rid in relic_ids + sorted(seen_ids - set(relic_ids)):
+            add("reward_pick", rid, "first_candidate", p4["reward_taken"].get(rid, 0), p4["reward_offered"].get(rid, 0))
+        add("reward_screens", "screens_per_run", "mean_not_rate", p4["reward_screens"], n,
+            mean=(round(p4["reward_screens"] / n, RATE_DIGITS) if n else None), with_rate=False)
+        add("timeouts", "timeout", "", sum(1 for r in rows if r.get("outcome") == "timeout"), n)
+        heals = [int(r.get("healed", 0)) for r in rows]
+        add("heal_per_run", "max", "max_not_rate", max(heals) if heals else None, n, with_rate=False)
+        add("heal_per_run", "sum", "mean_not_rate", sum(heals), n,
+            mean=(round(sum(heals) / n, RATE_DIGITS) if n else None), with_rate=False)
+        add("heal_per_run", "max_turn", "max_not_rate", p4["max_turn_heal"], n, with_rate=False)
+        for rid in list(meta.get("growth_relic_ids") or []):
+            for kind, src in (("original_not_rate", "relic_triggers"), ("aux_not_rate", "aux_triggers")):
+                cnt = p4[src].get(rid, 0)
+                add("relic_trigger", rid, kind, cnt, n, mean=(round(cnt / n, RATE_DIGITS) if n else None), with_rate=False)
 
     # --- 검산
     checks = {
@@ -236,13 +267,19 @@ def aggregate_group(variant, policy, rows, meta, turns=None, a_rows=None):
         "strategy_changed_le_valid": c["changed"] <= c["valid"],
         "combo_sum_eq_complete": sum(r["numerator"] for r in out if r["metric"] == "relic_combo") == rs["complete"],
         "rates_recomputable": all(r["rate"] == rate(r["numerator"], r["denominator"]) for r in out
-                                  if r["numerator"] is not None and r["metric"] != "battle_turns"),
+                                  if r["numerator"] is not None and not r["kind"].endswith("not_rate")),
         "rates_in_0_1": all(r["rate"] is None or 0.0 <= r["rate"] <= 1.0 for r in out),
         "turns_submitted_eq_run_turns": c["turns_submitted"] == turn_sum,
         "no_state_mutation": extra["state_mutations"] == 0,
         "no_recompute_mismatch": extra["recompute_mismatch"] == 0,
         "all_rows_have_metrics": extra["rows_without_metrics"] == 0,
     }
+    if p4 is not None:
+        checks["p0_04_all_rows_have_counters"] = p4["rows_without"] == 0
+        checks["reward_taken_le_offered"] = all(p4["reward_taken"].get(k, 0) <= p4["reward_offered"].get(k, 0)
+                                                for k in set(p4["reward_taken"]) | set(p4["reward_offered"]))
+        checks["reward_taken_sum_eq_screens"] = sum(p4["reward_taken"].values()) == p4["reward_screens"]
+        checks["reward_rows_cover_relic_ids"] = [r["key"] for r in out if r["metric"] == "reward_pick"][:len(meta.get("relic_ids") or [])] == list(meta.get("relic_ids") or [])
     cross = None
     if turns is not None:
         t = new_counters(card_ids)
@@ -257,6 +294,25 @@ def aggregate_group(variant, policy, rows, meta, turns=None, a_rows=None):
         checks["turn_log_recount_matches"] = not diff
     return out, {"runs": n, "checks": checks, "turn_log_crosscheck": cross,
                  "state_mutations": extra["state_mutations"], "recompute_mismatch": extra["recompute_mismatch"]}
+
+
+def sum_p0_04(rows):
+    """회차 행의 p0_04 카운터 합산. p0_04 가 한 행에도 없으면 None (P0-02 형식 입력)."""
+    if not any(isinstance(r.get("p0_04"), dict) for r in rows):
+        return None
+    out = {"reward_offered": {}, "reward_taken": {}, "reward_screens": 0, "max_turn_heal": 0,
+           "relic_triggers": {}, "aux_triggers": {}, "rows_without": 0}
+    for r in rows:
+        m = r.get("p0_04")
+        if not isinstance(m, dict):
+            out["rows_without"] += 1
+            continue
+        for k in ("reward_offered", "reward_taken", "relic_triggers", "aux_triggers"):
+            for rid, cnt in m.get(k, {}).items():
+                out[k][rid] = out[k].get(rid, 0) + int(cnt)
+        out["reward_screens"] += int(m.get("reward_screens", 0))
+        out["max_turn_heal"] = max(out["max_turn_heal"], int(m.get("max_turn_heal", 0)))
+    return out
 
 
 def rows_to_csv_text(rows):
@@ -286,10 +342,10 @@ def csv_text_to_rows(text):
 
 # ---------------------------------------------------------------- A 회귀 비교
 
-def baseline_check(new_rows, base_rows, policies, seeds, base_missing_reason=None):
+def baseline_check(new_rows, base_rows, policies, seeds, base_missing_reason=None, task="P0-02"):
     """변형 A 의 (정책, 시드) 를 키로 outcome·turns 를 행 단위로 비교.
     ok: True = 전부 일치, False = 실제 불일치(값 차이·중복·새 실행 누락), None = 원기록이 없거나 필드 확인 불가."""
-    res = {"task": "P0-02", "variant": "A", "compared_fields": ["outcome", "turns"], "key": ["policy", "seed"],
+    res = {"task": task, "variant": "A", "compared_fields": ["outcome", "turns"], "key": ["policy", "seed"],
            "policies": list(policies), "seed_from": min(seeds) if seeds else None, "seed_to_inclusive": max(seeds) if seeds else None,
            "expected_keys": len(policies) * len(seeds)}
     if base_missing_reason:
@@ -317,7 +373,7 @@ def baseline_check(new_rows, base_rows, policies, seeds, base_missing_reason=Non
     missing_base = [{"policy": p, "seed": s} for (p, s) in expected if (p, s) not in base_idx]
     missing_new = [{"policy": p, "seed": s} for (p, s) in expected if (p, s) not in new_idx]
     mismatches, other_diffs, matched = [], [], 0
-    ignore = {"ms", "p0_02"}
+    ignore = NON_RESULT_FIELDS
     for key in expected:
         if key not in base_idx or key not in new_idx:
             continue
@@ -350,6 +406,144 @@ def baseline_check(new_rows, base_rows, policies, seeds, base_missing_reason=Non
         res["ok"] = matched == len(expected)
         res["reason"] = "키 %d개 전부 outcome·turns 일치" % matched
     return res
+
+
+def variant_baseline_check(variant, new_rows, base_rows, policies, seeds, base_missing_reason=None):
+    """한 변형의 (정책, 시드) 를 키로, 양쪽 행에 모두 있는 게임 결과 필드 전부(NON_RESULT_FIELDS 제외)를 비교.
+    ok: True = 전부 일치, False = 실제 불일치(값 차이·중복·새 실행 누락), None = 원기록이 없거나 일부 누락."""
+    res = {"variant": variant, "key": ["policy", "seed"], "policies": list(policies),
+           "expected_keys": len(policies) * len(seeds), "ignored_fields": sorted(NON_RESULT_FIELDS)}
+    if base_missing_reason:
+        res.update({"ok": None, "reason": base_missing_reason})
+        return res
+
+    def index(rows, label):
+        idx, dup = {}, []
+        for r in rows:
+            if str(r.get("variant", variant)) != variant or "policy" not in r or "seed" not in r:
+                continue
+            key = (str(r["policy"]), int(r["seed"]))
+            if key in idx:
+                dup.append({"policy": key[0], "seed": key[1], "side": label})
+            else:
+                idx[key] = r
+        return idx, dup
+
+    new_idx, new_dup = index(new_rows, "new")
+    base_idx, base_dup = index(base_rows, "baseline")
+    expected = [(p, s) for p in policies for s in seeds]
+    missing_base = [{"policy": p, "seed": s} for (p, s) in expected if (p, s) not in base_idx]
+    missing_new = [{"policy": p, "seed": s} for (p, s) in expected if (p, s) not in new_idx]
+    mismatches, matched = [], 0
+    compared, only_new, only_base = set(), set(), set()
+    for key in expected:
+        if key not in base_idx or key not in new_idx:
+            continue
+        b, n = base_idx[key], new_idx[key]
+        common = (set(b) & set(n)) - NON_RESULT_FIELDS
+        compared |= common
+        only_new |= set(n) - set(b) - NON_RESULT_FIELDS
+        only_base |= set(b) - set(n) - NON_RESULT_FIELDS
+        bad = sorted(f for f in common if b[f] != n[f])
+        if bad:
+            mismatches.append({"policy": key[0], "seed": key[1], "fields": bad})
+        else:
+            matched += 1
+    res.update({"baseline_rows": len(base_idx), "new_rows": len(new_idx), "matched": matched,
+                "mismatch_count": len(mismatches), "mismatches": mismatches,
+                "compared_fields": sorted(compared), "fields_only_in_new": sorted(only_new),
+                "fields_only_in_baseline": sorted(only_base),
+                "missing_in_baseline": missing_base, "missing_in_new": missing_new,
+                "duplicates": base_dup + new_dup, "duplicate_count": len(base_dup) + len(new_dup)})
+    if mismatches or new_dup or base_dup or missing_new:
+        res["ok"] = False
+        res["reason"] = "실제 불일치: 값 차이 %d행, 중복 %d, 새 실행 누락 %d" % (len(mismatches), len(base_dup) + len(new_dup), len(missing_new))
+    elif missing_base:
+        res["ok"] = None
+        res["reason"] = "원기록 누락 %d — 확인할 수 없음" % len(missing_base)
+    else:
+        res["ok"] = matched == len(expected)
+        res["reason"] = "키 %d개 전부 공통 필드 %d개 일치" % (matched, len(compared))
+    return res
+
+
+# ---------------------------------------------------------------- P0-04 비교표 (metrics 행만으로 만든다)
+
+def _fmt_rate(r):
+    if r is None or r["numerator"] is None:
+        return "null"
+    if r["rate"] is None:
+        return "null (%d/%d)" % (r["numerator"], r["denominator"])
+    return "%.1f%% (%d/%d)" % (r["rate"] * 100.0, r["numerator"], r["denominator"])
+
+
+def comparison_markdown(all_rows, keys):
+    """변형×정책 비교표. 값은 전부 metrics 행(all_rows)에서 읽는다 → metrics.json 만으로 다시 만들 수 있다."""
+    by = {}
+    for r in all_rows:
+        by.setdefault((r["variant"], r["policy"]), {})[(r["metric"], r["key"], r["kind"])] = r
+
+    def get(v, p, metric, key, kind=None):
+        g = by.get((v, p), {})
+        for (m, k, kd), r in g.items():
+            if m == metric and k == key and (kind is None or kd == kind):
+                return r
+        return None
+
+    def num(r, field="numerator"):
+        return "null" if (r is None or r[field] is None) else str(r[field])
+
+    def mean(r):
+        return "null" if (r is None or r["mean"] is None) else "%.2f" % r["mean"]
+
+    L = []
+    L.append("### 회차 결과 (정책별, 7층 전체 회차)")
+    L.append("")
+    L.append("| 정책 | 변형 | 승률 | 평균 전투 턴 | 타임아웃 | 융합 턴 비중 | 전략 변화율 | 빌드 다양성 | 회차 최대 회복량 | 회차 평균 회복량 | 한 턴 최대 회복 | A 대비 패→승 | A 대비 승→패 |")
+    L.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+    policies = sorted({p for (_v, p) in keys}, key=lambda x: order_key(x, POLICY_ORDER))
+    variants = sorted({v for (v, _p) in keys}, key=lambda x: order_key(x, VARIANT_ORDER))
+    for p in policies:
+        for v in variants:
+            if (v, p) not in by:
+                continue
+            l2w, w2l = get(v, p, "same_seed_vs_A", "loss_to_win"), get(v, p, "same_seed_vs_A", "win_to_loss")
+            L.append("| %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (
+                p, v, _fmt_rate(get(v, p, "win_rate", "wins")), mean(get(v, p, "battle_turns", "turns_per_run")),
+                num(get(v, p, "timeouts", "timeout")), _fmt_rate(get(v, p, "fusion_turn_share", "turns_with_fusion")),
+                _fmt_rate(get(v, p, "strategy_change", "changed")), _fmt_rate(get(v, p, "relic_diversity", "distinct_combos")),
+                num(get(v, p, "heal_per_run", "max")), mean(get(v, p, "heal_per_run", "sum")), num(get(v, p, "heal_per_run", "max_turn")),
+                "-" if l2w is None else num(l2w), "-" if w2l is None else num(w2l)))
+    cols = [(v, p) for p in policies for v in variants if (v, p) in by]
+    head = "| %s | " + " | ".join("%s/%s" % (p, v) for (v, p) in cols) + " |"
+    sep = "|---|" + "---|" * len(cols)
+
+    def table(title, label, metric, fmt):
+        ks = []
+        for c in cols:
+            for (m, k, _kd) in by[c]:
+                if m == metric and k not in ks:
+                    ks.append(k)
+        if not ks:
+            return
+        L.append("")
+        L.append("### " + title)
+        L.append("")
+        L.append(head % label)
+        L.append(sep)
+        for k in ks:
+            L.append("| %s | " % k + " | ".join(fmt(c, k) for c in cols) + " |")
+
+    table("카드별 선택률 (제출 계획에 들어간 장수 / 손패에 나온 장수)", "카드", "card_usage",
+          lambda c, k: _fmt_rate(get(c[0], c[1], "card_usage", k)))
+    table("융합 사용률 (레시피 제출 횟수 / 전체 제출 융합)", "융합", "fusion_share",
+          lambda c, k: _fmt_rate(get(c[0], c[1], "fusion_share", k)))
+    table("보상 선택률 (선택 횟수 / 후보 제시 횟수, 자동 정책은 항상 첫 후보. 제시 0회 = null)", "유물", "reward_pick",
+          lambda c, k: _fmt_rate(get(c[0], c[1], "reward_pick", k)))
+    table("성장 유물 발동 횟수 합 (기존 효과 / 보조 효과, 60회차 합)", "유물", "relic_trigger",
+          lambda c, k: "%s / %s" % (num(get(c[0], c[1], "relic_trigger", k, "original_not_rate")),
+                                    num(get(c[0], c[1], "relic_trigger", k, "aux_not_rate"))))
+    return "\n".join(L) + "\n"
 
 
 # ---------------------------------------------------------------- 파일 입출력
@@ -401,6 +595,19 @@ def load_baseline(base_dir):
     return rows, None
 
 
+def load_baseline_variant(base_dir, variant):
+    if not os.path.isdir(base_dir):
+        return [], "기준 폴더 없음: " + base_dir
+    files = sorted(glob.glob(os.path.join(base_dir, glob.escape(variant) + "__*.jsonl")))
+    files = [p for p in files if not p.endswith(".turns.jsonl")]
+    if not files:
+        return [], "기준 폴더에 %s__*.jsonl 원기록 없음: %s" % (variant, base_dir)
+    rows = []
+    for p in files:
+        rows.extend(read_jsonl(p))
+    return rows, None
+
+
 def parse_seeds(text):
     a, b = text.split("-")
     return list(range(int(a), int(b) + 1))
@@ -413,6 +620,7 @@ def main(argv=None):
     ap.add_argument("--out")
     ap.add_argument("--seeds", default="0-59", help="A 회귀 비교의 기대 시드 범위 (양끝 포함)")
     ap.add_argument("--policies", default=",".join(POLICY_ORDER))
+    ap.add_argument("--task", default="", help="출력에 적는 작업 이름. 비우면 입력에 p0_04 카운터가 있으면 P0-04, 없으면 P0-02")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args(argv)
     if a.self_test:
@@ -438,6 +646,8 @@ def main(argv=None):
     csv_matches_json = csv_text_to_rows(csv_text) == all_rows
     checks_ok = csv_matches_json and all(all(i["checks"].values()) for i in group_info)
 
+    has_p4 = any(isinstance(r.get("p0_04"), dict) for k in keys for r in groups[k]["rows"])
+    task = a.task or ("P0-04" if has_p4 else "P0-02")
     policies = [p for p in a.policies.split(",") if p]
     new_a = [r for (v, _p) in keys if v == "A" for r in groups[(v, _p)]["rows"]]
     # 중복 시드는 load_input 에서 걸러지므로 A 의 중복은 따로 다시 넣어 검출되게 한다
@@ -446,12 +656,24 @@ def main(argv=None):
             for sd in groups[(v, p)]["dups"]:
                 new_a.append(next(r for r in groups[(v, p)]["rows"] if int(r["seed"]) == sd))
     base_rows, missing_reason = load_baseline(a.baseline)
-    bc = baseline_check(new_a, base_rows, policies, parse_seeds(a.seeds), missing_reason)
+    bc = baseline_check(new_a, base_rows, policies, parse_seeds(a.seeds), missing_reason, task)
     bc["baseline_dir"] = a.baseline.replace("\\", "/")
     bc["input_dir"] = a.input.replace("\\", "/")
+    # 변형별 기준 대조: 기준 폴더에 같은 이름의 원기록이 있는 변형은 공통 게임 결과 필드 전부를 비교한다
+    bc["variants"] = {}
+    for variant in sorted({v for (v, _p) in keys}, key=lambda x: order_key(x, VARIANT_ORDER)):
+        v_rows = [r for (v, p) in keys if v == variant for r in groups[(v, p)]["rows"]]
+        for (v, p) in keys:
+            if v == variant:
+                for sd in groups[(v, p)]["dups"]:
+                    v_rows.append(next(r for r in groups[(v, p)]["rows"] if int(r["seed"]) == sd))
+        vb_rows, vb_missing = load_baseline_variant(a.baseline, variant)
+        bc["variants"][variant] = variant_baseline_check(variant, v_rows, vb_rows, policies, parse_seeds(a.seeds), vb_missing)
+    variants_failed = sorted(v for v, r in bc["variants"].items() if r["ok"] is False)
+    bc["variants_failed"] = variants_failed
 
     doc = {
-        "task": "P0-02",
+        "task": task,
         "note": "자동 정책(simple/greedy/survival)의 선택을 센 값이다. 사람의 선택·재미의 근거가 아니다. "
                 "자동 정책은 보상에서 항상 첫 번째 후보를 고른다(유물 조합 다양성의 한계).",
         "input_dir": a.input.replace("\\", "/"),
@@ -478,6 +700,15 @@ def main(argv=None):
         "input_issues": issues,
         "rows": all_rows,
     }
+    if has_p4:
+        doc["definitions"].update({
+            "reward_pick": "numerator = 그 유물이 보상 화면(시작 유물·전투 보상·보물)에서 선택된 횟수, denominator = 후보로 제시된 횟수. 자동 정책은 항상 첫 번째 후보를 고르므로 '첫 칸에 나온 비율'이다. 상점 구매는 포함하지 않는다. 제시 0회면 rate = null.",
+            "reward_screens": "numerator = 보상 화면 수 합, denominator = 회차 수, mean = 평균. 비율 아님.",
+            "timeouts": "numerator = outcome 이 timeout(전투 60턴 제한)인 회차 수, denominator = 전체 회차 수. 타임아웃 회차도 모든 집계의 분모에 남는다.",
+            "heal_per_run": "key=max: 회차 행 healed(전투 중 회복 합. 승리 시 회복 유물의 회복은 기존 정의대로 포함하지 않음)의 최대, key=sum: 합과 평균(mean), key=max_turn: 한 턴 회복량의 최대. 비율 아님.",
+            "relic_trigger": "성장 유물 정의에 있는 유물 id 별 발동 횟수 합 (kind=original_not_rate: 그 유물의 현재 주 효과 hook 발동, kind=aux_not_rate: 추가형의 보조 효과 발동). denominator = 회차 수, mean = 회차당 평균. 교체형에서는 교체된 효과가 original 쪽에 잡힌다.",
+        })
+        doc["reward_choice_info"] = {"available": True, "reason": "회차 행의 p0_04.reward_offered / reward_taken 을 reward_pick 으로 집계."}
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, "metrics.csv"), "w", encoding="utf-8", newline="") as f:
         f.write(csv_text)
@@ -487,7 +718,12 @@ def main(argv=None):
     with open(os.path.join(a.out, "baseline_check.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(bc, f, ensure_ascii=False, indent=1)
         f.write("\n")
-    print("groups=%d rows=%d checks_ok=%s csv_matches_json=%s" % (len(keys), len(all_rows), checks_ok, csv_matches_json))
+    if has_p4:
+        with open(os.path.join(a.out, "comparison.md"), "w", encoding="utf-8", newline="\n") as f:
+            f.write(comparison_markdown(all_rows, keys))
+    print("task=%s groups=%d rows=%d checks_ok=%s csv_matches_json=%s" % (task, len(keys), len(all_rows), checks_ok, csv_matches_json))
+    for v, r in bc["variants"].items():
+        print("baseline[%s] ok=%s matched=%s/%s mismatch=%s (%s)" % (v, r["ok"], r.get("matched"), r["expected_keys"], r.get("mismatch_count"), r.get("reason")))
     print("baseline ok=%s expected=%s matched=%s mismatch=%s missing_base=%s missing_new=%s dup=%s" % (
         bc["ok"], bc["expected_keys"], bc.get("matched"), bc.get("mismatch_count"),
         len(bc.get("missing_in_baseline", [])), len(bc.get("missing_in_new", [])), bc.get("duplicate_count")))
@@ -497,7 +733,7 @@ def main(argv=None):
         bad = [k for k, v in i["checks"].items() if not v]
         if bad:
             print("검산 실패 %s/%s: %s" % (i["variant"], i["policy"], ",".join(bad)))
-    return 1 if (bc["ok"] is False or not checks_ok) else 0
+    return 1 if (bc["ok"] is False or variants_failed or not checks_ok) else 0
 
 
 # ---------------------------------------------------------------- 자체 검사 (파일을 만들지 않는다)
@@ -637,6 +873,60 @@ def self_test():
     check(r7["ok"] is None, "원기록에 outcome·turns 필드가 없으면 ok=null")
     r8 = baseline_check([dict(r, hp_end=5) for r in same], [dict(r, hp_end=6) for r in base], ["greedy"], [0, 1, 2])
     check(r8["ok"] is True and r8["other_field_diffs_info"]["count"] == 3, "그 밖의 필드 차이는 참고 값으로만 기록")
+
+    # 8) P0-04: 보상 선택률(0분모 null)·타임아웃·회복량·발동 횟수, p0_04 가 없으면 행이 추가되지 않는다
+    check(not any(r["metric"] in ("reward_pick", "timeouts", "heal_per_run", "relic_trigger", "reward_screens") for r in out),
+          "p0_04 없는 입력에는 P0-04 행이 없다")
+    meta4 = dict(meta, relic_ids=["r1", "r2", "r3"], growth_relic_ids=["r1"])
+    rows4 = [dict(r) for r in rows]
+    p4s = [{"reward_offered": {"r1": 2, "r2": 2}, "reward_taken": {"r1": 2}, "reward_screens": 2, "max_turn_heal": 20,
+            "relic_triggers": {"r1": 3}, "aux_triggers": {"r1": 1}},
+           {"reward_offered": {"r1": 1, "r2": 1}, "reward_taken": {"r2": 1}, "reward_screens": 1, "max_turn_heal": 31,
+            "relic_triggers": {}, "aux_triggers": {}},
+           {"reward_offered": {}, "reward_taken": {}, "reward_screens": 0, "max_turn_heal": 0, "relic_triggers": {}, "aux_triggers": {}},
+           {"reward_offered": {}, "reward_taken": {}, "reward_screens": 0, "max_turn_heal": 0, "relic_triggers": {}, "aux_triggers": {}}]
+    for r, p4, h in zip(rows4, p4s, (40, 55, 0, 7)):
+        r["p0_04"] = p4
+        r["healed"] = h
+    out4, info4 = aggregate_group("A", "greedy", rows4, meta4, [t1, t2, t3])
+    by4 = {(r["metric"], r["key"], r["kind"]): r for r in out4}
+    check(all(info4["checks"].values()), "P0-04 검산 전부 통과: %s" % [k for k, v in info4["checks"].items() if not v])
+    rp = by4[("reward_pick", "r1", "first_candidate")]
+    check((rp["numerator"], rp["denominator"], rp["rate"]) == (2, 3, rate(2, 3)), "보상 선택률 r1 = 2/3")
+    rp3 = by4[("reward_pick", "r3", "first_candidate")]
+    check((rp3["numerator"], rp3["denominator"], rp3["rate"]) == (0, 0, None), "제시 0회 유물은 rate null")
+    check(json.loads(json.dumps(rp3))["rate"] is None, "JSON 에서 null 로 기록")
+    to = by4[("timeouts", "timeout", "")]
+    check((to["numerator"], to["denominator"], to["rate"]) == (1, 4, 0.25), "타임아웃 1/4 (분모에서 제외하지 않음)")
+    check(by4[("win_rate", "wins", "")]["denominator"] == 4, "타임아웃 회차도 승률 분모에 포함")
+    check(by4[("heal_per_run", "max", "max_not_rate")]["numerator"] == 55 and by4[("heal_per_run", "max", "max_not_rate")]["rate"] is None, "회차 최대 회복량 55 (rate 비움)")
+    check(by4[("heal_per_run", "sum", "mean_not_rate")]["mean"] == 25.5, "회차 평균 회복량 102/4")
+    check(by4[("heal_per_run", "max_turn", "max_not_rate")]["numerator"] == 31, "한 턴 최대 회복 31")
+    check(by4[("relic_trigger", "r1", "original_not_rate")]["numerator"] == 3 and by4[("relic_trigger", "r1", "aux_not_rate")]["numerator"] == 1, "성장 유물 발동 횟수 (기존 3, 보조 1)")
+    check(csv_text_to_rows(rows_to_csv_text(out4)) == out4, "P0-04 행도 CSV 왕복 일치")
+    base_part = [r for r in out4 if r["metric"] not in ("reward_pick", "timeouts", "heal_per_run", "relic_trigger", "reward_screens")]
+    check(base_part == out, "P0-04 행을 빼면 기존 집계 행과 같다")
+    bad4 = json.loads(json.dumps(rows4))
+    bad4[0]["p0_04"]["reward_taken"]["r3"] = 1
+    _, binfo4 = aggregate_group("A", "greedy", bad4, meta4, [t1, t2, t3])
+    check(not binfo4["checks"]["reward_taken_le_offered"] and not binfo4["checks"]["reward_taken_sum_eq_screens"], "보상 카운터 불일치를 검산이 검출")
+    md = comparison_markdown(out4, [("A", "greedy")])
+    check("| greedy | A | 25.0% (1/4) |" in md and "| r3 | null (0/0) |" in md, "비교표: 승률·0분모 null 표기")
+    # 9) 변형별 기준 대조: 공통 필드 전부 비교, 새 필드·ms 는 무시, 원기록이 없으면 null
+    vb = [{"variant": "D_relics", "policy": "greedy", "seed": s, "outcome": "victory", "turns": 10 + s, "hp_end": 50, "ms": 1} for s in range(3)]
+    vn = [dict(r, ms=5, p0_02={}, p0_04={}) for r in vb]
+    v1 = variant_baseline_check("D_relics", vn, vb, ["greedy"], [0, 1, 2])
+    check(v1["ok"] is True and v1["matched"] == 3 and v1["compared_fields"] == ["hp_end", "outcome", "policy", "seed", "turns", "variant"], "변형 대조: 공통 필드 전부 일치면 ok=true")
+    vn2 = [dict(r) for r in vn]
+    vn2[1]["hp_end"] = 49
+    v2 = variant_baseline_check("D_relics", vn2, vb, ["greedy"], [0, 1, 2])
+    check(v2["ok"] is False and v2["mismatches"] == [{"policy": "greedy", "seed": 1, "fields": ["hp_end"]}], "변형 대조: outcome·turns 외 필드 차이도 불일치")
+    v3 = variant_baseline_check("D_relics_add", vn, [], ["greedy"], [0, 1, 2], "원기록 없음")
+    check(v3["ok"] is None, "변형 대조: 원기록이 없으면 ok=null")
+    v4 = variant_baseline_check("D_relics", vn[:2], vb, ["greedy"], [0, 1, 2])
+    check(v4["ok"] is False and v4["missing_in_new"] == [{"policy": "greedy", "seed": 2}], "변형 대조: 새 실행 누락 검출")
+    v5 = variant_baseline_check("D_relics", vn + [vn[0]], vb, ["greedy"], [0, 1, 2])
+    check(v5["ok"] is False and v5["duplicate_count"] == 1, "변형 대조: 중복 시드 검출")
 
     print("SELF-TEST: %d passed, %d failed" % (passed[0], failed[0]))
     return 0 if failed[0] == 0 else 1

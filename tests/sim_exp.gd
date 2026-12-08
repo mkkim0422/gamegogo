@@ -13,6 +13,11 @@ extends SceneTree
 ##   "exec"(실제 발동한 행동 [슬롯, 종류, id, 피해]), "after"(턴 뒤 전투 결과) 가 추가되고,
 ##   회차 행에 "p0_03"(보상 후보 제시·선택 횟수), meta 에 deal_pool·배분 제외 효과가 추가된다.
 ##   --audit 가 없으면 --metrics=1 의 출력 필드는 P0-02 와 같다 (정의: tests/sim_audit_p0_03.gd).
+## P0-04 (--metrics=1 에 포함, 읽기 전용): 회차 행에 "p0_04" 가 추가된다 —
+##   reward_screens / reward_offered / reward_taken (보상 화면의 후보 제시·선택. 자동 정책은 항상 첫 후보),
+##   max_turn_heal (한 턴 summary.healed 의 최대), relic_triggers / aux_triggers (유물 id 별 기존 효과·보조 효과 발동 횟수).
+##   meta 에 relic_ids(유물 30종 id), growth_relic_ids(성장 유물 정의 id) 가 추가된다. 기존 필드는 바뀌지 않는다.
+##   variant D_relics_add = 추가형(growth_relics_add). 알 수 없는 variant·거부된 실험 설정은 종료 코드 1.
 
 const GameData = preload("res://scripts/core/game_data.gd")
 const GameRun = preload("res://scripts/core/game_run.gd")
@@ -31,6 +36,7 @@ const VARIANTS := {
 	"E": {"golem_break": true},
 	"F_roles": {"fusion_roles": true},
 	"D_relics": {"growth_relics": true},
+	"D_relics_add": {"growth_relics_add": true},
 	"D_rewards": {"growth_rewards": true},
 	"D_combined": {"fusion_roles": true, "growth_relics": true, "growth_rewards": true},
 	"G_card_roles": {"card_roles": true},
@@ -61,7 +67,14 @@ func _init() -> void:
 	data = GameData.new()
 	data.load_all("res://")
 	var base_fusions: Array = Metrics.base_fusion_ids(data)   # 기본 실험 설정(전부 꺼짐)에서 읽은 기존 융합 id
-	data.set_experiments(VARIANTS.get(variant, {}))
+	if not VARIANTS.has(variant):
+		print("unknown variant: ", variant)
+		quit(1)
+		return
+	if not data.set_experiments(VARIANTS[variant]):
+		print("experiment config rejected: ", data.exp_error)
+		quit(1)
+		return
 	cur_variant = variant
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://" + out))
 	var stem := "res://%s/%s__%s__%d_%d" % [out, variant, policy, s0, s1]
@@ -78,6 +91,11 @@ func _init() -> void:
 		var meta := {"variant": variant, "policy": policy, "from": s0, "to": s1,
 			"card_ids": card_ids, "base_fusion_ids": base_fusions, "enemy_ids_sorted": enemy_ids,
 			"experiments": data.exp, "strategy_search": Metrics.policy_uses_search(policy)}
+		var relic_ids: Array = []
+		for rl in data.relics:
+			relic_ids.append(rl["id"])
+		meta["relic_ids"] = relic_ids
+		meta["growth_relic_ids"] = data.exp_def.get("growth_relics", {}).keys()
 		if audit_on:
 			var card_info := {}
 			for c in data.cards:
@@ -140,6 +158,7 @@ func _run(seed_in: int, policy: String) -> Dictionary:
 	if metrics_on:
 		m = Metrics.new_counters(data, policy)
 		st["p0_02"] = m
+		st["p0_04"] = {"reward_offered": {}, "reward_taken": {}, "reward_screens": 0, "max_turn_heal": 0, "relic_triggers": {}, "aux_triggers": {}}
 		if audit_on:
 			st["p0_03"] = {"reward_offered": {}, "reward_taken": {}, "reward_screens": 0}
 	var rec: Dictionary = {}
@@ -153,6 +172,8 @@ func _run(seed_in: int, policy: String) -> Dictionary:
 			"start_relic":
 				if audit_on:
 					_note_reward(st["p0_03"], g.pending["relic_choices"], g.pending["relic_choices"][0])
+				if metrics_on:
+					_note_reward(st["p0_04"], g.pending["relic_choices"], g.pending["relic_choices"][0])
 				g.take_reward_relic(g.pending["relic_choices"][0])
 				g.leave_node()
 			"map":
@@ -203,6 +224,13 @@ func _run(seed_in: int, policy: String) -> Dictionary:
 							row["exec"] = Audit.executed_actions(res)
 							row["after"] = String(res["summary"]["outcome"])
 						turn_log.store_line(JSON.stringify(row))
+					if metrics_on:
+						st["p0_04"]["max_turn_heal"] = maxi(int(st["p0_04"]["max_turn_heal"]), int(res["summary"]["healed"]))
+						for e in res["events"]:
+							for id in e.get("relics", []):
+								_bump(st["p0_04"]["relic_triggers"], id)
+							for id in e.get("aux_relics", []):
+								_bump(st["p0_04"]["aux_triggers"], id)
 					for e in res["events"]:
 						if e["type"] == "player":
 							match e["kind"]:
@@ -244,6 +272,8 @@ func _run(seed_in: int, policy: String) -> Dictionary:
 				if not ch.is_empty():
 					if audit_on:
 						_note_reward(st["p0_03"], ch, ch[0])
+					if metrics_on:
+						_note_reward(st["p0_04"], ch, ch[0])
 					g.take_reward_relic(ch[0])
 				g.leave_node()
 			"shop":
