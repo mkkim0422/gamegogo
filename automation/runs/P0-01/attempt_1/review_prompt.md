@@ -52,16 +52,15 @@
 
 
 [관리자가 직접 돌린 테스트 결과 (신뢰 가능)]
-{"test_runner": {"ok": true, "passed": 1110, "failed": 0, "errors": 0, "exit": 0, "why": ""}, "test_v1": {"ok": true, "passed": 7063, "failed": 0, "errors": 0, "exit": 0, "why": ""}, "test_exp": {"ok": true, "passed": 2386, "failed": 0, "errors": 0, "exit": 0, "why": ""}, "test_v13": {"ok": true, "passed": 1020, "failed": 0, "errors": 0, "exit": 0, "why": ""}}
+{"test_runner": {"ok": true, "passed": 1110, "failed": 0, "errors": 0, "exit": 0, "why": ""}, "test_v1": {"ok": true, "passed": 7063, "failed": 0, "errors": 0, "exit": 0, "why": ""}, "test_exp": {"ok": true, "passed": 2386, "failed": 0, "errors": 0, "exit": 0, "why": ""}, "test_v13": {"ok": true, "passed": 1020, "failed": 0, "errors": 0, "exit": 0, "why": ""}, "test_p0_01": {"ok": true, "passed": 143, "failed": 0, "errors": 0, "exit": 0, "why": ""}}
 
 [변경 요약 (git diff --stat)]
-captures/p0_01_1080p/_slice_ui.txt |   2 +
- captures/p0_01_720p/_slice_ui.txt  |   2 +
- scripts/dev/slice_capture.gd       |  38 +++++++
- scripts/ui/battle_screen.gd        |  30 +++++-
- tests/test_slot_weak.gd            | 203 +++++++++++++++++++++++++++++++++++++
- tests/test_slot_weak.gd.uid        |   1 +
- 6 files changed, 274 insertions(+), 2 deletions(-)
+captures/p0_01_1080p/_slice_ui.txt |   4 +
+ captures/p0_01_720p/_slice_ui.txt  |   4 +
+ scripts/dev/slice_capture.gd       |  37 ++++++-
+ scripts/ui/battle_screen.gd        |  19 +++-
+ tests/test_p0_01.gd                | 216 +++++++++++++++++++++++++++++++++++++
+ 5 files changed, 277 insertions(+), 3 deletions(-)
 
 [읽을 자료]
 - 전체 변경: C:\민규앱\123\elemental_godot\automation\runs\P0-01\attempt_1\diff.patch

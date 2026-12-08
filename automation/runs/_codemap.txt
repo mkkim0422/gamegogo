@@ -1,0 +1,1448 @@
+## scripts/audio/audio_manager.gd (125줄)
+  const BASE_DB := {"Master": -3.0, "BGM": -16.0, "SFX": -8.0}   # v0.10 가이드 초기값
+  const MAX_SFX := 8
+  const CROSSFADE := 0.4
+  const NO_LOOP := ["victory"]
+  var volumes := {"Master": 0.8, "BGM": 0.7, "SFX": 0.8}   # 0..1 슬라이더 값
+  var muted := false
+  var _map: Dictionary = {}
+  var _bgm_a: AudioStreamPlayer
+  var _bgm_b: AudioStreamPlayer
+  var _bgm_key := ""
+  var _pool: Array = []
+  var _last_played: Dictionary = {}
+  var _cache: Dictionary = {}
+  var played_log: Array = []     # QA: 재생 요청 기록 (키)
+  var log_enabled := false
+  func _ready() -> void:
+  func _mk(bus: String) -> AudioStreamPlayer:
+  func apply_volumes() -> void:
+  func set_volume(bus: String, v: float) -> void:
+  func _stream(path: String) -> AudioStream:
+  func play_bgm(key: String) -> void:
+  func sfx(key: String) -> void:
+  func stop_sfx() -> void:
+  func current_bgm() -> String:
+## scripts/core/auto_player.gd (63줄)
+  const TurnPlan = preload("res://scripts/core/turn_plan.gd")
+  const BattleEngine = preload("res://scripts/core/battle_engine.gd")
+  const FUSION_SETS := [[], [0], [1], [2], [0, 2]]
+  static func best_plan(data, state, slot_count := 4, w_taken := 1.3, w_healed := 0.8):
+## scripts/core/battle_engine.gd (473줄)
+  const TurnPlan = preload("res://scripts/core/turn_plan.gd")
+  const AUX_USE_PREFIX := "aux:"
+  static func enemy_actions(data, enemy_id: String, turn: int) -> Array:
+  static func enemy_row_for(data, state) -> Array:
+  static func resonance_of(data, plan, hand: Array) -> Dictionary:
+  static func enrage_bonus(data, turn: int) -> int:
+  static func calc_damage(data, base: int, element: String, enemy_element: String, armor: int, expose: int, mult_override := -1.0) -> Dictionary:
+  static func describe_slot(data, plan, hand: Array, i: int) -> Dictionary:
+  static func _when_ok(w: Dictionary, ctx: Dictionary) -> bool:
+  static func _relic_ready(def: Dictionary, use_key: String, s, turn_used: Dictionary, ctx: Dictionary) -> bool:
+  static func _relic_sum(data, s, turn_used: Dictionary, hook: String, ctx: Dictionary, triggered: Array, aux_triggered = null) -> float:
+  static func _apply_status(st: Dictionary, name: String, element: String, effect: String) -> bool:
+  static func resolve_turn(data, state, plan) -> Dictionary:
+## scripts/core/battle_state.gd (45줄)
+  var player_hp := 0
+  var player_max_hp := 0
+  var guard := 0
+  var enemy_id := ""
+  var enemy_element := ""
+  var enemy_hp := 0
+  var enemy_max_hp := 0
+  var enemy_armor := 0
+  var expose := 0            # 전투 동안 지속, 중첩 없이 최대값 유지
+  var turn := 0              # 0부터
+  var redeals_left := 0
+  var hand: Array = []       # 카드 id 6장
+  var outcome := "ongoing"   # ongoing / victory / defeat
+  var enemy_tier := "normal"     # normal / elite / boss
+  var enemy_attack_bonus := 0    # 정예 공격 보정
+  var burn := 0                  # 화상 중첩 (적)
+  var curse := 0                 # 저주 중첩 (적)
+  var relics: Array = []         # 보유 유물 id (획득 순)
+  var relic_used: Dictionary = {}  # 전투당 1회 유물 사용 기록
+  var upgrades: Dictionary = {}  # 카드 id -> 강화 수치
+  var flags: Dictionary = {}     # 실험 기믹 상태 (예: 골렘 갑옷 균열). 실험이 꺼져 있으면 항상 비어 있다.
+  func copy():
+  func to_dict() -> Dictionary:
+## scripts/core/dungeon.gd (84줄)
+  static func _pick_weighted(rng: RandomNumberGenerator, weights: Dictionary, exclude: Array) -> String:
+  static func generate(data, seed_value: int) -> Dictionary:
+  static func validate(map: Dictionary) -> Array:
+## scripts/core/game_data.gd (340줄)
+  const ELEMENTS := ["fire", "water", "earth", "wind", "light", "dark"]
+  const CARD_EFFECTS := ["damage", "expose", "guard", "heal", "cleanse"]
+  const FUSION_EFFECTS := ["damage", "expose_damage", "guard_heal"]
+  const DEAL_EXCLUDED_EFFECTS := ["cleanse"]
+  const CARD_EFFECTS_EXPERIMENT := ["expose_damage"]
+  const GROWTH_RELIC_DEF := "growth_relics"
+  const EXCLUSIVE_EXPERIMENTS := [["growth_relics", "growth_relics_add"]]
+  const GROWTH_RELIC_HOOKS := ["burn_catalyst", "burn_bonus", "expose_bonus", "disrupt_bonus", "overheal_guard", "curse_consume_bonus"]
+  const ELEMENT_KO := {
+  const ELEMENT_COLOR := {
+  var root := "res://"
+  var data_dir := "data/"
+  var relics: Array = []
+  var relic_by_id: Dictionary = {}
+  var dungeon: Dictionary = {}
+  var fx_profiles: Dictionary = {}
+  var cards: Array = []
+  var card_by_id: Dictionary = {}
+  var deal_pool: Array = []          # 배분 가능한 카드 id
+  var fusions: Array = []
+  var fusion_by_pair: Dictionary = {} # "a|b" -> recipe (a = 앞 슬롯 원소, b = 뒤 슬롯 원소)
+  var enemies: Array = []
+  var enemy_by_id: Dictionary = {}
+  var rules: Dictionary = {}
+  var load_errors: Array = []
+  var exp_def: Dictionary = {}
+  var exp: Dictionary = {"resonance": false, "recipe": "", "golem_break": false, "fusion_roles": false, "growth_relics": false, "growth_rewards": false,
+  var exp_error := ""
+  var _base_cards: Array = []
+  var _base_fusions: Array = []
+  var _base_relics: Array = []
+  func load_all(root_path := "res://", data_path := "data/") -> bool:
+  func _index_cards() -> void:
+  func set_experiments(cfg: Dictionary) -> bool:
+  static func _exclusive_conflict(cfg: Dictionary) -> String:
+  func exp_on(key: String) -> bool:
+  static func pair_key(a: String, b: String) -> String:
+  func get_recipe(elem_a: String, elem_b: String) -> Dictionary:
+  func is_weak(attack_element: String, defender_element: String) -> bool:
+  func weakness_of(defender_element: String) -> String:
+  func encounter_count() -> int:
+  func validate() -> Array:
+  func statuses() -> Dictionary:
+  func validate_relics() -> Array:
+  func _read_json(rel: String, fallback, optional := false):
+## scripts/core/game_run.gd (444줄)
+  const RunState = preload("res://scripts/core/run_state.gd")
+  const Dungeon = preload("res://scripts/core/dungeon.gd")
+  var data
+  var seed_value := 0
+  var rng := RandomNumberGenerator.new()
+  var hp := 0
+  var max_hp := 0
+  var gold := 0
+  var relics: Array = []
+  var upgrades: Dictionary = {}       # 카드 id -> 강화 단계
+  var redeal_charms := 0              # 전투당 추가 재배분 (상점)
+  var map: Dictionary = {}
+  var layer := -1                     # 현재 위치한 층 (-1 = 입구)
+  var node := -1
+  var path: Array = []                # 지나온 노드 인덱스
+  var phase := "map"                  # map / battle / reward / shop / rest / event / treasure / start_relic / victory / defeat
+  var pending: Dictionary = {}        # 현재 화면에 필요한 내용 (보상 후보, 상점 진열, 이벤트)
+  var aether_earned := 0
+  var battles_won := 0
+  var nodes_cleared := 0
+  var log: Array = []
+  func _init(game_data) -> void:
+  func start(seed_in: int, meta: Dictionary = {}) -> void:
+  func available_nodes() -> Array:
+  func current_node() -> Dictionary:
+  func enter(idx: int) -> bool:
+  func _relic_amount(hook: String) -> float:
+  func battle_tier() -> String:
+  func make_battle() -> RefCounted:
+  func finish_battle(session) -> void:
+  func leave_node() -> void:
+  func roll_relics(n: int, rarities: Array = [], growth_aware := false) -> Array:
+  func _growth_reward_choices(cand: Array, n: int) -> Array:
+  func _take_growth_choice(cand: Array, pool: Array, out: Array) -> void:
+  func add_relic(id: String) -> bool:
+  func take_reward_relic(id: String) -> bool:
+  func heal(n: int) -> int:
+  func do_rest() -> int:
+  func _make_shop() -> Dictionary:
+  func price_of(kind: String, id := "") -> int:
+  func can_buy(kind: String, id := "") -> bool:
+  func buy(kind: String, id := "") -> bool:
+  func upgrade_bonus() -> int:
+  func current_event() -> Dictionary:
+  func can_choose(i: int) -> bool:
+  func choose_event(i: int) -> String:
+  func to_dict() -> Dictionary:
+  func from_dict(d: Dictionary) -> bool:
+## scripts/core/run_state.gd (256줄)
+  const BattleState = preload("res://scripts/core/battle_state.gd")
+  const TurnPlan = preload("res://scripts/core/turn_plan.gd")
+  const BattleEngine = preload("res://scripts/core/battle_engine.gd")
+  var data
+  var rng := RandomNumberGenerator.new()
+  var seed_value := 0
+  var restarts := 0
+  var battle_index := 0
+  var state
+  var plan
+  var run_outcome := "ongoing"   # ongoing / victory / defeat
+  var opts: Dictionary = {}
+  var encounters: Array = []
+  var first_deal := true         # 이번 전투의 첫 배분인지 (배분 유물용)
+  var kept_card := ""            # 모래시계로 보관한 카드
+  var action_used: Dictionary = {}   # 전투당 1회 능동 유물 (fate_ring, hourglass)
+  var gold_earned := 0           # 유물로 얻은 추가 골드 (던전 정산용)
+  func _init(game_data, seed_override := -1, options := {}) -> void:
+  func start(seed_in: int) -> void:
+  func restart() -> void:
+  func _begin_battle(idx: int, hp: int) -> void:
+  func _relic_total(hook: String) -> float:
+  func has_relic_hook(hook: String) -> String:
+  func _draw_one(filter: Callable = Callable()) -> String:
+  func deal() -> void:
+  static func _card_matches(c: Dictionary, need: Dictionary) -> bool:
+  func redeal() -> bool:
+  func can_partial_redeal() -> bool:
+  func partial_redeal(hand_idx: int) -> bool:
+  func can_keep_card() -> bool:
+  func keep_card(hand_idx: int) -> bool:
+  func enemy() -> Dictionary:
+  func enemy_row() -> Array:
+  func preview() -> Dictionary:
+  func can_execute() -> bool:
+  func execute() -> Dictionary:
+  func is_last_battle() -> bool:
+  func is_boss() -> bool:
+  func advance_battle() -> bool:
+## scripts/core/save_manager.gd (115줄)
+  const RUN_PATH := "user://elemental_run.json"
+  const META_PATH := "user://elemental_meta.json"
+  var base := "user://"
+  var last_recovery := ""     # "", "bak", "reset"  (QA·안내용)
+  func _init(base_dir := "user://") -> void:
+  func _p(path: String) -> String:
+  static func default_meta() -> Dictionary:
+  func _write(path: String, d: Dictionary) -> bool:
+  func _read_one(p: String):
+  func _read(path: String):
+  func load_meta() -> Dictionary:
+  func save_meta(m: Dictionary) -> bool:
+  func has_run() -> bool:
+  func save_run(game_run) -> bool:
+  func load_run(game_run) -> bool:
+  func clear_run() -> void:
+## scripts/core/turn_plan.gd (213줄)
+  const EMPTY := "empty"
+  const CARD := "card"
+  const GUARD := "guard"
+  var slot_count := 4
+  var slots: Array = []     # {"kind": EMPTY|CARD|GUARD, "hand": int}
+  var fusions: Array = []   # 융합 시작 슬롯 인덱스 i (i, i+1 이 묶임)
+  func _init(n := 4) -> void:
+  func clear() -> void:
+  func copy():
+  func filled_count() -> int:
+  func first_empty() -> int:
+  func slot_of_hand(h: int) -> int:
+  func is_hand_used(h: int) -> bool:
+  func add_card(h: int) -> int:
+  func add_guard() -> int:
+  func remove_slot(i: int) -> bool:
+  func remove_hand(h: int) -> bool:
+  func fusion_at(i: int) -> int:
+  func is_fusion_start(i: int) -> bool:
+  func fusion_recipe(i: int, data, hand: Array) -> Dictionary:
+  func can_fuse(i: int, data, hand: Array) -> bool:
+  func fuse(i: int, data, hand: Array) -> bool:
+  func unfuse(i: int) -> bool:
+  func can_swap(i: int, j: int) -> bool:
+  func swap(i: int, j: int) -> bool:
+  func units() -> Array:
+  func _unit_index(us: Array, slot: int) -> int:
+  func _unit_empty(u: Dictionary) -> bool:
+  func can_move_unit(slot: int, dir: int) -> bool:
+  func move_unit(slot: int, dir: int) -> bool:
+## scripts/dev/dev_capture.gd (139줄)
+  const Battle = preload("res://scripts/ui/battle_screen.gd")
+  const GameData = preload("res://scripts/core/game_data.gd")
+  const RunState = preload("res://scripts/core/run_state.gd")
+  var out := "captures/dev"
+  var which := "phase1"
+  var b
+  var data
+  func _ready() -> void:
+  func _new_battle(hand: Array, opts := {}) -> void:
+  func shot(name_: String) -> void:
+  func wait(t: float) -> void:
+  func _run() -> void:
+  func _phase1() -> void:
+  func _one(key_hand: Array, picks: Array, fuse: int, name_: String, times: Array, opts := {}) -> void:
+  func _fx(fus_only := false) -> void:
+  func _motion() -> void:
+## scripts/dev/qa_capture.gd (647줄)
+  const Main = preload("res://scripts/main.gd")
+  const SaveManager = preload("res://scripts/core/save_manager.gd")
+  const RunState = preload("res://scripts/core/run_state.gd")
+  const Battle = preload("res://scripts/ui/battle_screen.gd")
+  var out := "captures/qa"
+  var mode := "flow"
+  var main: Control
+  var log_lines: Array = []
+  var passed := 0
+  var failed := 0
+  var peak_db := -200.0
+  var _sampling := true
+  func _ready() -> void:
+  func _process(_d: float) -> void:
+  func _new_main(clear := true) -> void:
+  func note(s: String) -> void:
+  func check(cond: bool, msg: String) -> void:
+  func wait(t: float) -> void:
+  func shot(name_: String) -> void:
+  func node(name_: String) -> Control:
+  func click(c: Control) -> void:
+  func key(code: Key) -> void:
+  func _go() -> void:
+  func main_audio() -> Node:
+  func b() -> Control:
+  func _win_battle_fast() -> void:
+  func _goto_type(want: Array) -> String:
+  func _flow() -> void:
+  func _run_battle_script(speed: int, skip_mid: bool) -> Dictionary:
+  func _equiv() -> void:
+  func _bench() -> void:
+  func _movie() -> void:
+## scripts/dev/slice_capture.gd (350줄)
+  const GameData = preload("res://scripts/core/game_data.gd")
+  const RunState = preload("res://scripts/core/run_state.gd")
+  const Battle = preload("res://scripts/ui/battle_screen.gd")
+  var out := "captures/slice"
+  var mode := "ui"
+  var spell := "fireball"
+  var speed := 0
+  var enemy_id := "lava_golem"
+  var tier := "boss"
+  var scales := {}
+  var pres := {}
+  var tag := ""
+  var exp_cfg := {}
+  var recipe := "water_light"
+  var data
+  var run
+  var bt
+  var lines: Array = []
+  func _ready() -> void:
+  func note(s: String) -> void:
+  func wait(t: float) -> void:
+  func shot(name_: String) -> void:
+  func _new_battle(settings := {}, enemy_hp := -1) -> void:
+  func _set_hand(h: Array) -> void:
+  func _play_turn(picks: Array, fuses: Array, think := 0.28) -> void:
+  func _go() -> void:
+  func _ui() -> void:
+  func _weak_shots(name_: String, hand: Array, picks: Array, fuses: Array) -> void:
+  func _spell() -> void:
+  func _battle() -> void:
+  func _bench() -> void:
+  func _stat(a: Array) -> String:
+  func _comp() -> void:
+  func _exp() -> void:
+## scripts/fx/actor_view.gd (469줄)
+  const SHADER := """
+  var facing := 1.0            # +1 오른쪽을 봄(주인공), -1 왼쪽을 봄(적)
+  var speed := 1.0
+  var floaty := false          # 떠 있는 적(망령)
+  var height_px := 400.0       # 화면상 키
+  var poses: Dictionary = {}   # 자세 이름 -> {tex, scale, offset}
+  var pose := ""
+  var sprite: Sprite2D
+  var _ghost: Sprite2D
+  var _mat: ShaderMaterial
+  var _idle: Tween
+  var _motion: Tween
+  var _fx: Array = []
+  var _base_y := 0.0
+  var _t := 0.0
+  var dead := false
+  var hand_offset := Vector2.ZERO   # 시전 자세의 실제 손끝 (발 기준). 0이면 추정값
+  var _light_tw: Tween
+  var _light := 0.0
+  var clips: Dictionary = {}   # 이름 -> {frames, fps, foot, scale, cue, loop}
+  var _clip := ""
+  var _clip_t := 0.0
+  var _clip_hold := false
+  var _clip_cued := false
+  func _init() -> void:
+  func add_pose(name_: String, tex: Texture2D, a: Dictionary, px_scale: float, x_adjust := 0.0) -> void:
+  func add_clip(name_: String, frames: Array, fps: float, foot: Vector2, px_scale: float, cue_frame := -1, loop := false) -> void:
+  func has_clip(name_: String) -> bool:
+  func is_clip(name_: String) -> bool:
+  func clip_begin(name_: String, hold_at_cue := true) -> void:
+  func clip_release() -> void:
+  func _clip_apply(f: int) -> void:
+  func _clip_step(delta: float) -> void:
+  func _ps() -> float:
+  func motion_status() -> Dictionary:
+  func set_pose(name_: String, instant := false) -> void:
+  func _process(delta: float) -> void:
+  func center() -> Vector2:
+  func hand() -> Vector2:
+  func head() -> Vector2:
+  func feet() -> Vector2:
+  func set_light(col: Color, amount: float, dur := 0.12, from_right := true) -> void:
+  func _new_motion() -> Tween:
+  func flash(col: Color, strength := 0.85, dur := 0.22) -> void:
+  func clear_glow(dur := 0.2) -> void:
+  func set_glow(col: Color, amount: float, dur := 0.2) -> void:
+  func cast_prepare(col: Color) -> void:
+  func cast_release() -> void:
+  func guard_pose(col: Color, hold := 0.35) -> void:
+  func hit(blocked: bool) -> void:
+  func victory() -> void:
+  func defeat() -> void:
+  func windup(strong := false) -> void:
+  func strike(strong := false) -> void:
+  func stagger(power := 1.0, col := Color.WHITE) -> void:
+  func die() -> void:
+  func appear() -> void:
+  func reset_visual(final_dead := false) -> void:
+## scripts/fx/spell_fx.gd (1668줄)
+  const COL := {
+  var speed := 1.0
+  var quality := 2          # 2 높음 / 1 낮음 / 0 끔(도형·아틀라스 최소)
+  var profiles: Dictionary = {}
+  var ground_y := 560.0
+  var _cancel := false
+  var power_basic := 1.0
+  var power_fusion := 1.0
+  var _pw := 1.0
+  var hit_dx := -70.0           # 명중점: 적 중심에서 앞쪽으로 (적 크기에 맞춰 전투 화면이 넣는다)
+  var fallback_self := false   # 전용 연출이 없는 마법의 임시 연출 위치·색
+  var fallback_col := Color(1.0, 0.9, 0.7)
+  var wall_dx := 250.0          # 방벽이 솟는 위치: 시전자 앞
+  var vfx_dirs: Dictionary = {"fireball": "res://assets/renewal/fx/fireball"}
+  var vfx_mode: Dictionary = {"fireball": "bespoke"}
+  var _sets: Dictionary = {}
+  var _add: CanvasItemMaterial
+  var _atlas_cache := {}
+  var _dot: GradientTexture2D
+  func _ready() -> void:
+  func _dot_tex() -> Texture2D:
+  func cancel() -> void:
+  func _w(t: float) -> void:
+  func _tw() -> Tween:
+  func play(key: String, origin: Vector2, target: Vector2, self_pos: Vector2, on_impact: Callable) -> void:
+  func _atlas(key: String, pos: Vector2, scl: float, from := 0, to := 15, dur := 0.5, rot := 0.0) -> Sprite2D:
+  class Ring extends Node2D:
+  func _ring(pos: Vector2, col: Color, r_to: float, dur := 0.35, width := 10.0, squash := 1.0) -> void:
+  func _sparks(pos: Vector2, col: Color, power := 1.0, up := false, n := 30) -> void:
+  func _line(pts: PackedVector2Array, col: Color, width: float, dur: float, taper := true) -> Line2D:
+  func _pillar(pos: Vector2, col: Color, w: float, h: float, dur: float) -> void:
+  func _rocks(pos: Vector2, col: Color, n: int, spread: float, h: float, hold := 0.3) -> void:
+  func _cracks(pos: Vector2, col: Color, n := 5, reach := 170.0) -> void:
+  class Sigil extends Node2D:
+  func _sigil(pos: Vector2, col: Color, r: float, dur: float, squash := 1.0) -> void:
+  class Dome extends Node2D:
+  func _dome(pos: Vector2, col: Color, r: float, dur: float) -> void:
+  func _charge(key: String, pos: Vector2, col: Color, dur: float, scl := 0.45) -> void:
+  func _projectile(key: String, from: Vector2, to: Vector2, col: Color, dur: float, scl := 0.8, arc := -60.0) -> void:
+  func _boom(key: String, pos: Vector2, col: Color, scl: float, shake_px: float, stop := 0.05) -> void:
+  func _flare(key: String, _o: Vector2, tg: Vector2, hit: Callable) -> void:
+  func _wave(key: String, o: Vector2, tg: Vector2, hit: Callable) -> void:
+  func _erosion(key: String, tg: Vector2, hit: Callable) -> void:
+  func _rock(key: String, tg: Vector2, hit: Callable) -> void:
+  func _gust(key: String, o: Vector2, tg: Vector2, hit: Callable) -> void:
+  func _purify(key: String, sp: Vector2, tg: Vector2, hit: Callable) -> void:
+  func _mark(key: String, tg: Vector2, hit: Callable) -> void:
+  func _bolt(key: String, o: Vector2, tg: Vector2, hit: Callable) -> void:
+  func _basic_guard(sp: Vector2, hit: Callable) -> void:
+  func _focused_flame(key: String, o: Vector2, tg: Vector2, hit: Callable) -> void:
+  func _erosion_break(key: String, tg: Vector2, hit: Callable) -> void:
+  func _black_flame(key: String, o: Vector2, tg: Vector2, hit: Callable) -> void:
+  func _inferno(key: String, o: Vector2, tg: Vector2, hit: Callable) -> void:
+  func _sanctuary(key: String, sp: Vector2, hit: Callable) -> void:
+  const STAGED := ["fireball", "blade", "wall", "heal", "fire_wind"]
+  const FB_DIR := "res://assets/renewal/fx/fireball/"
+  const FB_SIZE := 448.0
+  const CAM_HOME := Vector2(960, 330)
+  var _fb: Array = []
+  var _fb_profile: Dictionary = {}
+  var _soft: GradientTexture2D
+  var _beam: GradientTexture2D
+  var _rock_tex: Texture2D
+  var _wall_node: Node2D
+  var _hold_node: Node2D
+  class FlipBook extends Node2D:
+  func _soft_tex() -> Texture2D:
+  func _beam_tex() -> Texture2D:
+  func _load_staged() -> void:
+  func _fb_phase(name_: String) -> Dictionary:
+  func _fb_frames(ph: Dictionary) -> Array:
+  func _fb_pivot(ph: Dictionary) -> Vector2:
+  func warm_up() -> void:
+  func _book(frames: Array, pivot: Vector2, pos: Vector2, scl: float, additive_glow := true) -> FlipBook:
+  func _glow(pos: Vector2, col: Color, radius: float, alpha: float, squash := 1.0) -> Sprite2D:
+  func _glow_burst(pos: Vector2, col: Color, radius: float, alpha: float, dur: float, squash := 1.0) -> void:
+  func _gather(pos: Vector2, col: Color, dur: float, n := 22, radius := 150.0) -> void:
+  func _smoke(pos: Vector2, n := 7, spread := 90.0, rise := 120.0, dur := 0.9, col := Color(0.16, 0.12, 0.12, 0.55)) -> void:
+  func _cam_home(dur := 0.3) -> void:
+  func _fireball_v11(o: Vector2, tg: Vector2, hit: Callable) -> void:
+  func _crescent(radius: float, thick: float, col: Color) -> Polygon2D:
+  func _blade_v11(o: Vector2, tg: Vector2, hit: Callable) -> void:
+  func _wall_v11(sp: Vector2, hit: Callable) -> void:
+  func has_wall() -> bool:
+  func pulse_wall() -> void:
+  func crumble_wall() -> void:
+  func clear_wall() -> void:
+  func _heal_v11(sp: Vector2, hit: Callable) -> void:
+  func _firestorm_v11(o: Vector2, tg: Vector2, hit: Callable) -> void:
+  func hold_charge(pos: Vector2, col: Color) -> void:
+  func release_hold() -> void:
+  func _load_tex(path: String) -> Texture2D:
+  func _load_set(key: String) -> Dictionary:
+  func _anchor_pos(anchor: String, o: Vector2, tg: Vector2, sp: Vector2) -> Vector2:
+  func _staged_generic(key: String, o: Vector2, tg: Vector2, sp: Vector2, hit: Callable) -> void:
+## scripts/main.gd (814줄)
+  const GameData = preload("res://scripts/core/game_data.gd")
+  const RunState = preload("res://scripts/core/run_state.gd")
+  const GameRun = preload("res://scripts/core/game_run.gd")
+  const SaveManager = preload("res://scripts/core/save_manager.gd")
+  const Battle = preload("res://scripts/ui/battle_screen.gd")
+  const C = preload("res://scripts/ui/ui_kit.gd")
+  const NODE_KO := {"battle": "전투", "elite": "정예", "shop": "상점", "rest": "휴식", "treasure": "보물", "event": "사건", "boss": "보스"}
+  const NODE_ICON := {"battle": "battle", "elite": "battle", "shop": "shop", "rest": "rest", "treasure": "treasure", "event": "event", "boss": "boss"}
+  var data
+  var saves
+  var meta: Dictionary
+  var game                      # GameRun (진행 중일 때)
+  var screen: Control
+  var screen_name := ""
+  var battle: Control
+  var session
+  var overlay: Control          # 일시정지/설정/도움말
+  var overlay_name := ""
+  var notice := ""              # 다음 화면에 한 번 보여 줄 안내 (저장 복구 등)
+  var exp_label := ""
+  var fixed_seed := -1
+  var _overlay_back := false   # 설정·도움말을 일시정지 메뉴에서 열었는가
+  func _ready() -> void:
+  func apply_settings() -> void:
+  func save_meta() -> void:
+  func _swap(name_: String) -> Control:
+  func _title(parent: Control, text: String, y := 60.0, size_ := 56) -> Label:
+  func _notice(parent: Control) -> void:
+  func show_title() -> void:
+  func show_dealer() -> void:
+  func buy_unlock(id: String) -> bool:
+  func start_run() -> void:
+  func continue_run() -> void:
+  func route() -> void:
+  func _checkpoint() -> void:
+  func _run_bar(s: Control) -> void:
+  func show_map() -> void:
+  func enter_node(i: int) -> void:
+  func start_battle() -> void:
+  func start_dev_battle() -> void:
+  func _on_battle_finished(_outcome: String) -> void:
+  func _finish_run() -> void:
+  func _relic_card(parent: Control, id: String, r: Rect2, btn_text: String, cb: Callable, enabled := true) -> Button:
+  func show_reward() -> void:
+  func take_relic(id: String) -> void:
+  func leave_node() -> void:
+  func show_shop() -> void:
+  func _upgrade_text() -> String:
+  func buy(kind: String, id: String) -> void:
+  func show_rest() -> void:
+  func do_rest() -> void:
+  func show_event() -> void:
+  func choose_event(i: int) -> void:
+  func show_result() -> void:
+  func _unhandled_input(event: InputEvent) -> void:
+  func _open_overlay(name_: String, w: float, h: float) -> Panel:
+  func close_overlay() -> void:
+  func open_pause() -> void:
+  func _quit_to_title() -> void:
+  func open_settings() -> void:
+  func _set_setting(key: String, value) -> void:
+  func _close_settings() -> void:
+  func open_help() -> void:
+  func _selfcheck(dir: String) -> void:
+## scripts/ui/battle_screen.gd (1697줄)
+  const GameData = preload("res://scripts/core/game_data.gd")
+  const RunState = preload("res://scripts/core/run_state.gd")
+  const BattleEngine = preload("res://scripts/core/battle_engine.gd")
+  const TurnPlan = preload("res://scripts/core/turn_plan.gd")
+  const UiKit = preload("res://scripts/ui/ui_kit.gd")
+  const CardView = preload("res://scripts/ui/card_view.gd")
+  const ActorView = preload("res://scripts/fx/actor_view.gd")
+  const SpellFx = preload("res://scripts/fx/spell_fx.gd")
+  const WORLD_H := 640.0          # 전장 높이 (1080 중 약 60%)
+  const GROUND_Y := 592.0
+  const PLAYER_X := 500.0
+  const ENEMY_X := 1330.0
+  const PLAYER_H := 470.0         # 기준(100%) 키. 실제 키는 actor_scale 을 곱한다.
+  const ENEMY_H := {"boss": 480.0, "elite": 450.0, "normal": 430.0}
+  const ACTOR_SCALE_DEFAULT := {"player": 1.0, "normal": 1.0, "elite": 1.0, "boss": 1.0}
+  const SLOT_X0 := 336.0
+  const SLOT_STEP := 318.0
+  const SLOT_W := 272.0
+  const CAM_HOME := Vector2(960, 330)
+  const C := UiKit
+  var presentation: Dictionary = {}
+  var actor_scale: Dictionary = ACTOR_SCALE_DEFAULT.duplicate()
+  var data
+  var run
+  var mode := "gauntlet"         # gauntlet(개발용 4연전) / dungeon(단일 전투)
+  var ctx: Dictionary = {}       # {settings:{shake,quality,speed}, gold, label}
+  var world: Node2D
+  var world_clip: Control
+  var hand_root: Control
+  var keys_lbl: Label
+  var exec_lbl: Label
+  var e_armor_chip: Panel
+  var flash_on := true
+  var cam_zoom := 1.0
+  var cam_focus := CAM_HOME
+  var cam_off := Vector2.ZERO
+  var _cam_tw: Tween
+  var frame_ms: Array = []       # 실행 중 프레임 시간 기록 (bench 용)
+  var record_frames := false
+  var tint_rect: ColorRect
+  var flash_rect: ColorRect
+  var player: ActorView
+  var enemy: ActorView
+  var fx: SpellFx
+  var float_layer: Control
+  var hud_battle: Label
+  var hud_turn: Label
+  var hud_fps: Label
+  var hud_gold: Label
+  var speed_btns: Array = []
+  var btn_quality: Button
+  var btn_pause: Button
+  var p_hp_bar: ProgressBar
+  var p_hp_ghost: ProgressBar
+  var p_hp_lbl: Label
+  var p_guard_lbl: Label
+  var p_preview_lbl: Label
+  var e_name_lbl: Label
+  var e_tag_lbl: Label
+  var e_elem_icon: TextureRect
+  var e_elem_lbl: Label
+  var e_weak_icon: TextureRect
+  var e_weak_lbl: Label
+  var e_hp_bar: ProgressBar
+  var e_hp_ghost: ProgressBar
+  var e_hp_lbl: Label
+  var e_armor_lbl: Label
+  var e_preview_lbl: Label
+  var e_status_box: Control
+  var relic_box: Control
+  var relic_icons: Dictionary = {}
+  var count_lbl: Label
+  var summary_lbl: RichTextLabel
+  var slot_nodes: Array = []
+  var fuse_btns: Array = []
+  var fusion_bands: Array = []
+  var cards: Array = []
+  var btn_guard: Button
+  var btn_cancel: Button
+  var btn_redeal: TextureButton
+  var redeal_lbl: Label
+  var btn_execute: TextureButton
+  var btn_ring: Button
+  var btn_hourglass: Button
+  var blocker: Control
+  var overlay: Control
+  var overlay_title: Label
+  var overlay_body: Label
+  var overlay_btn: Button
+  var toast_lbl: Label
+  var banner: Control
+  var banner_art: TextureRect
+  var banner_lbl: Label
+  var busy := false
+  var speed_mode := 0          # 0 = 1x, 1 = 2x, 2 = 즉시
+  var _skip := false
+  var quality := 2
+  var shake_on := true
+  var _low_fps_time := 0.0
+  var _fps_acc := 0.0
+  var _tweens: Array = []
+  var _overlay_action := ""
+  var _pick_mode := ""         # "" / partial / keep
+  var fps_samples: Array = []
+  var _anchors: Dictionary = {}
+  var _shake_tw: Tween
+  var _built := false
+  var _summary_text := ""
+  var detailed_preview := false
+  var preview_btn: Button
+  var _cue_key := ""
+  var shadows: Array = []
+  var _cue_col := Color.WHITE
+  func setup(game_data, session, mode_ := "gauntlet", ctx_ := {}) -> void:
+  func _load_presentation() -> void:
+  func _apply_clips(actor: ActorView, actor_id: String, target_h: float) -> void:
+  func _ready() -> void:
+  func _build() -> void:
+  func _shadow_tex() -> Texture2D:
+  func _build_hud() -> void:
+## scripts/ui/card_view.gd (156줄)
+  const UiKit = preload("res://scripts/ui/ui_kit.gd")
+  const GameData = preload("res://scripts/core/game_data.gd")
+  const W := 206.0
+  const H := 292.0
+  var index := -1
+  var home := Vector2.ZERO
+  var _art: TextureRect
+  var _art_border: Panel
+  var _frame: TextureRect
+  var _back: TextureRect
+  var _elem_icon: TextureRect
+  var _name: Label
+  var _eff: Label
+  var _detail: Label
+  var _badge: Panel
+  var _badge_lbl: Label
+  var _tag: Label
+  var _dim: ColorRect
+  var _outer: Panel
+  var _hover := false
+  var _selected := false
+  var _fused := false
+  var _off := false
+  var _elem_col := Color.WHITE
+  var face_up := true
+  func _init() -> void:
+  func set_card(card: Dictionary, upgrade := 0) -> void:
+  func set_texts(effect_text: String, detail: String, detail_col := UiKit.C_DIM) -> void:
+  func set_state(slot: int, fused: bool, off: bool, tag := "") -> void:
+  func _set_hover(on: bool) -> void:
+  func _apply() -> void:
+  func deal_in(delay: float, from: Vector2) -> void:
+  func show_face() -> void:
+## scripts/ui/ui_kit.gd (199줄)
+  const C_BG := Color("#141218")
+  const C_PANEL := Color("#25212D")
+  const C_GOLD := Color("#B49A65")
+  const C_GOLD_HI := Color("#F2D48C")
+  const C_TEXT := Color("#E8DFCD")
+  const C_DIM := Color("#9A9082")
+  const C_RED := Color("#E0574C")
+  const C_GREEN := Color("#73C978")
+  const C_BLUE := Color("#78AEE6")
+  const C_PURPLE := Color("#B58AF0")
+  static func ensure_fonts() -> void:
+  static func _load_font(path: String, weight: int) -> Font:
+  static func theme() -> Theme:
+  static func tex(path: String) -> Texture2D:
+  static func sb(bgc: Color, border: Color, bw: int, radius: int) -> StyleBoxFlat:
+  static func panel(parent: Node, r: Rect2, style: StyleBox = null) -> Panel:
+  static func lbl(parent: Node, text: String, size: int, col := C_TEXT, pos := Vector2.ZERO, w := 0.0, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
+  static func bold(l: Label) -> Label:
+  static func serif(l: Label) -> Label:
+  static func text(parent: Node, t: String, size: int, r: Rect2, col := C_TEXT, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
+  static func image(parent: Node, path: String, r: Rect2, cover := false) -> TextureRect:
+  static func bar(parent: Node, r: Rect2, col: Color) -> ProgressBar:
+  static func btn(parent: Node, text_: String, r: Rect2, cb: Callable, fsize := 22, accent := C_GOLD) -> Button:
+  static func set_toggle(b: Button, on: bool) -> void:
+  static func backdrop(parent: Control, path: String, dim := 0.45) -> void:
+  static func audio() -> Node:
+  static func sfx(key: String) -> void:
+  static func bgm(key: String) -> void:
+## tests/audit_turn_p0_03.gd (352줄)
+  const GameData = preload("res://scripts/core/game_data.gd")
+  const BattleEngine = preload("res://scripts/core/battle_engine.gd")
+  const BattleState = preload("res://scripts/core/battle_state.gd")
+  const TurnPlan = preload("res://scripts/core/turn_plan.gd")
+  const Metrics = preload("res://tests/sim_metrics_p0_02.gd")
+  const Audit = preload("res://tests/sim_audit_p0_03.gd")
+  const RULES := {"A": {}, "F_roles": {"fusion_roles": true}, "G_card_roles": {"card_roles": true}}
+  const CLASSES := ["dominated", "equal", "tradeoff", "dominates"]
+  const EXAMPLES_PER_KEY := 2
+  var data
+  var out := {}
+  var examples: Array = []
+  var example_count := {}
+  var cur_row: Dictionary = {}
+  var cur_state
+  var unchanged_fail := 0
+  var illegal_pairs := 0
+  var pair_count := 0
+  func _init() -> void:
+  func _zero() -> Dictionary:
+  func _tally(d: Dictionary, key: String, cls: String) -> void:
+  func _copy_scope_check() -> Dictionary:
+  func _slot_label(plan, hand: Array, i: int) -> String:
+  func _compare(actual, cand, kind: String, key: String, info: Dictionary) -> String:
+  func _best(a: String, b: String) -> String:
+  func _turn(row: Dictionary, check_replay: bool) -> void:
+  func _force_plan(actual, hand: Array, ha: int, hb: int, i: int):
+## tests/sim_audit_p0_03.gd (168줄)
+  const TurnPlan = preload("res://scripts/core/turn_plan.gd")
+  const BattleEngine = preload("res://scripts/core/battle_engine.gd")
+  const BattleState = preload("res://scripts/core/battle_state.gd")
+  const Metrics = preload("res://tests/sim_metrics_p0_02.gd")
+  const STATUS_DIMS := ["expose_eff", "burn", "curse"]
+  const DIMS := ["victory", "not_defeat", "enemy_hp_loss", "player_hp", "expose_eff", "burn", "curse"]
+  static func fuse_opportunities(data, hand: Array) -> Array:
+  static func executed_actions(res: Dictionary) -> Array:
+  static func state_from_dict(d: Dictionary):
+  static func plan_from_record(data, rec: Dictionary, hand: Array):
+  static func plan_legal(data, plan, hand: Array) -> bool:
+  static func outcome_vector(res: Dictionary) -> Dictionary:
+  static func outcome_detail(res: Dictionary) -> Dictionary:
+  static func classify(cand: Dictionary, ref: Dictionary) -> String:
+  static func evaluate_pair(data, state, plan_a, plan_b) -> Dictionary:
+## tests/sim_exp.gd (427줄)
+  const GameData = preload("res://scripts/core/game_data.gd")
+  const GameRun = preload("res://scripts/core/game_run.gd")
+  const BattleEngine = preload("res://scripts/core/battle_engine.gd")
+  const AutoPlayer = preload("res://scripts/core/auto_player.gd")
+  const TurnPlan = preload("res://scripts/core/turn_plan.gd")
+  const Metrics = preload("res://tests/sim_metrics_p0_02.gd")
+  const Audit = preload("res://tests/sim_audit_p0_03.gd")
+  const RewardPolicy = preload("res://tests/sim_reward_p0_06.gd")
+  const VARIANTS := {
+  const DEF_OVERRIDES := {
+  static func make_data(variant: String):
+  static func effective_fusions(d) -> Dictionary:
+  var data
+  var metrics_on := false
+  var audit_on := false
+  var turn_log: FileAccess = null
+  var cur_variant := ""
+  var reward_explicit := false   # --reward-policy 를 명시했는가 (명시했을 때만 P0-06 필드·파일명을 쓴다)
+  func _init() -> void:
+  func _plan_for(s, policy: String):
+  func _bump(d: Dictionary, k: String, n := 1) -> void:
+  func _note_reward(a: Dictionary, offered: Array, taken: String, info: Dictionary = {}) -> void:
+  func _take_reward(g, st: Dictionary, reward_policy: String, reward_rng: RandomNumberGenerator, reward_cfg: Dictionary) -> void:
+  func _run(seed_in: int, policy: String, reward_policy: String = RewardPolicy.DEFAULT_POLICY) -> Dictionary:
+## tests/sim_metrics_p0_02.gd (194줄)
+  const TurnPlan = preload("res://scripts/core/turn_plan.gd")
+  const AutoPlayer = preload("res://scripts/core/auto_player.gd")
+  const REASON_NO_SEARCH := "policy_without_search"
+  const SKIP_NO_CONTRAST := "no_contrast_enemy"
+  const SKIP_PLAN_NULL := "plan_unavailable"
+  static func new_counters(data, policy: String) -> Dictionary:
+  static func policy_uses_search(policy: String) -> bool:
+  static func plan_for_state(data, state, policy: String):
+  static func recipe_id(recipe: Dictionary) -> String:
+  static func base_fusion_ids(data) -> Array:
+  static func plan_record(data, plan, hand: Array) -> Dictionary:
+  static func signature(rec: Dictionary) -> String:
+  static func contrast_enemy_id(data, current_id: String, seq: int) -> String:
+  static func make_contrast_state(data, state, enemy_id: String):
+  static func record_turn(m: Dictionary, data, state, plan, policy: String, seq: int) -> Dictionary:
+## tests/sim_opp_p0_05.gd (164줄)
+  const Sim = preload("res://tests/sim_exp.gd")
+  const Audit = preload("res://tests/sim_audit_p0_03.gd")
+  const STORM := "fire_wind"
+  const FOCUS := "wind_fire"
+  const KEYS := ["turns", "opp", "both", "storm_only", "focus_only", "neither", "storm_planned", "focus_planned", "opp_two_pairs", "one_sided"]
+  static func new_bucket() -> Dictionary:
+  static func classify(data, hand: Array, plan_rec: Dictionary) -> String:
+  static func both_in_one_plan(data, hand: Array) -> bool:
+  static func add(b: Dictionary, data, hand: Array, plan_rec: Dictionary) -> void:
+  func _init() -> void:
+## tests/sim_reward_p0_06.gd (91줄)
+  const POLICIES := ["first", "random", "build_fit"]
+  const DEFAULT_POLICY := "first"
+  const APPLIED_PHASES := ["reward"]
+  const UTILITY_GROUP := "utility"
+  static func is_valid(policy: String) -> bool:
+  static func make_rng(run_seed: int) -> RandomNumberGenerator:
+  static func config_of(data) -> Dictionary:
+  static func group_score(id: String, relics: Array, cfg: Dictionary) -> int:
+  static func is_low_hp(hp: int, max_hp: int, cfg: Dictionary) -> bool:
+  static func choose(policy: String, choices: Array, rng: RandomNumberGenerator, relics: Array, hp: int, max_hp: int, cfg: Dictionary) -> int:
+  static func choose_for_run(policy: String, g, rng: RandomNumberGenerator, cfg: Dictionary) -> int:
+## tests/test_exp.gd (647줄)
+  const GameData = preload("res://scripts/core/game_data.gd")
+  const RunState = preload("res://scripts/core/run_state.gd")
+  const BattleEngine = preload("res://scripts/core/battle_engine.gd")
+  const AutoPlayer = preload("res://scripts/core/auto_player.gd")
+  var data
+  var passed := 0
+  var failed := 0
+  var failures: Array = []
+  var _cur := ""
+  func _init() -> void:
+  func check(cond: bool, msg: String) -> void:
+  func eq(a, b, msg: String) -> void:
+  func battle(enemy_id: String, hand: Array, tier := "normal"):
+  func plan_of(run, picks: Array, fuses: Array = []) -> void:
+  func pev(res: Dictionary, slot: int) -> Dictionary:
+  func eev(res: Dictionary, slot: int) -> Dictionary:
+  func has_ev(res: Dictionary, type_: String) -> bool:
+  func e01_default_off() -> void:
+  func e02_resonance_quad() -> void:
+  func e03_resonance_triple() -> void:
+  func e04_resonance_pairs_diverse() -> void:
+  func e05_recipes() -> void:
+  func e06_golem_break() -> void:
+  func e07_preview_equals_actual() -> void:
+  func e08_off_equals_baseline() -> void:
+  func fresh_data():
+  func snapshot(d) -> Dictionary:
+  func battle_trace(d, seeds: Array) -> String:
+  func e09_card_roles() -> void:
+  func e10_fusion_roles_restore() -> void:
+  func e11_growth_relics_add() -> void:
+  func six_turn(d, relics: Array) -> String:
+## tests/test_p0_01.gd (216줄)
+  const GameData = preload("res://scripts/core/game_data.gd")
+  const RunState = preload("res://scripts/core/run_state.gd")
+  const Battle = preload("res://scripts/ui/battle_screen.gd")
+  const C = preload("res://scripts/ui/ui_kit.gd")
+  const MARK := "약점"
+  var data
+  var bt
+  var run
+  var passed := 0
+  var failed := 0
+  func check(ok: bool, msg: String) -> void:
+  func _initialize() -> void:
+  func open_battle(enemy_id: String, hand: Array, tier := "normal", exps := {}) -> void:
+  func val(i: int) -> String:
+  func val_col(i: int) -> Color:
+  func hand_has_mark() -> bool:
+  func detail_expected(i: int) -> String:
+  func is_hold(i: int) -> bool:
+  func check_detail_unchanged(label: String, slots: Array) -> void:
+  func text_width(s: String) -> float:
+  func check_all_widths(label: String) -> void:
+  func _run_all() -> void:
+## tests/test_p0_02.gd (157줄)
+  const GameData = preload("res://scripts/core/game_data.gd")
+  const RunState = preload("res://scripts/core/run_state.gd")
+  const TurnPlan = preload("res://scripts/core/turn_plan.gd")
+  const AutoPlayer = preload("res://scripts/core/auto_player.gd")
+  const Metrics = preload("res://tests/sim_metrics_p0_02.gd")
+  var passed := 0
+  var failed := 0
+  func check(ok: bool, msg: String) -> void:
+  func _init() -> void:
+## tests/test_p0_03.gd (123줄)
+  const GameData = preload("res://scripts/core/game_data.gd")
+  const RunState = preload("res://scripts/core/run_state.gd")
+  const TurnPlan = preload("res://scripts/core/turn_plan.gd")
+  const BattleEngine = preload("res://scripts/core/battle_engine.gd")
+  const Metrics = preload("res://tests/sim_metrics_p0_02.gd")
+  const Audit = preload("res://tests/sim_audit_p0_03.gd")
+  var passed := 0
+  var failed := 0
+  func check(ok: bool, msg: String) -> void:
+  func vec(ongoing: int, victory: int, loss: int, hp: int, ex := 0, burn := 0, curse := 0) -> Dictionary:
+  func _init() -> void:
+## tests/test_p0_05.gd (139줄)
+  const GameData = preload("res://scripts/core/game_data.gd")
+  const RunState = preload("res://scripts/core/run_state.gd")
+  const BattleEngine = preload("res://scripts/core/battle_engine.gd")
+  const Sim = preload("res://tests/sim_exp.gd")
+  const Opp = preload("res://tests/sim_opp_p0_05.gd")
+  var passed := 0
+  var failed := 0
+  func check(ok: bool, msg: String) -> void:
+  func storm_event(data, tier: String) -> Dictionary:
+  func _init() -> void:
+## tests/test_p0_06.gd (238줄)
+  const GameData = preload("res://scripts/core/game_data.gd")
+  const GameRun = preload("res://scripts/core/game_run.gd")
+  const Sim = preload("res://tests/sim_exp.gd")
+  const RP = preload("res://tests/sim_reward_p0_06.gd")
+  const TMP := "captures/sim_p0_06/_test_tmp"
+  var passed := 0
+  var failed := 0
+  func check(ok: bool, msg: String) -> void:
+  func read_rows(path: String) -> Array:
+  func run_sim(args: Array) -> int:
+  func _init() -> void:
+## tests/test_runner.gd (528줄)
+  const GameData = preload("res://scripts/core/game_data.gd")
+  const BattleState = preload("res://scripts/core/battle_state.gd")
+  const TurnPlan = preload("res://scripts/core/turn_plan.gd")
+  const BattleEngine = preload("res://scripts/core/battle_engine.gd")
+  const RunState = preload("res://scripts/core/run_state.gd")
+  const AutoPlayer = preload("res://scripts/core/auto_player.gd")
+  var data
+  var passed := 0
+  var failed := 0
+  var failures: Array = []
+  var _cur := ""
+  func _init() -> void:
+  func check(cond: bool, msg: String) -> void:
+  func eq(a, b, msg: String) -> void:
+  func make_state(enemy_id: String, hand: Array, hp := 120):
+  func plan_of(hand_or_guard: Array):
+  func player_events(r: Dictionary) -> Array:
+  func enemy_events(r: Dictionary) -> Array:
+  func t01_data_validation() -> void:
+  func t02_deal_six_with_duplicates() -> void:
+  func t03_seed_reproducibility() -> void:
+  func t04_max_four_slots() -> void:
+  func t05_fallback_guard() -> void:
+  func t06_redeal_limit() -> void:
+  func _first_damage_hand(hand: Array) -> int:
+  func t07_adjacent_fusion() -> void:
+  func t08_fusion_fires_on_second_slot() -> void:
+  func t09_order_matters() -> void:
+  func t10_weakness_multiplier() -> void:
+  func t11_armor_and_expose() -> void:
+  func t12_heal_cap() -> void:
+  func t13_death_and_victory_stop() -> void:
+  func t14_preview_equals_actual() -> void:
+  func t15_hp_carry_over() -> void:
+  func t16_restart() -> void:
+  func t17_enemy_timeline_matches_execution() -> void:
+  func t18_run_outcomes() -> void:
+  func _simulate(n: int) -> void:
+## tests/test_v1.gd (1047줄)
+  const GameData = preload("res://scripts/core/game_data.gd")
+  const BattleState = preload("res://scripts/core/battle_state.gd")
+  const TurnPlan = preload("res://scripts/core/turn_plan.gd")
+  const BattleEngine = preload("res://scripts/core/battle_engine.gd")
+  const RunState = preload("res://scripts/core/run_state.gd")
+  const AutoPlayer = preload("res://scripts/core/auto_player.gd")
+  const Dungeon = preload("res://scripts/core/dungeon.gd")
+  const GameRun = preload("res://scripts/core/game_run.gd")
+  const SaveManager = preload("res://scripts/core/save_manager.gd")
+  var data
+  var passed := 0
+  var failed := 0
+  var failures: Array = []
+  var _cur := ""
+  var rng := RandomNumberGenerator.new()
+  func _init() -> void:
+  func check(cond: bool, msg: String) -> void:
+  func eq(a, b, msg: String) -> void:
+  func battle(enemy_id: String, hand: Array, opts := {}):
+  func plan_of(run, picks: Array, fuses: Array = []) -> void:
+  func random_plan(run) -> void:
+  func pev(res: Dictionary, slot: int) -> Dictionary:
+  func eev(res: Dictionary, slot: int) -> Dictionary:
+  func v01_data() -> void:
+  func v02_cards_and_pool() -> void:
+  func v03_fusions() -> void:
+  func v04_weakness() -> void:
+  func v05_status_burn() -> void:
+  func v06_status_disrupt() -> void:
+  func v07_status_fortify_curse() -> void:
+  func v08_preview_equals_actual() -> void:
+  func v09_block_move() -> void:
+  func _engine_hooks() -> Array:
+  func _relic_probe(id: String) -> Dictionary:
+  func v10_relics_all_30() -> void:
+  func v11_relic_limits() -> void:
+  func v12_relic_deal_hooks() -> void:
+  func v13_dungeon_maps() -> void:
+  func _auto_run(seed_in: int, policy: String, meta := {}) -> Dictionary:
+  func v14_run_flow() -> void:
+  func _shop_run():
+  func v15_shop() -> void:
+  func v16_events_rest() -> void:
+  func v17_save_roundtrip() -> void:
+  func v18_save_corruption() -> void:
+  func v19_elite_boss() -> void:
+  func v20_no_softlock() -> void:
+  func _simulate(n: int) -> void:
+## tests/test_v13.gd (751줄)
+  const GameData = preload("res://scripts/core/game_data.gd")
+  const RunState = preload("res://scripts/core/run_state.gd")
+  const GameRun = preload("res://scripts/core/game_run.gd")
+  var data
+  var passed := 0
+  var failed := 0
+  func check(ok: bool, msg: String) -> void:
+  func battle(hand: Array, relics: Array = [], tier := "normal"):
+  func plan(r, ids: Array, fusion := false) -> void:
+  func event_at(res: Dictionary, typ: String, slot: int) -> Dictionary:
+  func _init() -> void:
+  const P04_ORIGINAL := {
+  const P04_AUX_HOOK := {"phoenix_heart": "burn_catalyst", "ember_shard": "burn_bonus", "frozen_heart": "expose_bonus",
+  const P04_NON_BATTLE_HOOKS := ["deal_force_last", "deal_weight", "redeal_bonus", "partial_redeal", "keep_card", "victory_gold", "instant_heal"]
+  const MODE_A := {}
+  const MODE_REPLACE := {"growth_relics": true}
+  const MODE_ADD := {"growth_relics_add": true}
+  var _tag := ""
+  func ck(ok: bool, msg: String) -> void:
+  func eqv(a, b, msg: String) -> void:
+  func mode(cfg: Dictionary) -> void:
+  func plan_f(r, ids: Array, fuses: Array = []) -> void:
+  func run_turn(r) -> Dictionary:
+  func next_hand(r, hand: Array) -> void:
+  func base_hit(ev: Dictionary, id: String) -> bool:
+  func aux_hit(ev: Dictionary, id: String) -> bool:
+  func pl(res: Dictionary, slot: int) -> Dictionary:
+  func en(res: Dictionary, slot: int) -> Dictionary:
+  func p04_all() -> void:
+  func p04_definitions() -> void:
+  func p04_phoenix() -> void:
+  func p04_ember() -> void:
+  func p04_frozen() -> void:
+  func p04_jade() -> void:
+  func p04_sun() -> void:
+  func p04_moon() -> void:
+  func p04_run_paths() -> void:
+## data/experiments.json
+{
+  "_doc": "게임성 실험 후보 (ELEMENTAL_director_consolidated 기준). 전부 기본 비활성 — default 가 모두 꺼져 있으면 v1.0 과 완전히 같은 결과다. 수치는 실험용이며 채택된 규칙이 아니다.",
+  "default": {
+    "resonance": false,
+    "recipe": "",
+    "golem_break": false,
+    "fusion_roles": false,
+    "growth_relics": false,
+    "growth_rewards": false,
+    "card_roles": false,
+    "growth_relics_add": false
+  },
+  "resonance": {
+    "quad": {
+      "bonus": 10,
+      "ko": "4장 공명"
+    },
+    "triple": {
+      "bonus": 5,
+      "ko": "3장 공명"
+    },
+    "pairs": {
+      "bonus": 5,
+      "ko": "쌍 공명"
+    },
+    "diverse": {
+      "bonus": 6,
+      "ko": "조화"
+    }
+  },
+  "recipes": [
+    {
+      "id": "water_light",
+      "a": "water",
+      "b": "light",
+      "ko": "생명의 샘",
+      "en": "Spring of Life",
+      "element": "water",
+      "effect": "heal",
+      "value": 18,
+      "end_heal": 6
+    },
+    {
+      "id": "dark_water",
+      "a": "dark",
+      "b": "water",
+      "ko": "심연의 늪",
+      "en": "Abyssal Mire",
+      "element": "dark",
+      "effect": "expose_damage",
+      "value": 24,
+      "expose": 6
+    },
+    {
+      "id": "wind_dark",
+      "a": "wind",
+      "b": "dark",
+      "ko": "그림자 질풍",
+      "en": "Shadow Gale",
+      "element": "dark",
+      "effect": "damage",
+      "value": 34,
+      "attack_reduce": 4,
+      "attack_reduce_boss": 2
+    }
+  ],
+  "golem_break": {
+    "enemy": "lava_golem",
+    "hp_ratio": 0.5,
+    "armor_loss": 4,
+    "attack_bonus": 4,
+    "ko": "갑옷 균열"
+  },
+  "fusion_roles": {
+    "fire_wind": {
+      "value": 44,
+      "attack_reduce": 8,
+      "attack_reduce_boss": 6
+    }
+  },
+  "card_roles": {
+    "_doc": "P0-03 감사 후보 (docs/BALANCE_AUDIT.md). 침식: 노출 6 유지 + 수 피해 12 추가. 기본 꺼짐, 채택된 규칙이 아니다.",
+    "erosion": {
+      "effect": "expose_damage",
+      "value": 12,
+      "expose": 6
+    }
+  },
+  "growth_relics_add": {
+    "_doc": "P0-04 추가형. 유물 6종의 원래 효과를 그대로 두고 growth_relics 의 같은 정의를 보조 효과로 더한다 (growth_relics 는 원래 효과를 바꾸는 교체형). 두 변형은 동시에 켤 수 없다. 기본 꺼짐, 채택된 규칙이 아니다.",
+    "source": "growth_relics"
+  },
+  "growth_relics": {
+    "phoenix_heart": {
+      "hook": "burn_catalyst",
+      "amount": 5,
+      "limit": "turn",
+      "when": {
+        "fusion": true,
+        "element": "fire"
+      },
+      "desc": "턴당 첫 화 융합 시 화상 최대 2중첩을 소비하고 중첩당 기본 피해 +5."
+    },
+    "ember_shard": {
+      "hook": "burn_bonus",
+      "amount": 1,
+      "limit": "turn",
+      "when": {
+        "individual": true,
+        "element": "fire"
+      },
+      "desc": "턴당 첫 개별 화 공격의 화상 +1 (최대 3)."
+    },
+    "frozen_heart": {
+      "hook": "expose_bonus",
+      "amount": 3,
+      "limit": "turn",
+      "when": {
+        "element": "water"
+      },
+      "desc": "턴당 첫 수 노출 효과 +3."
+    },
+    "jade_whistle": {
+      "hook": "disrupt_bonus",
+      "amount": 3,
+      "limit": "turn",
+      "when": {
+        "individual": true,
+        "element": "wind"
+      },
+      "desc": "개별 풍 공격의 방해 발동 시 추가 감소 3 (보스 2). 턴당 1회."
+    },
+    "sun_medallion": {
+      "hook": "overheal_guard",
+      "amount": 6,
+      "limit": "turn",
+      "when": {},
+      "desc": "턴당 첫 초과 회복을 방어로 전환 (최대 6)."
+    },
+    "moon_pendant": {
+      "hook": "curse_consume_bonus",
+      "amount": 3,
+      "limit": "turn",
+      "when": {},
+      "available": true,
+      "unavailable_reason": "",
+      "desc": "턴당 첫 저주 소비 시 기본 피해 +3 추가."
+    }
+  },
+  "growth_rewards": {
+    "groups": {
+      "fire": [
+        "phoenix_heart",
+        "ember_shard"
+      ],
+      "water_earth": [
+        "frozen_heart",
+        "coral_pendant",
+        "stone_seal"
+      ],
+      "wind": [
+        "storm_crown",
+        "storm_feather",
+        "jade_whistle",
+        "ritual_dagger"
+      ],
+      "light": [
+        "aether_crystal",
+        "lantern",
+        "life_chalice",
+        "sun_medallion"
+      ],
+      "dark": [
+        "abyss_mirror",
+        "shadow_shard",
+        "moon_pendant"
+      ],
+      "fusion": [
+        "spellbook",
+        "linked_rings",
+        "sealed_scroll",
+        "golden_scales"
+      ],
+      "utility": [
+        "armillary",
+        "fate_ring",
+        "healing_potion",
+        "hourglass",
+        "lucky_clover",
+        "shadow_cloak",
+        "thorn_wreath",
+        "fate_compass",
+        "ivory_dice",
+        "guardian_crest"
+      ]
+    },
+    "survival": [
+      "shadow_cloak",
+      "guardian_crest",
+      "stone_seal",
+      "life_chalice",
+      "sun_medallion",
+      "fate_ring",
+      "ivory_dice"
+    ],
+    "low_hp_ratio": 0.45
+  }
+}
+
+## docs/DEV_REPORT.md (앞부분)
+# ELEMENTAL v1.3 개발 보고서 (2026-12-08, 분기 `v13`, 기준 `ELEMENTAL_v13_handoff.zip`)
+
+확인한 것만 단정했다. 확인하지 못한 것은 "확인 안 됨", 추측은 "추측"으로 적었다.
+**사람이 직접 플레이하거나 영상을 재생해 본 검증은 아직 없다. 아래의 어떤 항목도 "최종 품질 합격"이 아니다.**
+이전 보고서: `DEV_REPORT_v12.md`. v1.2 상태는 git 태그 `v1.2` 로 되돌릴 수 있다.
+
+## 1. 한눈에
+
+| 구분 | 항목 | 상태 |
+|---|---|---|
+| 적용 (기본 게임) | 카드·예측 UI 간소화 + "상세/간단" 토글 | 실제 화면 확인 (720p·1080p 잘림 없음) |
+| 적용 | 캐릭터 크기 후보 A (주인공 50 / 일반 55 / 정예 60 / 보스 65%) | 실제 화면 4안 비교 후 선택 |
+| 적용 | 마법 배율 기본 1.35 / 융합 1.50 (캐릭터와 독립) | 실제 화면 확인 |
+| 적용 | 폭풍 칼날 VFX 후보 (그림 프레임 12장) | 현행(코드 도형)과 나란히 비교 후 채택 |
+| 적용 | 실험판 세이브 분리 (`--exp=` 는 `user://exp/`) | 실제 세이브 해시 불변 확인 |
+| 후보 (기본 꺼짐) | F_roles 화염 폭풍 44 + 적 공격 감소 8(보스 6) | 시뮬 합격 기준 통과, 사람 검증 전 |
+| 후보 (기본 꺼짐) | D_rewards 빌드 맞춤 보상 | 시뮬 결과 중립, 판단 보류 |
+| 보류 | D_relics 유물 6종 변경 | 생존 정책 승률 하락 — 그대로는 채택 비권장 |
+| 불합격 (미적용) | 빛의 회복·화염 폭풍 VFX 후보 | 현행보다 작고 약함 |
+| 불합격 (시험 전용) | 골렘 관절 공격 클립 | 팔 벌리기로 읽힘, 타격 방향·접촉 없음 |
+| 미적용 | 대지 방벽 후보 프레임, legacy 재배치 13종, mesh 리그 20종 | 3·4절 |
+| 미구현 | 도감, 딜러 대사, 첫 손패 교육, 적 기믹 3종, 사람 플레이 검증 | 6절 |
+
+## 2. 코드 (P0)
+
+- 체크포인트: 태그 `v1.2`, 작업 분기 `v13`. 패치 전 원본 7개는 `C:\민규앱\123\elemental_godot_v13_patch_backup` 에도 있다.
+- `patch/apply_patch.py` 해시 검사: 7개 파일 모두 원본 SHA-256 일치 → 수동 병합 없이 적용.
+- 패치 외에 내가 바꾼 것:
+  - `scripts/main.gd` — `--exp=` 실행 시 세이브 폴더를 `user://exp/` 로 분리 (패치에는 없었다. 분리 전에는 실험판이 본 세이브를 같이 썼다).
+  - `tests/sim_exp.gd` — 런 기록에 보유 유물 ID(`relic_ids`) 추가.
+  - `scripts/dev/slice_capture.gd` — 상세 예측 화면 캡처 1장 추가.
+  - `assets/renewal/presentation.json` — 크기·배율·폭풍 칼날.
+  - `build/windows/PLAYTEST_F_fusion_roles.bat`, `PLAYTEST_D1_growth_relics.bat`, `PLAYTEST_D2_growth_rewards.bat`.
+- 패치가 바꾼 파일: `data/experiments.json`, `scripts/core/game_data.gd`, `battle_engine.gd`, `game_run.gd`, `scripts/ui/battle_screen.gd`, `scripts/main.gd`, `tests/sim_exp.gd`, 신규 `tests/test_v13.gd`.
+- 기본 규칙은 바뀌지 않았다: 실험을 끈 A 변형이 v1.2 로그와 시드 0~59 × 3정책 **180판 전부 동일**(결과·턴·피해·HP·유물 수).
+
+### 테스트 (원문: `captures/v13/tests/`)
+| 항목 | 결과 | SCRIPT ERROR / Parse Error / ERROR |
+|---|---|---|
+| test_runner | 1,110 / 1,110 | 0 |
+| test_v1 | 7,063 / 7,063 | 0 |
+| test_exp | 2,386 / 2,386 | 0 |
+| test_v13 (신규) | 1,020 / 1,020 | 0 |
+| 실제 클릭 QA 720p / 1080p | 64/64, 64/64 | 0 |
+| 1x·2x·즉시·중간 스킵 동일성 | 17/17 | 0 |
+| 프레임 시간 720p / 1080p | 평균 16.7ms. 720p 첫 사용 최악: 높음 34.9ms(2프레임), 낮음 49.5ms(1프레임) | |
+| 빌드 자체 점검 (내보낸 exe) | 타이틀→딜러→지도→전투 화면 저장 9장 | |
+
+## 3. UI — 화면에서 보이는 것
+- 카드: 이름, 기본 수치("피해 20"), 상태 태그 한 줄("화상"). 이전의 "실제 23·약점" 줄은 없어졌고 상세 규칙은 마우스 툴팁으로 옮겨졌다. **툴팁이 실제로 뜨는 화면은 캡처하지 못했다(확인 안 됨).**
+- 예상 결과 패널: 기본은 "내 HP 120 → 104 / 적 HP 300 → 246" 두 줄. 오른쪽 위 "상세" 버튼을 누르면 이전의 행동별 예측(막음, 방어 관통, 칸별 HP 변화)이 돌아온다. 캡처: `captures/v13/ui/ui_03_full_plan.png`, `ui_03b_detail_preview.png`.
+- 간단 모드의 주의점: 행동 칸의 숫자는 기본 수치다(약점·방어 반영 전). 정확한 합계는 예상 결과 두 줄에만 있다. 약점 배율을 칸에서 바로 못 보는 것이 재미에 손해인지는 사람 검증이 필요하다(의견: 약점 표시만은 칸에 남기는 쪽이 낫다고 본다 — 미적용).
+- `preview/card_ui_candidate.jpg` 의 카드 모양 시안은 적용하지 않았다(배치 참고용).
+
+## 4. 전투 구도·VFX·모션
+
+### 크기 (실제 Godot 화면, `captures/v13/comp/_sheet_golem.png`, `_sheet_knight.png`)
+| 후보 | 주인공/일반/보스 | 본 것 | 판정 |
+|---|---|---|---|
+| 현행 v1.2 | 75/80/85 | 캐릭터가 전장 높이를 거의 채움, 마법이 지나갈 공간이 좁다 | 교체 |
+| 중간안 (내 비교용) | 60/65/72 | 무난하나 현행과 인상 차이가 작다 | |
+| **A** | 50/55/65 | 전장이 넓게 보이고 마법이 상대적으로 커진다. 골렘은 여전히 보스로 읽힌다 | **선택** |
+| B (v1.2의 절반) | 37.5/40/42.5 | 캐릭터가 배경 소품처럼 작아져 얼굴·자세를 읽기 어렵다 | 탈락 |
+- 주의: 융합 1.50 에서 화염 폭풍 폭발 순간 0.2~0.4초 동안 적이 완전히 가려진다(`_sheet_A_seq.png` #10). 피해 숫자는 보인다. 허용할지는 사람 판단이 필요하다.
+- 일반 적(55%)과 주인공(50%)의 키가 거의 같아 일반 적의 위압감은 줄었다.
+
+### VFX (같은 구도에서 현행 위 / 후보 아래, `captures/v13/vfx_rec/_cmp_*.png` + mp4)
+| 마법 | 후보 | 본 것 | 판정 |
+|---|---|---|---|
+| 폭풍 칼날 | 그림 프레임 12장 | 손에서 청록 초승달이 커지며 날아가 적에 꽂힌다. 현행은 얇은 선 | **채택** (신규 원화는 아님 — 이전 생성 프레임 재규격화) |
+| 빛의 회복 | 12장 | 발밑의 작은 불꽃 기둥. 현행의 큰 빛기둥보다 약하다 | 탈락 |
+| 화염 폭풍 | 12장 | 적 발밑의 작은 불. 회오리가 없다. 현행(화염구→회오리→폭발)보다 약하다 | 탈락 |
+| 대지 방벽 | 12장 | **실행 검증 안 함.** 현행 방벽은 이미 솟음→턴 동안 유지→적 공격 뒤 붕괴로 동작(대표 영상 8.6~11.6초에서 확인). 후보 프레임을 같은 구조에 넣는 작업은 하지 않았다 | 미적용 |
+| legacy 13종 | v09 아틀라스 재배치 | 지시대로 적용하지 않았다. 실행 비교도 하지 않았다 | 미적용 |
+- 독립 VFX 원본이 있는 마법은 여전히 화염구·폭풍 칼날 2종뿐이다. 나머지 16종은 v1.0 아틀라스 또는 코드 도형이다.
+- 소리: 음량 수치만 확인(최대 -9.2dB). 귀로 들은 검수 없음.
+
+### 모션
+- 기본 게임에 등록된 클립: **0개** (전부 fallback = 정지 그림 이동. 최종 품질 불합격 유지).
+- 골렘 관절 공격(16프레임)은 시험 설정 `assets/renewal/trial/presentation_golem_trial.json` 으로만 등록해 실제 실행했다(`captures/v13/golem/_golem_attack_big.png`, `vfx_rec/golem_trial.mp4`). 본 것: 미끄러지지 않고 발은 제자리. 그러나 두 팔을 좌우로 벌렸다 내리는 동작이라 강타로 읽히지 않고, 주인공 쪽으로 향하지도 닿지도 않은 채 멀리서 피해 숫자가 뜬다. **불합격, 기본 미등록.**
+- mesh 리그 20종(`rig/assets`)은 지시대로 등록하지 않았고 실행 검증도 하지 않았다.
+- 원화가 더 필요한 곳: 마도사 시전·방어·피격·승리의 중간 프레임 / 기사 검 들기→내려치기 / 망령 촉수 공격 / 포식자 도약·턱 / 골렘 앞으로 내딛는 다리와 내려치는 팔(현재 그림은 정면 서 있는 1장뿐이라 전진 타격을 만들 수 없다), 골렘 숨은 다리.
+
+## 5. 게임성 실험 (같은 시드 0~59, 7층 한 판 전체, `captures/sim_v13/`)
+
+| 변형 | 단순 승률 | 생존 승률 | 탐욕 승률 | 화염 폭풍 선택 (생존/탐욕) | 집중 화염 (생존/탐욕) |
+|---|---|---|---|---|---|
+| A 현행 | 1.7% | 75.0% | 91.7% | 0 / 0 | 129 / 144 |
+| F_roles | 1.7% | 76.7% | 95.0% | 161 / 106 | 86 / 73 |
+| D_relics | 1.7% | 68.3% | 91.7% | 0 / 0 | 137 / 135 |
+| D_rewards | 3.3% | 71.7% | 93.3% | 0 / 0 | 132 / 150 |
+| D_combined | 1.7% | 71.7% | 93.3% | 164 / 105 | 98 / 72 |
+
+- **F_roles**: 화염 폭풍이 0% → 전체 융합의 18~21%로 쓰이고 집중 화염도 계속 쓰인다(강제 정답 아님). 사용 융합 종류 5 → 6. 승률 +1.7~3.3%p, 타임아웃 0. 합격 기준 통과. 채택은 사람 플레이 후.
+- **D_relics**: 생존 정책에서 승→패 7판, 패→승 3판. 원인(추측): 패치가 유물 6종의 기존 효과를 새 효과로 **교체**해서 기존 효과가 사라진다. 최대 회복량은 164 → 178 로 무한 회복 징후 없음. 그대로는 채택 비권장.
+- **D_rewards**: 승률 차이는 60판 표본의 오차 범위 안(±2~4판). 가진 유물 종류는 달라졌다(상위 5종이 바뀜).
+- 한계: 자동 정책은 보상에서 **항상 첫 번째 후보**를 집는다. D_rewards 에서는 첫 칸이 빌드 맞춤 칸이므로 "사람이 무엇을 고르는가"는 이 결과로 알 수 없다. 승률은 안전성 점검용이며 재미의 근거가 아니다. 유력 후보의 0~199 확대 실행은 하지 않았다.
+
+## 6. 미구현·미완료
+- 마법 도감, 딜러 대사, 첫 손패 교육 보정, 적 기믹 3종(기사·망령·포식자), 런 안에서 신규 융합 1종 고르는 화면.
+- 신규 융합 3종의 카드 그림·전용 연출.
+- 실험판 보상·유물 화면의 실제 플레이 영상(이번에 녹화하지 않았다).
+- 1지역 첫 회차의 사람 플레이 검증 전부.
+
+## 7. 산출물
+| 무엇 | 위치 |
+|---|---|
+| 대표 전투 영상 (새 구도, 72초, 1280×720 60fps, H.264+AAC, 30MB) | `captures/v13/video/battle_v13_720p60.mp4` |
+| 턴별 기록 (6턴 승리, 내 HP 27) | `captures/v13/video/_slice_battle.txt` |
+| VFX 비교 영상 6개 + 골렘 시험 영상 | `captures/v13/vfx_rec/*.mp4` |
+| 크기·VFX·골렘 비교 시트 | `captures/v13/comp/_sheet_*.png`, `vfx_rec/_cmp_*.png`, `golem/_golem_attack_big.png` |
+| 시뮬 요약·원자료 | `captures/sim_v13/_summary.csv`, `_summary_choices.json`, `*.jsonl` |
+| 빌드 | `build/windows/ELEMENTAL_alpha.exe` (+ `PLAYTEST_*.bat` 9개) |
+| 검수 묶음 | `C:\민규앱\123\ELEMENTAL_v13_REVIEW.zip` |
+
+## 8. 디스크 정리 (목록 원문: `docs/CLEANUP_v13.txt`)
+- C 드라이브 여유 12,379MB → 16,012MB (**3,633MB 확보**).
+- 지운 것: 소리 포함 MP4가 있는 AVI 원본 9개, 이전 검수 묶음의 고화질 중복 zip과 풀린 폴더, zip 이 남아 있는 `_incoming_v012`·`_incoming_vslice` 풀린 폴더, 이미 설치된 Godot 내보내기 템플릿의 설치 파일(1.2GB), 비교 시트에 쓰지 않은 중간 캡처 236장.
+- 남긴 것: Git, 세이브, 소스·데이터·원본 에셋, 최신 빌드, 사용자가 준 zip 전부, `_incoming_v13`(미검수 후보 원본), `ELEMENTAL_REVIEW.zip`, 패치 백업 폴더. `C:\game` 등 다른 프로젝트는 건드리지 않았다.
+- 정리 후 재확인: 빌드 자체 점검 화면 9장 저장, test_v13 1,020 통과, 내보내기 재실행 성공.
+- 새로 설치한 도구: 없음 (ffmpeg 는 이전에 `C:\tools\ffmpeg_pip` 에 설치, 101MB).
+
+## 9. P0-02 시뮬 지표 확장 (2026-12-09, 분기 `night/auto`)
+
+자동 정책 3종(simple / greedy / survival)의 선택을 센 값이다. **사람의 선택이나 재미의 근거가 아니다.** 화면 변경은 없다(데이터 산출 작업).
+
+### 9.1 실행 명령 (프로젝트 루트에서, 실제로 실행한 것)
+```
+# ① 시뮬 (시드 0~59, 변형 5 × 정책 3 = 15회 실행. 변형·정책만 바꿔 반복)
+#    변형: A F_roles D_relics D_rewards D_combined / 정책: simple greedy survival
+"C:/tools/godot/Godot_v4.7.2-stable_win64_console.exe" --headless --path . --script res://tests/sim_exp.gd -- --variant=A --policy=greedy --from=0 --to=60 --out=captures/sim_p0_02/raw --metrics=1
+
+# ② 집계 + A 회귀 대조 (종료 코드 0 = 일치, 1 = 불일치 또는 검산 실패)
+python automation/tools/aggregate_sim_p0_02.py --input captures/sim_p0_02/raw --baseline captures/sim_v13 --out captures/sim_p0_02
+
+# ③ 경계 사례 검사
+python automation/tools/aggregate_sim_p0_02.py --self-test
+"C:/tools/godot/Godot_v4.7.2-stable_win64_console.exe" --headless --path . --script res://tests/test_p0_02.gd
+```
+- `--to` 는 끝 값 미포함(0~59 = `--from=0 --to=60`). `--metrics=1` 을 빼면 기존과 같은 출력만 나온다(계측 기본 꺼짐).
+- 기존 JSONL 필드(원기록에서 확인): `variant, policy, seed, outcome, turns, battles, relic_ids, relics, cards, fusions, hp_end, …`. 계측을 켜면 행에 `p0_02` 하나가 추가된다.
+
+### 9.2 산출물
+| 무엇 | 위치 |
+|---|---|
+| 회차 원자료 (기존 필드 + `p0_02` 정수 카운터) | `captures/sim_p0_02/raw/<변형>__<정책>__0_60.jsonl` |
+| 턴별 기록 (손패, 제출 계획, 대조 적, 대조 계획) | `captures/sim_p0_02/raw/<변형>__<정책>__0_60.turns.jsonl` |
+| id 목록 (카드 12, 기존 융합 6, 적 정렬 목록, 실험 설정) | `captures/sim_p0_02/raw/<변형>__<정책>__0_60.meta.json` |
+| 지표 (같은 값, 같은 행 순서) | `captures/sim_p0_02/metrics.csv`, `captures/sim_p0_02/metrics.json` (`rows`) |
+| A 회귀 대조 결과 | `captures/sim_p0_02/baseline_check.json` |
+| 기준 원기록 (읽기만 함, 수정 없음) | `captures/sim_v13/A__{simple,greedy,survival}__0_60.jsonl` |
+| 실행 로그 | `captures/sim_p0_02/logs/` |
+| 코드 | `tests/sim_exp.gd`(계측 연결), `tests/sim_metrics_p0_02.gd`(계측 정의), `tests/test_p0_02.gd`, `automation/tools/aggregate_sim_p0_02.py` |
+
+`metrics.csv` 열: `variant, policy, metric, key, kind, numerator, denominator, rate, mean`. 비율(`rate`)은 0~1, 소수 6자리 반올림. **분모가 0이면 JSON 은 `null`, CSV 는 빈칸.** 변형×정책별로 정수 분자·분모를 먼저 합산한 뒤 나눈다(회차별 비율의 평균이 아니다).
+
+### 9.3 지표 정의
+| metric | 분자 | 

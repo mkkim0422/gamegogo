@@ -1,0 +1,1183 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started 프로젝트 초기화 (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | 파일 구조 스캔 중...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | 전역 클래스 이름을 불러오는 중...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | GDExtensions 검증 중...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | 오토로드 스크립트를 만드는 중...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | 플러그인을 초기화 중...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | 파일 스캔 시작 중...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started 전역 클래스를 등록하는 중... (20 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   4% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   9% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  14% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  19% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  23% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  28% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  33% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  38% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  42% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  47% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  52% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  57% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  61% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  66% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  71% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  76% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  80% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  85% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  90% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started 액션 스캔 중... (216 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | bg_act01_cathedral.png[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | dealer_room.png[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | dealer_room_hd.png[39m[0m
+[   1% ] [90m[1m_update_scan_actions[22m | moonlit_citadel.png[39m[0m
+[   1% ] [90m[1m_update_scan_actions[22m | blade.png[39m[0m
+[   2% ] [90m[1m_update_scan_actions[22m | bolt.png[39m[0m
+[   2% ] [90m[1m_update_scan_actions[22m | erosion.png[39m[0m
+[   3% ] [90m[1m_update_scan_actions[22m | fireball.png[39m[0m
+[   3% ] [90m[1m_update_scan_actions[22m | flare.png[39m[0m
+[   4% ] [90m[1m_update_scan_actions[22m | gust.png[39m[0m
+[   4% ] [90m[1m_update_scan_actions[22m | heal.png[39m[0m
+[   5% ] [90m[1m_update_scan_actions[22m | mark.png[39m[0m
+[   5% ] [90m[1m_update_scan_actions[22m | purify.png[39m[0m
+[   5% ] [90m[1m_update_scan_actions[22m | rock.png[39m[0m
+[   6% ] [90m[1m_update_scan_actions[22m | wall.png[39m[0m
+[   6% ] [90m[1m_update_scan_actions[22m | wave.png[39m[0m
+[   7% ] [90m[1m_update_scan_actions[22m | dark_fire.png[39m[0m
+[   7% ] [90m[1m_update_scan_actions[22m | earth_light.png[39m[0m
+[   8% ] [90m[1m_update_scan_actions[22m | fire_fire.png[39m[0m
+[   8% ] [90m[1m_update_scan_actions[22m | fire_wind.png[39m[0m
+[   9% ] [90m[1m_update_scan_actions[22m | water_earth.png[39m[0m
+[   9% ] [90m[1m_update_scan_actions[22m | wind_fire.png[39m[0m
+[  10% ] [90m[1m_update_scan_actions[22m | dealer_portrait.png[39m[0m
+[  10% ] [90m[1m_update_scan_actions[22m | dealer_portrait_panel.png[39m[0m
+[  11% ] [90m[1m_update_scan_actions[22m | player_idle.png[39m[0m
+[  11% ] [90m[1m_update_scan_actions[22m | abyss_wraith.png[39m[0m
+[  11% ] [90m[1m_update_scan_actions[22m | flame_beast.png[39m[0m
+[  12% ] [90m[1m_update_scan_actions[22m | lava_golem.png[39m[0m
+[  12% ] [90m[1m_update_scan_actions[22m | undead_knight.png[39m[0m
+[  13% ] [90m[1m_update_scan_actions[22m | NotoSansKR-Bold.otf[39m[0m
+[  13% ] [90m[1m_update_scan_actions[22m | NotoSansKR-Regular.otf[39m[0m
+[  14% ] [90m[1m_update_scan_actions[22m | NotoSerifKR-Bold.otf[39m[0m
+[  14% ] [90m[1m_update_scan_actions[22m | dark.png[39m[0m
+[  15% ] [90m[1m_update_scan_actions[22m | earth.png[39m[0m
+[  15% ] [90m[1m_update_scan_actions[22m | fire.png[39m[0m
+[  16% ] [90m[1m_update_scan_actions[22m | light.png[39m[0m
+[  16% ] [90m[1m_update_scan_actions[22m | water.png[39m[0m
+[  17% ] [90m[1m_update_scan_actions[22m | wind.png[39m[0m
+[  17% ] [90m[1m_update_scan_actions[22m | aether.png[39m[0m
+[  17% ] [90m[1m_update_scan_actions[22m | arrow.png[39m[0m
+[  18% ] [90m[1m_update_scan_actions[22m | attack.png[39m[0m
+[  18% ] [90m[1m_update_scan_actions[22m | enemy_hp_bar.png[39m[0m
+[  19% ] [90m[1m_update_scan_actions[22m | fusion.png[39m[0m
+[  19% ] [90m[1m_update_scan_actions[22m | gold.png[39m[0m
+[  20% ] [90m[1m_update_scan_actions[22m | guard.png[39m[0m
+[  20% ] [90m[1m_update_scan_actions[22m | guard_bar.png[39m[0m
+[  21% ] [90m[1m_update_scan_actions[22m | hp_bar.png[39m[0m
+[  21% ] [90m[1m_update_scan_actions[22m | redeal.png[39m[0m
+[  22% ] [90m[1m_update_scan_actions[22m | abyss_mirror.png[39m[0m
+[  22% ] [90m[1m_update_scan_actions[22m | aether_crystal.png[39m[0m
+[  23% ] [90m[1m_update_scan_actions[22m | armillary.png[39m[0m
+[  23% ] [90m[1m_update_scan_actions[22m | coral_pendant.png[39m[0m
+[  23% ] [90m[1m_update_scan_actions[22m | ember_shard.png[39m[0m
+[  24% ] [90m[1m_update_scan_actions[22m | fate_compass.png[39m[0m
+[  24% ] [90m[1m_update_scan_actions[22m | fate_ring.png[39m[0m
+[  25% ] [90m[1m_update_scan_actions[22m | frozen_heart.png[39m[0m
+[  25% ] [90m[1m_update_scan_actions[22m | golden_scales.png[39m[0m
+[  26% ] [90m[1m_update_scan_actions[22m | guardian_crest.png[39m[0m
+[  26% ] [90m[1m_update_scan_actions[22m | healing_potion.png[39m[0m
+[  27% ] [90m[1m_update_scan_actions[22m | hourglass.png[39m[0m
+[  27% ] [90m[1m_update_scan_actions[22m | ivory_dice.png[39m[0m
+[  28% ] [90m[1m_update_scan_actions[22m | jade_whistle.png[39m[0m
+[  28% ] [90m[1m_update_scan_actions[22m | lantern.png[39m[0m
+[  29% ] [90m[1m_update_scan_actions[22m | life_chalice.png[39m[0m
+[  29% ] [90m[1m_update_scan_actions[22m | linked_rings.png[39m[0m
+[  29% ] [90m[1m_update_scan_actions[22m | lucky_clover.png[39m[0m
+[  30% ] [90m[1m_update_scan_actions[22m | moon_pendant.png[39m[0m
+[  30% ] [90m[1m_update_scan_actions[22m | phoenix_heart.png[39m[0m
+[  31% ] [90m[1m_update_scan_actions[22m | ritual_dagger.png[39m[0m
+[  31% ] [90m[1m_update_scan_actions[22m | sealed_scroll.png[39m[0m
+[  32% ] [90m[1m_update_scan_actions[22m | shadow_cloak.png[39m[0m
+[  32% ] [90m[1m_update_scan_actions[22m | shadow_shard.png[39m[0m
+[  33% ] [90m[1m_update_scan_actions[22m | spellbook.png[39m[0m
+[  33% ] [90m[1m_update_scan_actions[22m | stone_seal.png[39m[0m
+[  34% ] [90m[1m_update_scan_actions[22m | storm_crown.png[39m[0m
+[  34% ] [90m[1m_update_scan_actions[22m | storm_feather.png[39m[0m
+[  35% ] [90m[1m_update_scan_actions[22m | sun_medallion.png[39m[0m
+[  35% ] [90m[1m_update_scan_actions[22m | thorn_wreath.png[39m[0m
+[  35% ] [90m[1m_update_scan_actions[22m | armor.png[39m[0m
+[  36% ] [90m[1m_update_scan_actions[22m | bind.png[39m[0m
+[  36% ] [90m[1m_update_scan_actions[22m | buff.png[39m[0m
+[  37% ] [90m[1m_update_scan_actions[22m | burn.png[39m[0m
+[  37% ] [90m[1m_update_scan_actions[22m | curse.png[39m[0m
+[  38% ] [90m[1m_update_scan_actions[22m | wet.png[39m[0m
+[  38% ] [90m[1m_update_scan_actions[22m | 00.png[39m[0m
+[  39% ] [90m[1m_update_scan_actions[22m | 01.png[39m[0m
+[  39% ] [90m[1m_update_scan_actions[22m | 02.png[39m[0m
+[  40% ] [90m[1m_update_scan_actions[22m | 03.png[39m[0m
+[  40% ] [90m[1m_update_scan_actions[22m | 04.png[39m[0m
+[  41% ] [90m[1m_update_scan_actions[22m | 05.png[39m[0m
+[  41% ] [90m[1m_update_scan_actions[22m | 06.png[39m[0m
+[  41% ] [90m[1m_update_scan_actions[22m | 07.png[39m[0m
+[  42% ] [90m[1m_update_scan_actions[22m | 08.png[39m[0m
+[  42% ] [90m[1m_update_scan_actions[22m | 09.png[39m[0m
+[  43% ] [90m[1m_update_scan_actions[22m | 10.png[39m[0m
+[  43% ] [90m[1m_update_scan_actions[22m | 11.png[39m[0m
+[  44% ] [90m[1m_update_scan_actions[22m | 00.png[39m[0m
+[  44% ] [90m[1m_update_scan_actions[22m | 01.png[39m[0m
+[  45% ] [90m[1m_update_scan_actions[22m | 02.png[39m[0m
+[  45% ] [90m[1m_update_scan_actions[22m | 03.png[39m[0m
+[  46% ] [90m[1m_update_scan_actions[22m | 04.png[39m[0m
+[  46% ] [90m[1m_update_scan_actions[22m | 05.png[39m[0m
+[  47% ] [90m[1m_update_scan_actions[22m | 06.png[39m[0m
+[  47% ] [90m[1m_update_scan_actions[22m | 07.png[39m[0m
+[  47% ] [90m[1m_update_scan_actions[22m | 08.png[39m[0m
+[  48% ] [90m[1m_update_scan_actions[22m | 09.png[39m[0m
+[  48% ] [90m[1m_update_scan_actions[22m | 10.png[39m[0m
+[  49% ] [90m[1m_update_scan_actions[22m | 11.png[39m[0m
+[  49% ] [90m[1m_update_scan_actions[22m | atlas.png[39m[0m
+[  50% ] [90m[1m_update_scan_actions[22m | rock_wall_temp.png[39m[0m
+[  50% ] [90m[1m_update_scan_actions[22m | 00.png[39m[0m
+[  51% ] [90m[1m_update_scan_actions[22m | 01.png[39m[0m
+[  51% ] [90m[1m_update_scan_actions[22m | 02.png[39m[0m
+[  52% ] [90m[1m_update_scan_actions[22m | 03.png[39m[0m
+[  52% ] [90m[1m_update_scan_actions[22m | 04.png[39m[0m
+[  52% ] [90m[1m_update_scan_actions[22m | 05.png[39m[0m
+[  53% ] [90m[1m_update_scan_actions[22m | 06.png[39m[0m
+[  53% ] [90m[1m_update_scan_actions[22m | 07.png[39m[0m
+[  54% ] [90m[1m_update_scan_actions[22m | 08.png[39m[0m
+[  54% ] [90m[1m_update_scan_actions[22m | 09.png[39m[0m
+[  55% ] [90m[1m_update_scan_actions[22m | 10.png[39m[0m
+[  55% ] [90m[1m_update_scan_actions[22m | 11.png[39m[0m
+[  56% ] [90m[1m_update_scan_actions[22m | 12.png[39m[0m
+[  56% ] [90m[1m_update_scan_actions[22m | 13.png[39m[0m
+[  57% ] [90m[1m_update_scan_actions[22m | 14.png[39m[0m
+[  57% ] [90m[1m_update_scan_actions[22m | 15.png[39m[0m
+[  58% ] [90m[1m_update_scan_actions[22m | battle.svg[39m[0m
+[  58% ] [90m[1m_update_scan_actions[22m | boss.svg[39m[0m
+[  58% ] [90m[1m_update_scan_actions[22m | event.svg[39m[0m
+[  59% ] [90m[1m_update_scan_actions[22m | rest.svg[39m[0m
+[  59% ] [90m[1m_update_scan_actions[22m | shop.svg[39m[0m
+[  60% ] [90m[1m_update_scan_actions[22m | treasure.svg[39m[0m
+[  60% ] [90m[1m_update_scan_actions[22m | defeat_emblem.svg[39m[0m
+[  61% ] [90m[1m_update_scan_actions[22m | reward_emblem.svg[39m[0m
+[  61% ] [90m[1m_update_scan_actions[22m | victory_emblem.svg[39m[0m
+[  62% ] [90m[1m_update_scan_actions[22m | title_crest.svg[39m[0m
+[  62% ] [90m[1m_update_scan_actions[22m | card_back.png[39m[0m
+[  63% ] [90m[1m_update_scan_actions[22m | card_common.png[39m[0m
+[  63% ] [90m[1m_update_scan_actions[22m | card_epic.png[39m[0m
+[  64% ] [90m[1m_update_scan_actions[22m | card_legendary.png[39m[0m
+[  64% ] [90m[1m_update_scan_actions[22m | card_rare.png[39m[0m
+[  64% ] [90m[1m_update_scan_actions[22m | execute_button.png[39m[0m
+[  65% ] [90m[1m_update_scan_actions[22m | fusion_card.png[39m[0m
+[  65% ] [90m[1m_update_scan_actions[22m | info_panel.png[39m[0m
+[  66% ] [90m[1m_update_scan_actions[22m | large_panel.png[39m[0m
+[  66% ] [90m[1m_update_scan_actions[22m | redeal_button.png[39m[0m
+[  67% ] [90m[1m_update_scan_actions[22m | sequence_panel.png[39m[0m
+[  67% ] [90m[1m_update_scan_actions[22m | blade.png[39m[0m
+[  68% ] [90m[1m_update_scan_actions[22m | bolt.png[39m[0m
+[  68% ] [90m[1m_update_scan_actions[22m | dark_fire.png[39m[0m
+[  69% ] [90m[1m_update_scan_actions[22m | earth_light.png[39m[0m
+[  69% ] [90m[1m_update_scan_actions[22m | erosion.png[39m[0m
+[  70% ] [90m[1m_update_scan_actions[22m | fireball.png[39m[0m
+[  70% ] [90m[1m_update_scan_actions[22m | fire_fire.png[39m[0m
+[  70% ] [90m[1m_update_scan_actions[22m | fire_wind.png[39m[0m
+[  71% ] [90m[1m_update_scan_actions[22m | flare.png[39m[0m
+[  71% ] [90m[1m_update_scan_actions[22m | gust.png[39m[0m
+[  72% ] [90m[1m_update_scan_actions[22m | heal.png[39m[0m
+[  72% ] [90m[1m_update_scan_actions[22m | mark.png[39m[0m
+[  73% ] [90m[1m_update_scan_actions[22m | purify.png[39m[0m
+[  73% ] [90m[1m_update_scan_actions[22m | rock.png[39m[0m
+[  74% ] [90m[1m_update_scan_actions[22m | wall.png[39m[0m
+[  74% ] [90m[1m_update_scan_actions[22m | water_earth.png[39m[0m
+[  75% ] [90m[1m_update_scan_actions[22m | wave.png[39m[0m
+[  75% ] [90m[1m_update_scan_actions[22m | wind_fire.png[39m[0m
+[  76% ] [90m[1m_update_scan_actions[22m | battle.ogg[39m[0m
+[  76% ] [90m[1m_update_scan_actions[22m | boss.ogg[39m[0m
+[  76% ] [90m[1m_update_scan_actions[22m | dealer.ogg[39m[0m
+[  77% ] [90m[1m_update_scan_actions[22m | rest.ogg[39m[0m
+[  77% ] [90m[1m_update_scan_actions[22m | title.ogg[39m[0m
+[  78% ] [90m[1m_update_scan_actions[22m | victory.ogg[39m[0m
+[  78% ] [90m[1m_update_scan_actions[22m | blade.wav[39m[0m
+[  79% ] [90m[1m_update_scan_actions[22m | bolt.wav[39m[0m
+[  79% ] [90m[1m_update_scan_actions[22m | card_cancel.wav[39m[0m
+[  80% ] [90m[1m_update_scan_actions[22m | card_deal.wav[39m[0m
+[  80% ] [90m[1m_update_scan_actions[22m | card_fuse.wav[39m[0m
+[  81% ] [90m[1m_update_scan_actions[22m | card_select.wav[39m[0m
+[  81% ] [90m[1m_update_scan_actions[22m | dark_fire.wav[39m[0m
+[  82% ] [90m[1m_update_scan_actions[22m | defeat.wav[39m[0m
+[  82% ] [90m[1m_update_scan_actions[22m | earth_light.wav[39m[0m
+[  82% ] [90m[1m_update_scan_actions[22m | enemy_attack.wav[39m[0m
+[  83% ] [90m[1m_update_scan_actions[22m | enemy_death.wav[39m[0m
+[  83% ] [90m[1m_update_scan_actions[22m | erosion.wav[39m[0m
+[  84% ] [90m[1m_update_scan_actions[22m | fireball.wav[39m[0m
+[  84% ] [90m[1m_update_scan_actions[22m | fire_fire.wav[39m[0m
+[  85% ] [90m[1m_update_scan_actions[22m | fire_wind.wav[39m[0m
+[  85% ] [90m[1m_update_scan_actions[22m | flare.wav[39m[0m
+[  86% ] [90m[1m_update_scan_actions[22m | gold.wav[39m[0m
+[  86% ] [90m[1m_update_scan_actions[22m | guard.wav[39m[0m
+[  87% ] [90m[1m_update_scan_actions[22m | gust.wav[39m[0m
+[  87% ] [90m[1m_update_scan_actions[22m | heal.wav[39m[0m
+[  88% ] [90m[1m_update_scan_actions[22m | impact.wav[39m[0m
+[  88% ] [90m[1m_update_scan_actions[22m | mark.wav[39m[0m
+[  88% ] [90m[1m_update_scan_actions[22m | purify.wav[39m[0m
+[  89% ] [90m[1m_update_scan_actions[22m | redeal.wav[39m[0m
+[  89% ] [90m[1m_update_scan_actions[22m | reward.wav[39m[0m
+[  90% ] [90m[1m_update_scan_actions[22m | rock.wav[39m[0m
+[  90% ] [90m[1m_update_scan_actions[22m | ui_click.wav[39m[0m
+[  91% ] [90m[1m_update_scan_actions[22m | victory.wav[39m[0m
+[  91% ] [90m[1m_update_scan_actions[22m | wall.wav[39m[0m
+[  92% ] [90m[1m_update_scan_actions[22m | warning.wav[39m[0m
+[  92% ] [90m[1m_update_scan_actions[22m | water_earth.wav[39m[0m
+[  93% ] [90m[1m_update_scan_actions[22m | wave.wav[39m[0m
+[  93% ] [90m[1m_update_scan_actions[22m | weakness.wav[39m[0m
+[  94% ] [90m[1m_update_scan_actions[22m | wind_fire.wav[39m[0m
+[  94% ] [90m[1m_update_scan_actions[22m | abyss_wraith.png[39m[0m
+[  94% ] [90m[1m_update_scan_actions[22m | flame_beast.png[39m[0m
+[  95% ] [90m[1m_update_scan_actions[22m | lava_golem.png[39m[0m
+[  95% ] [90m[1m_update_scan_actions[22m | player.png[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | player_cast.png[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | player_defeat.png[39m[0m
+[  97% ] [90m[1m_update_scan_actions[22m | player_guard.png[39m[0m
+[  97% ] [90m[1m_update_scan_actions[22m | player_hit.png[39m[0m
+[  98% ] [90m[1m_update_scan_actions[22m | player_idle.png[39m[0m
+[  98% ] [90m[1m_update_scan_actions[22m | player_victory.png[39m[0m
+[  99% ] [90m[1m_update_scan_actions[22m | undead_knight.png[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started 애셋 (다시) 가져오는 중 (216 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   0% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   0% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   1% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   1% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   2% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   2% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   3% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   3% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   4% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   4% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   5% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   5% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   5% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   6% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   6% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   7% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   7% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   8% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   8% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   9% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   9% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  10% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  10% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  11% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  11% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  11% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  12% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  12% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  13% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  13% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  14% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  14% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  15% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  15% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  16% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  16% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  17% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  17% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  17% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  18% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  18% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  19% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  19% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  20% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  20% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  21% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  21% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  22% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  22% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  23% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  23% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  23% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  24% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  24% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  25% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  25% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  26% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  26% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  27% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  27% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  28% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  28% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  29% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  29% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  29% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  30% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  30% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  31% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  31% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  32% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  32% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  33% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  33% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  34% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  34% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  35% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  35% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  35% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  36% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  36% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  37% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  37% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  38% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  38% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  39% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  39% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  40% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  40% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  41% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  41% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  41% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  42% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  42% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  43% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  43% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  44% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  44% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  45% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  45% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  46% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  46% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  47% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  47% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  47% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  48% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  48% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  49% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  49% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  50% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  50% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  51% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  51% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  52% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  52% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  52% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  53% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  53% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  54% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  54% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  55% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  55% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  56% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  56% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  57% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  57% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  58% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  58% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  58% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  59% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  59% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  60% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  60% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  61% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  61% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  62% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  62% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  63% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  63% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  64% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  64% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  64% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  65% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  65% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  66% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  66% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  67% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  67% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  68% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  68% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  69% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  69% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  70% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  70% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  70% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  71% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  71% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  72% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  72% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  73% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  73% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  74% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  74% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  75% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  75% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  76% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  76% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  76% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  77% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  77% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  78% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  78% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  79% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  79% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  80% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  80% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  81% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  81% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  82% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  82% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  82% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  83% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  83% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  84% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  84% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  85% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  85% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  86% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  86% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  87% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  87% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  88% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  88% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  88% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  89% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  89% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  90% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  90% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  91% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  91% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  92% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  92% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  93% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  93% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  94% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  94% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  94% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  95% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  95% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  96% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  96% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  97% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  97% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  98% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  98% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  99% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   0% ] [90m[1mreimport[22m | 다시 가져오기 전 작업을 수행 중...[39m[0m
+[   0% ] [90m[1mreimport[22m | NotoSansKR-Bold.otf[39m[0m
+[   0% ] [90m[1mreimport[22m | NotoSansKR-Regular.otf[39m[0m
+[   0% ] [90m[1mreimport[22m | NotoSerifKR-Bold.otf[39m[0m
+[   1% ] [90m[1mreimport[22m | NotoSansKR-Bold.otf[39m[0m
+[   1% ] [90m[1mreimport[22m | NotoSansKR-Regular.otf[39m[0m
+[   2% ] [90m[1mreimport[22m | NotoSerifKR-Bold.otf[39m[0m
+[   2% ] [90m[1mreimport[22m | battle.ogg[39m[0m
+[   3% ] [90m[1mreimport[22m | boss.ogg[39m[0m
+[   3% ] [90m[1mreimport[22m | dealer.ogg[39m[0m
+[   4% ] [90m[1mreimport[22m | NotoSansKR-Bold.otf[39m[0m
+[   4% ] [90m[1mreimport[22m | NotoSansKR-Regular.otf[39m[0m
+[   5% ] [90m[1mreimport[22m | NotoSerifKR-Bold.otf[39m[0m
+[   5% ] [90m[1mreimport[22m | battle.ogg[39m[0m
+[   5% ] [90m[1mreimport[22m | boss.ogg[39m[0m
+[   6% ] [90m[1mreimport[22m | dealer.ogg[39m[0m
+[   6% ] [90m[1mreimport[22m | rest.ogg[39m[0m
+[   7% ] [90m[1mreimport[22m | title.ogg[39m[0m
+[   7% ] [90m[1mreimport[22m | victory.ogg[39m[0m
+[   8% ] [90m[1mreimport[22m | 12.png[39m[0m
+[   8% ] [90m[1mreimport[22m | 11.png[39m[0m
+[   9% ] [90m[1mreimport[22m | 10.png[39m[0m
+[   9% ] [90m[1mreimport[22m | 09.png[39m[0m
+[  10% ] [90m[1mreimport[22m | 08.png[39m[0m
+[  10% ] [90m[1mreimport[22m | 07.png[39m[0m
+[  11% ] [90m[1mreimport[22m | 06.png[39m[0m
+[  11% ] [90m[1mreimport[22m | 05.png[39m[0m
+[  11% ] [90m[1mreimport[22m | 13.png[39m[0m
+[  12% ] [90m[1mreimport[22m | 14.png[39m[0m
+[  12% ] [90m[1mreimport[22m | 15.png[39m[0m
+[  13% ] [90m[1mreimport[22m | battle.svg[39m[0m
+[  13% ] [90m[1mreimport[22m | boss.svg[39m[0m
+[  14% ] [90m[1mreimport[22m | event.svg[39m[0m
+[  14% ] [90m[1mreimport[22m | rest.svg[39m[0m
+[  15% ] [90m[1mreimport[22m | shop.svg[39m[0m
+[  15% ] [90m[1mreimport[22m | treasure.svg[39m[0m
+[  16% ] [90m[1mreimport[22m | defeat_emblem.svg[39m[0m
+[  16% ] [90m[1mreimport[22m | reward_emblem.svg[39m[0m
+[  17% ] [90m[1mreimport[22m | 09.png[39m[0m
+[  17% ] [90m[1mreimport[22m | 10.png[39m[0m
+[  17% ] [90m[1mreimport[22m | 11.png[39m[0m
+[  18% ] [90m[1mreimport[22m | 00.png[39m[0m
+[  18% ] [90m[1mreimport[22m | 01.png[39m[0m
+[  19% ] [90m[1mreimport[22m | 02.png[39m[0m
+[  19% ] [90m[1mreimport[22m | 03.png[39m[0m
+[  20% ] [90m[1mreimport[22m | 04.png[39m[0m
+[  20% ] [90m[1mreimport[22m | 05.png[39m[0m
+[  21% ] [90m[1mreimport[22m | 06.png[39m[0m
+[  21% ] [90m[1mreimport[22m | 07.png[39m[0m
+[  22% ] [90m[1mreimport[22m | 08.png[39m[0m
+[  22% ] [90m[1mreimport[22m | 09.png[39m[0m
+[  23% ] [90m[1mreimport[22m | 10.png[39m[0m
+[  23% ] [90m[1mreimport[22m | 11.png[39m[0m
+[  23% ] [90m[1mreimport[22m | atlas.png[39m[0m
+[  24% ] [90m[1mreimport[22m | rock_wall_temp.png[39m[0m
+[  24% ] [90m[1mreimport[22m | 00.png[39m[0m
+[  25% ] [90m[1mreimport[22m | 01.png[39m[0m
+[  25% ] [90m[1mreimport[22m | 02.png[39m[0m
+[  26% ] [90m[1mreimport[22m | 03.png[39m[0m
+[  26% ] [90m[1mreimport[22m | 04.png[39m[0m
+[  27% ] [90m[1mreimport[22m | flare.png[39m[0m
+[  27% ] [90m[1mreimport[22m | gust.png[39m[0m
+[  28% ] [90m[1mreimport[22m | heal.png[39m[0m
+[  28% ] [90m[1mreimport[22m | mark.png[39m[0m
+[  29% ] [90m[1mreimport[22m | purify.png[39m[0m
+[  29% ] [90m[1mreimport[22m | rock.png[39m[0m
+[  29% ] [90m[1mreimport[22m | wall.png[39m[0m
+[  30% ] [90m[1mreimport[22m | water_earth.png[39m[0m
+[  30% ] [90m[1mreimport[22m | wave.png[39m[0m
+[  31% ] [90m[1mreimport[22m | wind_fire.png[39m[0m
+[  31% ] [90m[1mreimport[22m | abyss_wraith.png[39m[0m
+[  32% ] [90m[1mreimport[22m | flame_beast.png[39m[0m
+[  32% ] [90m[1mreimport[22m | lava_golem.png[39m[0m
+[  33% ] [90m[1mreimport[22m | player.png[39m[0m
+[  33% ] [90m[1mreimport[22m | player_cast.png[39m[0m
+[  34% ] [90m[1mreimport[22m | player_defeat.png[39m[0m
+[  34% ] [90m[1mreimport[22m | player_guard.png[39m[0m
+[  35% ] [90m[1mreimport[22m | player_hit.png[39m[0m
+[  35% ] [90m[1mreimport[22m | player_idle.png[39m[0m
+[  35% ] [90m[1mreimport[22m | player_victory.png[39m[0m
+[  36% ] [90m[1mreimport[22m | undead_knight.png[39m[0m
+[  36% ] [90m[1mreimport[22m | victory_emblem.svg[39m[0m
+[  37% ] [90m[1mreimport[22m | title_crest.svg[39m[0m
+[  37% ] [90m[1mreimport[22m | card_back.png[39m[0m
+[  38% ] [90m[1mreimport[22m | card_common.png[39m[0m
+[  38% ] [90m[1mreimport[22m | card_epic.png[39m[0m
+[  39% ] [90m[1mreimport[22m | card_legendary.png[39m[0m
+[  39% ] [90m[1mreimport[22m | card_rare.png[39m[0m
+[  40% ] [90m[1mreimport[22m | execute_button.png[39m[0m
+[  40% ] [90m[1mreimport[22m | fusion_card.png[39m[0m
+[  41% ] [90m[1mreimport[22m | info_panel.png[39m[0m
+[  41% ] [90m[1mreimport[22m | large_panel.png[39m[0m
+[  41% ] [90m[1mreimport[22m | redeal_button.png[39m[0m
+[  42% ] [90m[1mreimport[22m | sequence_panel.png[39m[0m
+[  42% ] [90m[1mreimport[22m | blade.png[39m[0m
+[  43% ] [90m[1mreimport[22m | bolt.png[39m[0m
+[  43% ] [90m[1mreimport[22m | dark_fire.png[39m[0m
+[  44% ] [90m[1mreimport[22m | earth_light.png[39m[0m
+[  44% ] [90m[1mreimport[22m | erosion.png[39m[0m
+[  45% ] [90m[1mreimport[22m | fireball.png[39m[0m
+[  45% ] [90m[1mreimport[22m | fire_fire.png[39m[0m
+[  46% ] [90m[1mreimport[22m | fire_wind.png[39m[0m
+[  46% ] [90m[1mreimport[22m | dealer_portrait_panel.png[39m[0m
+[  47% ] [90m[1mreimport[22m | player_idle.png[39m[0m
+[  47% ] [90m[1mreimport[22m | abyss_wraith.png[39m[0m
+[  47% ] [90m[1mreimport[22m | flame_beast.png[39m[0m
+[  48% ] [90m[1mreimport[22m | lava_golem.png[39m[0m
+[  48% ] [90m[1mreimport[22m | undead_knight.png[39m[0m
+[  49% ] [90m[1mreimport[22m | dark.png[39m[0m
+[  49% ] [90m[1mreimport[22m | earth.png[39m[0m
+[  50% ] [90m[1mreimport[22m | fire.png[39m[0m
+[  50% ] [90m[1mreimport[22m | light.png[39m[0m
+[  51% ] [90m[1mreimport[22m | water.png[39m[0m
+[  51% ] [90m[1mreimport[22m | wind.png[39m[0m
+[  52% ] [90m[1mreimport[22m | aether.png[39m[0m
+[  52% ] [90m[1mreimport[22m | arrow.png[39m[0m
+[  52% ] [90m[1mreimport[22m | attack.png[39m[0m
+[  53% ] [90m[1mreimport[22m | enemy_hp_bar.png[39m[0m
+[  53% ] [90m[1mreimport[22m | fusion.png[39m[0m
+[  54% ] [90m[1mreimport[22m | gold.png[39m[0m
+[  54% ] [90m[1mreimport[22m | guard.png[39m[0m
+[  55% ] [90m[1mreimport[22m | guard_bar.png[39m[0m
+[  55% ] [90m[1mreimport[22m | hp_bar.png[39m[0m
+[  56% ] [90m[1mreimport[22m | redeal.png[39m[0m
+[  56% ] [90m[1mreimport[22m | bg_act01_cathedral.png[39m[0m
+[  57% ] [90m[1mreimport[22m | dealer_room.png[39m[0m
+[  57% ] [90m[1mreimport[22m | dealer_room_hd.png[39m[0m
+[  58% ] [90m[1mreimport[22m | moonlit_citadel.png[39m[0m
+[  58% ] [90m[1mreimport[22m | blade.png[39m[0m
+[  58% ] [90m[1mreimport[22m | bolt.png[39m[0m
+[  59% ] [90m[1mreimport[22m | erosion.png[39m[0m
+[  59% ] [90m[1mreimport[22m | fireball.png[39m[0m
+[  60% ] [90m[1mreimport[22m | flare.png[39m[0m
+[  60% ] [90m[1mreimport[22m | gust.png[39m[0m
+[  61% ] [90m[1mreimport[22m | heal.png[39m[0m
+[  61% ] [90m[1mreimport[22m | mark.png[39m[0m
+[  62% ] [90m[1mreimport[22m | purify.png[39m[0m
+[  62% ] [90m[1mreimport[22m | rock.png[39m[0m
+[  63% ] [90m[1mreimport[22m | wall.png[39m[0m
+[  63% ] [90m[1mreimport[22m | wave.png[39m[0m
+[  64% ] [90m[1mreimport[22m | dark_fire.png[39m[0m
+[  64% ] [90m[1mreimport[22m | earth_light.png[39m[0m
+[  64% ] [90m[1mreimport[22m | fire_fire.png[39m[0m
+[  65% ] [90m[1mreimport[22m | fire_wind.png[39m[0m
+[  65% ] [90m[1mreimport[22m | water_earth.png[39m[0m
+[  66% ] [90m[1mreimport[22m | wind_fire.png[39m[0m
+[  66% ] [90m[1mreimport[22m | dealer_portrait.png[39m[0m
+[  67% ] [90m[1mreimport[22m | shadow_shard.png[39m[0m
+[  67% ] [90m[1mreimport[22m | spellbook.png[39m[0m
+[  68% ] [90m[1mreimport[22m | stone_seal.png[39m[0m
+[  68% ] [90m[1mreimport[22m | storm_crown.png[39m[0m
+[  69% ] [90m[1mreimport[22m | storm_feather.png[39m[0m
+[  69% ] [90m[1mreimport[22m | sun_medallion.png[39m[0m
+[  70% ] [90m[1mreimport[22m | thorn_wreath.png[39m[0m
+[  70% ] [90m[1mreimport[22m | armor.png[39m[0m
+[  70% ] [90m[1mreimport[22m | bind.png[39m[0m
+[  71% ] [90m[1mreimport[22m | buff.png[39m[0m
+[  71% ] [90m[1mreimport[22m | burn.png[39m[0m
+[  72% ] [90m[1mreimport[22m | curse.png[39m[0m
+[  72% ] [90m[1mreimport[22m | wet.png[39m[0m
+[  73% ] [90m[1mreimport[22m | 00.png[39m[0m
+[  73% ] [90m[1mreimport[22m | 01.png[39m[0m
+[  74% ] [90m[1mreimport[22m | 02.png[39m[0m
+[  74% ] [90m[1mreimport[22m | 03.png[39m[0m
+[  75% ] [90m[1mreimport[22m | 04.png[39m[0m
+[  75% ] [90m[1mreimport[22m | 05.png[39m[0m
+[  76% ] [90m[1mreimport[22m | 06.png[39m[0m
+[  76% ] [90m[1mreimport[22m | 07.png[39m[0m
+[  76% ] [90m[1mreimport[22m | 08.png[39m[0m
+[  77% ] [90m[1mreimport[22m | abyss_mirror.png[39m[0m
+[  77% ] [90m[1mreimport[22m | aether_crystal.png[39m[0m
+[  78% ] [90m[1mreimport[22m | armillary.png[39m[0m
+[  78% ] [90m[1mreimport[22m | coral_pendant.png[39m[0m
+[  79% ] [90m[1mreimport[22m | ember_shard.png[39m[0m
+[  79% ] [90m[1mreimport[22m | fate_compass.png[39m[0m
+[  80% ] [90m[1mreimport[22m | fate_ring.png[39m[0m
+[  80% ] [90m[1mreimport[22m | frozen_heart.png[39m[0m
+[  81% ] [90m[1mreimport[22m | golden_scales.png[39m[0m
+[  81% ] [90m[1mreimport[22m | guardian_crest.png[39m[0m
+[  82% ] [90m[1mreimport[22m | healing_potion.png[39m[0m
+[  82% ] [90m[1mreimport[22m | shadow_cloak.png[39m[0m
+[  82% ] [90m[1mreimport[22m | sealed_scroll.png[39m[0m
+[  83% ] [90m[1mreimport[22m | ritual_dagger.png[39m[0m
+[  83% ] [90m[1mreimport[22m | NotoSansKR-Bold.otf[39m[0m
+[  84% ] [90m[1mreimport[22m | NotoSansKR-Regular.otf[39m[0m
+[  84% ] [90m[1mreimport[22m | NotoSerifKR-Bold.otf[39m[0m
+[  85% ] [90m[1mreimport[22m | battle.ogg[39m[0m
+[  85% ] [90m[1mreimport[22m | boss.ogg[39m[0m
+[  86% ] [90m[1mreimport[22m | dealer.ogg[39m[0m
+[  86% ] [90m[1mreimport[22m | rest.ogg[39m[0m
+[  87% ] [90m[1mreimport[22m | title.ogg[39m[0m
+[  87% ] [90m[1mreimport[22m | victory.ogg[39m[0m
+[  88% ] [90m[1mreimport[22m | 12.png[39m[0m
+[  88% ] [90m[1mreimport[22m | 11.png[39m[0m
+[  88% ] [90m[1mreimport[22m | 10.png[39m[0m
+[  89% ] [90m[1mreimport[22m | 09.png[39m[0m
+[  89% ] [90m[1mreimport[22m | 08.png[39m[0m
+[  90% ] [90m[1mreimport[22m | 07.png[39m[0m
+[  90% ] [90m[1mreimport[22m | 06.png[39m[0m
+[  91% ] [90m[1mreimport[22m | 05.png[39m[0m
+[  91% ] [90m[1mreimport[22m | 13.png[39m[0m
+[  92% ] [90m[1mreimport[22m | 14.png[39m[0m
+[  92% ] [90m[1mreimport[22m | 15.png[39m[0m
+[  93% ] [90m[1mreimport[22m | battle.svg[39m[0m
+[  93% ] [90m[1mreimport[22m | boss.svg[39m[0m
+[  94% ] [90m[1mreimport[22m | event.svg[39m[0m
+[  94% ] [90m[1mreimport[22m | rest.svg[39m[0m
+[  94% ] [90m[1mreimport[22m | shop.svg[39m[0m
+[  95% ] [90m[1mreimport[22m | treasure.svg[39m[0m
+[  95% ] [90m[1mreimport[22m | defeat_emblem.svg[39m[0m
+[  96% ] [90m[1mreimport[22m | reward_emblem.svg[39m[0m
+[  96% ] [90m[1mreimport[22m | 09.png[39m[0m
+[  97% ] [90m[1mreimport[22m | 10.png[39m[0m
+[  97% ] [90m[1mreimport[22m | 11.png[39m[0m
+[  98% ] [90m[1mreimport[22m | 00.png[39m[0m
+[  98% ] [90m[1mreimport[22m | 01.png[39m[0m
+[  99% ] [90m[1mreimport[22m | 02.png[39m[0m
+[  99% ] [90m[1mreimport[22m | 애셋 가져오기 마무리 중...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started 애셋 (다시) 가져오는 중 (216 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | 다시 가져오기 후 작업을 수행 중...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1msavepack[22m | Started 패킹 중 (102 steps)[39m[0m
+[   1% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/bg_act01_cathedral.png-776ad9b44f601537c33553f74b970160.ctex[39m[0m
+[   1% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/backgrounds/battle/bg_act01_cathedral.png.import[39m[0m
+[   1% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/dealer_room.png-c8333718b049881ebd56e9bad64fc071.ctex[39m[0m
+[   1% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/backgrounds/shop/dealer_room.png.import[39m[0m
+[   1% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/dealer_room_hd.png-5c24d32b547da432df20bf9fe8e93128.ctex[39m[0m
+[   1% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/backgrounds/shop/dealer_room_hd.png.import[39m[0m
+[   2% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/moonlit_citadel.png-1365b32dcbe1fd364483319f49e3f400.ctex[39m[0m
+[   2% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/backgrounds/title/moonlit_citadel.png.import[39m[0m
+[   2% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/blade.png-e2cf3fae1ca0570531f65e549af79289.ctex[39m[0m
+[   2% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/cards/art/blade.png.import[39m[0m
+[   3% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/bolt.png-860a1c9cd3d08bdaf08f1be21350f041.ctex[39m[0m
+[   3% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/cards/art/bolt.png.import[39m[0m
+[   3% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/erosion.png-0a8c18a90aaaaf110e35451b655d2350.ctex[39m[0m
+[   3% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/cards/art/erosion.png.import[39m[0m
+[   3% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/fireball.png-745c6f463a14f1602c7223200ebcf569.ctex[39m[0m
+[   3% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/cards/art/fireball.png.import[39m[0m
+[   4% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/flare.png-10b2a82ed32163bfcae0e7757e967032.ctex[39m[0m
+[   4% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/cards/art/flare.png.import[39m[0m
+[   4% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/gust.png-a20c2c029a9ee9b8ce2fd2ef214d2937.ctex[39m[0m
+[   4% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/cards/art/gust.png.import[39m[0m
+[   5% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/heal.png-6ff263da4f19191283b38266c452145f.ctex[39m[0m
+[   5% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/cards/art/heal.png.import[39m[0m
+[   5% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/mark.png-1e8d9b163040897ae26e5e0af3ab4397.ctex[39m[0m
+[   5% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/cards/art/mark.png.import[39m[0m
+[   5% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/purify.png-504ad862e3a7059f2456a91904e24c73.ctex[39m[0m
+[   5% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/cards/art/purify.png.import[39m[0m
+[   6% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/rock.png-70c46f54e7603f848f3e129e66b48ccf.ctex[39m[0m
+[   6% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/cards/art/rock.png.import[39m[0m
+[   6% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/wall.png-f24a70b18b6b166aaa66f857cba4f64b.ctex[39m[0m
+[   6% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/cards/art/wall.png.import[39m[0m
+[   7% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/wave.png-0ae02f393febff16dd59122cd0eb7d33.ctex[39m[0m
+[   7% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/cards/art/wave.png.import[39m[0m
+[   7% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/dark_fire.png-d9139151adce321fa9a7c402272fb845.ctex[39m[0m
+[   7% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/cards/fusion/dark_fire.png.import[39m[0m
+[   7% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/earth_light.png-e4286250a4e2791ac1e819e6f1e8428b.ctex[39m[0m
+[   7% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/cards/fusion/earth_light.png.import[39m[0m
+[   8% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/fire_fire.png-f2400065d72bc5071bf7fd3a06aea97c.ctex[39m[0m
+[   8% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/cards/fusion/fire_fire.png.import[39m[0m
+[   8% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/fire_wind.png-8fa89ac2d28014d16958292eace7be55.ctex[39m[0m
+[   8% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/cards/fusion/fire_wind.png.import[39m[0m
+[   9% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/water_earth.png-9668ecf556b2d76e8b3612254aa7993f.ctex[39m[0m
+[   9% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/cards/fusion/water_earth.png.import[39m[0m
+[   9% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/wind_fire.png-fe4992a6e2ed80637784df659d2e2082.ctex[39m[0m
+[   9% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/cards/fusion/wind_fire.png.import[39m[0m
+[   9% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/dealer_portrait.png-b84ff2f507959aa811226dfa470bb45f.ctex[39m[0m
+[   9% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/characters/dealer/dealer_portrait.png.import[39m[0m
+[  10% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/dealer_portrait_panel.png-3967a6d95eb258bec00fba0259ccff25.ctex[39m[0m
+[  10% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/characters/dealer/dealer_portrait_panel.png.import[39m[0m
+[  10% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/player_idle.png-8ddc68f3cb8c7c0c802d339585c3ddb4.ctex[39m[0m
+[  10% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/characters/player/player_idle.png.import[39m[0m
+[  11% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/abyss_wraith.png-a7069ef6805e94be21d2babb299b2652.ctex[39m[0m
+[  11% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/enemies/abyss_wraith.png.import[39m[0m
+[  11% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/flame_beast.png-41aaf4c0ba69a6bc56b4157c3fc80050.ctex[39m[0m
+[  11% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/enemies/flame_beast.png.import[39m[0m
+[  11% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/lava_golem.png-3bb4071760f18f310b9d0eaa5b8ba72a.ctex[39m[0m
+[  11% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/enemies/lava_golem.png.import[39m[0m
+[  12% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/undead_knight.png-8dbdf13627123c8855758c715b072de5.ctex[39m[0m
+[  12% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/enemies/undead_knight.png.import[39m[0m
+[  12% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/NotoSansKR-Bold.otf-9b3f922514af37ed13b59ff598b396af.fontdata[39m[0m
+[  12% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/fonts/NotoSansKR-Bold.otf.import[39m[0m
+[  13% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/NotoSansKR-Regular.otf-4ae8f7324dc2aeada04fca31f5caeaa7.fontdata[39m[0m
+[  13% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/fonts/NotoSansKR-Regular.otf.import[39m[0m
+[  13% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/NotoSerifKR-Bold.otf-21990f8736afce1e7d7697ba8dc3852f.fontdata[39m[0m
+[  13% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/fonts/NotoSerifKR-Bold.otf.import[39m[0m
+[  13% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/dark.png-602055072e45133d6c604d2dd20b0843.ctex[39m[0m
+[  13% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/elements/dark.png.import[39m[0m
+[  14% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/earth.png-bd3e1994bef36e2819b3bd39be9c81ff.ctex[39m[0m
+[  14% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/elements/earth.png.import[39m[0m
+[  14% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/fire.png-b85b791dda13c2154086444c7b8df22c.ctex[39m[0m
+[  14% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/elements/fire.png.import[39m[0m
+[  15% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/light.png-88a549063cf7419567dbb463e1983dce.ctex[39m[0m
+[  15% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/elements/light.png.import[39m[0m
+[  15% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/water.png-3a3ad19eee5307923ba8ec60233c9102.ctex[39m[0m
+[  15% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/elements/water.png.import[39m[0m
+[  15% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/wind.png-2de47a33f3cd61df899fc5e2706cbe2e.ctex[39m[0m
+[  15% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/elements/wind.png.import[39m[0m
+[  16% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/aether.png-49d9d7f99df4f2cf3cc611fb2f6dcc8c.ctex[39m[0m
+[  16% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/interface/aether.png.import[39m[0m
+[  16% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/arrow.png-f28d7902f375f705e5a3a72aa07ec781.ctex[39m[0m
+[  16% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/interface/arrow.png.import[39m[0m
+[  17% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/attack.png-ce1deb16313bf41e25886b72a3f3d9b3.ctex[39m[0m
+[  17% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/interface/attack.png.import[39m[0m
+[  17% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/enemy_hp_bar.png-09324723beacdcec16d043e901dd0062.ctex[39m[0m
+[  17% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/interface/enemy_hp_bar.png.import[39m[0m
+[  17% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/fusion.png-c8b93e1309ee6d15f1424b9f9306837f.ctex[39m[0m
+[  17% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/interface/fusion.png.import[39m[0m
+[  18% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/gold.png-fbae6f77e045df0e206ec3e564b1738e.ctex[39m[0m
+[  18% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/interface/gold.png.import[39m[0m
+[  18% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/guard.png-7eaa670cdcac30a2b6dab2b97e9d29f6.ctex[39m[0m
+[  18% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/interface/guard.png.import[39m[0m
+[  19% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/guard_bar.png-163ab1cad6f0ce5d5c233b719bf44d6c.ctex[39m[0m
+[  19% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/interface/guard_bar.png.import[39m[0m
+[  19% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/hp_bar.png-04fb638faefd8c7ac90ac30b2a81d618.ctex[39m[0m
+[  19% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/interface/hp_bar.png.import[39m[0m
+[  19% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/redeal.png-f6ccca931676a4e2bf02e69e36d27ad5.ctex[39m[0m
+[  19% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/interface/redeal.png.import[39m[0m
+[  20% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/abyss_mirror.png-93a32d363a2519bf3ec16a52043fcda4.ctex[39m[0m
+[  20% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/abyss_mirror.png.import[39m[0m
+[  20% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/aether_crystal.png-ac9bf096558fc05a13212fb54a72e045.ctex[39m[0m
+[  20% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/aether_crystal.png.import[39m[0m
+[  21% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/armillary.png-f63c7e9ba901e306301074b5dd489c0f.ctex[39m[0m
+[  21% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/armillary.png.import[39m[0m
+[  21% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/coral_pendant.png-acdbc826257113025f24adeb0dbb88f4.ctex[39m[0m
+[  21% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/coral_pendant.png.import[39m[0m
+[  21% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/ember_shard.png-b86ac47ed44cad30b42c920fd7023102.ctex[39m[0m
+[  21% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/ember_shard.png.import[39m[0m
+[  22% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/fate_compass.png-4f09f948b53fb07ddc3aa39e439a299b.ctex[39m[0m
+[  22% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/fate_compass.png.import[39m[0m
+[  22% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/fate_ring.png-c6f89113f09dbbb6cfa88f0667d878e8.ctex[39m[0m
+[  22% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/fate_ring.png.import[39m[0m
+[  23% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/frozen_heart.png-2b5072298e8729ec326e6907408206b7.ctex[39m[0m
+[  23% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/frozen_heart.png.import[39m[0m
+[  23% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/golden_scales.png-111cc3c81d0fe412f32ebc21e6b31c87.ctex[39m[0m
+[  23% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/golden_scales.png.import[39m[0m
+[  23% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/guardian_crest.png-efb5bf50208bb5d60014cef9daf4092f.ctex[39m[0m
+[  23% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/guardian_crest.png.import[39m[0m
+[  24% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/healing_potion.png-6d13dc4723c4832ac77e359b28d50e39.ctex[39m[0m
+[  24% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/healing_potion.png.import[39m[0m
+[  24% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/hourglass.png-8a03341b724996ae03a35a3f21fad11c.ctex[39m[0m
+[  24% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/hourglass.png.import[39m[0m
+[  25% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/ivory_dice.png-570529152f9f9d8c5f4d83baa1cc417e.ctex[39m[0m
+[  25% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/ivory_dice.png.import[39m[0m
+[  25% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/jade_whistle.png-c1439fcc38a575aea6751de07846a1e8.ctex[39m[0m
+[  25% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/jade_whistle.png.import[39m[0m
+[  25% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/lantern.png-fe3b5f4bfdb44157490420ce6d52ad0f.ctex[39m[0m
+[  25% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/lantern.png.import[39m[0m
+[  26% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/life_chalice.png-24717a6f837d3115d180cda769765cb8.ctex[39m[0m
+[  26% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/life_chalice.png.import[39m[0m
+[  26% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/linked_rings.png-86ddbd427461dd11512c733c90272c16.ctex[39m[0m
+[  26% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/linked_rings.png.import[39m[0m
+[  27% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/lucky_clover.png-ae6806e04e10e90adb366d76af3c9293.ctex[39m[0m
+[  27% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/lucky_clover.png.import[39m[0m
+[  27% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/moon_pendant.png-213ac550d9b7e7755c26d838f7f0df15.ctex[39m[0m
+[  27% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/moon_pendant.png.import[39m[0m
+[  27% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/phoenix_heart.png-dd7faf94df3ef19cbe7cd298e93c923d.ctex[39m[0m
+[  27% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/phoenix_heart.png.import[39m[0m
+[  28% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/ritual_dagger.png-89ef4a2ea30b177e0aa3d1edfb63e877.ctex[39m[0m
+[  28% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/ritual_dagger.png.import[39m[0m
+[  28% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/sealed_scroll.png-a274dca7ebde0c0ae5a642344410523d.ctex[39m[0m
+[  28% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/sealed_scroll.png.import[39m[0m
+[  29% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/shadow_cloak.png-3f6e558bbcbf385cf5a1be5453fda1d4.ctex[39m[0m
+[  29% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/shadow_cloak.png.import[39m[0m
+[  29% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/shadow_shard.png-18eca64f8db4107928e54061139dd083.ctex[39m[0m
+[  29% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/shadow_shard.png.import[39m[0m
+[  29% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/spellbook.png-84ad7e3da4cfcdab1e79b23c386cae28.ctex[39m[0m
+[  29% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/spellbook.png.import[39m[0m
+[  30% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/stone_seal.png-ee648fe11666f5241be351cd67aa735a.ctex[39m[0m
+[  30% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/stone_seal.png.import[39m[0m
+[  30% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/storm_crown.png-25d47216b9a6f83348ae071b6e02ee25.ctex[39m[0m
+[  30% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/storm_crown.png.import[39m[0m
+[  31% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/storm_feather.png-59882457dd449f96948fd19a1b874fe0.ctex[39m[0m
+[  31% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/storm_feather.png.import[39m[0m
+[  31% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/sun_medallion.png-dce5bbed361e91bbae1828faa16d3956.ctex[39m[0m
+[  31% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/sun_medallion.png.import[39m[0m
+[  31% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/thorn_wreath.png-8774f5c97836a1439a923b5cc86f896a.ctex[39m[0m
+[  31% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/relics/thorn_wreath.png.import[39m[0m
+[  32% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/armor.png-cac1431c9688ae4312352bd3303d6517.ctex[39m[0m
+[  32% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/status/armor.png.import[39m[0m
+[  32% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/bind.png-5496f697035dad5bd4a30f237a85a2b2.ctex[39m[0m
+[  32% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/status/bind.png.import[39m[0m
+[  33% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/buff.png-3bb9a8be3777c97e6525d9b5a4609c44.ctex[39m[0m
+[  33% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/status/buff.png.import[39m[0m
+[  33% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/burn.png-0b955970a85ae2261a544bc573ec8d6b.ctex[39m[0m
+[  33% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/status/burn.png.import[39m[0m
+[  33% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/curse.png-34396a9995c1353a24b7a4f565860e3b.ctex[39m[0m
+[  33% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/status/curse.png.import[39m[0m
+[  33% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/wet.png-925606186104288532cafc0e2b6231a2.ctex[39m[0m
+[  33% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/icons/status/wet.png.import[39m[0m
+[  33% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/00.png-615ce700612fd220fb5b435e449b52dd.ctex[39m[0m
+[  33% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/fx/blade/00.png.import[39m[0m
+[  34% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/01.png-c620805be6ad98e13e73a6c9a82d50d4.ctex[39m[0m
+[  34% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/fx/blade/01.png.import[39m[0m
+[  34% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/02.png-3b5aa424cdaf89873b1d813ad0fa968e.ctex[39m[0m
+[  34% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/fx/blade/02.png.import[39m[0m
+[  34% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/03.png-f035aa78dd56720df4c1ac5d26e7f6d1.ctex[39m[0m
+[  34% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/fx/blade/03.png.import[39m[0m
+[  35% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/04.png-4cff2aed5017afa800a45536370d5b1e.ctex[39m[0m
+[  35% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/fx/blade/04.png.import[39m[0m
+[  35% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/05.png-a1058cb873600335d97e02b28223fd9e.ctex[39m[0m
+[  35% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/fx/blade/05.png.import[39m[0m
+[  36% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/06.png-f9344d80d54269bbf627a1f1628e0afd.ctex[39m[0m
+[  36% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/fx/blade/06.png.import[39m[0m
+[  36% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/07.png-c25ae34fae7f10111a30c9a7571c07c6.ctex[39m[0m
+[  36% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/fx/blade/07.png.import[39m[0m
+[  36% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/08.png-012ebdc27c338d3542ccb951b7cfd6f6.ctex[39m[0m
+[  36% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/fx/blade/08.png.import[39m[0m
+[  37% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/09.png-2d730a47809a24a52d5880c3aaf9f1bb.ctex[39m[0m
+[  37% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/fx/blade/09.png.import[39m[0m
+[  37% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/10.png-3859c85338768f8a26866c2d09c55944.ctex[39m[0m
+[  37% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/fx/blade/10.png.import[39m[0m
+[  38% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/11.png-5997aafaa8509ab7a0209442048b2924.ctex[39m[0m
+[  38% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/fx/blade/11.png.import[39m[0m
+[  38% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/fx/blade/profile.json[39m[0m
+[  38% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/00.png-2de9017d80d79447b6ad95af3525a13e.ctex[39m[0m
+[  38% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/fx/fireball/00.png.import[39m[0m
+[  39% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/01.png-9fb02216b155ce6ca714f87ab764a406.ctex[39m[0m
+[  39% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/fx/fireball/01.png.import[39m[0m
+[  39% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/02.png-0d1a350c7fd8781fa273609ef9f88982.ctex[39m[0m
+[  39% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/fx/fireball/02.png.import[39m[0m
+[  40% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/03.png-eef364e466faf18f0c8cbf0bb82a834f.ctex[39m[0m
+[  40% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/fx/fireball/03.png.import[39m[0m
+[  40% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/04.png-860ad5ed412a61c6022116e353f5a5d7.ctex[39m[0m
+[  40% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/fx/fireball/04.png.import[39m[0m
+[  40% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/05.png-9089acc1aa303299e54584fcade211c9.ctex[39m[0m
+[  40% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/fx/fireball/05.png.import[39m[0m
+[  41% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/06.png-b5394c905f418f3697c4c1d4e902bea6.ctex[39m[0m
+[  41% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/fx/fireball/06.png.import[39m[0m
+[  41% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/07.png-b2a21a0975953d89a5aa2a70566e135e.ctex[39m[0m
+[  41% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/fx/fireball/07.png.import[39m[0m
+[  42% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/08.png-da1058298d476b820ddcae64f487d441.ctex[39m[0m
+[  42% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/fx/fireball/08.png.import[39m[0m
+[  42% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/09.png-ab7296fbf21da76adf3f7d3a62ac41e7.ctex[39m[0m
+[  42% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/fx/fireball/09.png.import[39m[0m
+[  42% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/10.png-5ce66b8693dd047c5f17a6abcfb0490f.ctex[39m[0m
+[  42% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/fx/fireball/10.png.import[39m[0m
+[  43% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/11.png-fa8e607df63b0873b77383dcb329c553.ctex[39m[0m
+[  43% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/fx/fireball/11.png.import[39m[0m
+[  43% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/atlas.png-4403647ddf37b48e562c4d8037d1f832.ctex[39m[0m
+[  43% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/fx/fireball/atlas.png.import[39m[0m
+[  44% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/fx/fireball/profile.json[39m[0m
+[  44% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/rock_wall_temp.png-606ca637ea0a3b5746d9cf0e424ac94c.ctex[39m[0m
+[  44% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/fx/wall/rock_wall_temp.png.import[39m[0m
+[  44% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/00.png-71e8a1d084cd93355024f88952e3b052.ctex[39m[0m
+[  44% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/motion_v13_candidates/lava_golem/attack/00.png.import[39m[0m
+[  45% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/01.png-ece6ff0b669e51616b68cf0e4e9f1c69.ctex[39m[0m
+[  45% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/motion_v13_candidates/lava_golem/attack/01.png.import[39m[0m
+[  45% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/02.png-b1734609717f045c8420bd2eb5059cb2.ctex[39m[0m
+[  45% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/motion_v13_candidates/lava_golem/attack/02.png.import[39m[0m
+[  46% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/03.png-768acf70bef2f247f3675741949e8bae.ctex[39m[0m
+[  46% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/motion_v13_candidates/lava_golem/attack/03.png.import[39m[0m
+[  46% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/04.png-98dbebf93c8964a8270073548841b7cf.ctex[39m[0m
+[  46% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/motion_v13_candidates/lava_golem/attack/04.png.import[39m[0m
+[  46% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/05.png-263d77bee79905b16a81693f16983bdb.ctex[39m[0m
+[  46% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/motion_v13_candidates/lava_golem/attack/05.png.import[39m[0m
+[  47% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/06.png-c97c44bcf7537a87cbc10a2b858b8382.ctex[39m[0m
+[  47% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/motion_v13_candidates/lava_golem/attack/06.png.import[39m[0m
+[  47% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/07.png-ba16aad2de5b1783a575a5ca17bdd39e.ctex[39m[0m
+[  47% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/motion_v13_candidates/lava_golem/attack/07.png.import[39m[0m
+[  48% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/08.png-00f41055c242492bed18e3ad6136f5a3.ctex[39m[0m
+[  48% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/motion_v13_candidates/lava_golem/attack/08.png.import[39m[0m
+[  48% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/09.png-f563265cd5bc6bdb09295d4a34545ba9.ctex[39m[0m
+[  48% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/motion_v13_candidates/lava_golem/attack/09.png.import[39m[0m
+[  48% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/10.png-659eecec4a624b1780784d6dcfa2c988.ctex[39m[0m
+[  48% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/motion_v13_candidates/lava_golem/attack/10.png.import[39m[0m
+[  49% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/11.png-ddff17a7dfbcd65871162a1aaf431423.ctex[39m[0m
+[  49% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/motion_v13_candidates/lava_golem/attack/11.png.import[39m[0m
+[  49% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/12.png-f42997bf4da5288faa590ade9f239dc2.ctex[39m[0m
+[  49% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/motion_v13_candidates/lava_golem/attack/12.png.import[39m[0m
+[  50% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/13.png-a59bf0b5ae85ee602d2149d89d1de68d.ctex[39m[0m
+[  50% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/motion_v13_candidates/lava_golem/attack/13.png.import[39m[0m
+[  50% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/14.png-b396635c82433a7efaa14277917ad838.ctex[39m[0m
+[  50% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/motion_v13_candidates/lava_golem/attack/14.png.import[39m[0m
+[  50% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/15.png-5d1dca260b61fda9d926ff498826b569.ctex[39m[0m
+[  50% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/motion_v13_candidates/lava_golem/attack/15.png.import[39m[0m
+[  51% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/trial/presentation_golem_trial.json[39m[0m
+[  51% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/renewal/presentation.json[39m[0m
+[  52% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/battle.svg-921f06c3b3f2abfe533e3ef2c072c1af.ctex[39m[0m
+[  52% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/ui/map/battle.svg.import[39m[0m
+[  52% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/boss.svg-43ab9bb9900a5c711eb007cc54ed642c.ctex[39m[0m
+[  52% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/ui/map/boss.svg.import[39m[0m
+[  52% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/event.svg-750b9ee84a769b08cb9ab88fe4afa553.ctex[39m[0m
+[  52% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/ui/map/event.svg.import[39m[0m
+[  53% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/rest.svg-bb3e2d4c03bc2e6e234856a001de45f6.ctex[39m[0m
+[  53% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/ui/map/rest.svg.import[39m[0m
+[  53% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/shop.svg-c91571bc811b58bef70124e961ade2c3.ctex[39m[0m
+[  53% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/ui/map/shop.svg.import[39m[0m
+[  54% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/treasure.svg-e9e80a70539ddc632bc52b29fce74bd5.ctex[39m[0m
+[  54% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/ui/map/treasure.svg.import[39m[0m
+[  54% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/defeat_emblem.svg-d7ac7b90f932c4e72b2285d8bfe5dc7c.ctex[39m[0m
+[  54% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/ui/results/defeat_emblem.svg.import[39m[0m
+[  54% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/reward_emblem.svg-9204e2c258de3f1779923f83db1edea1.ctex[39m[0m
+[  54% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/ui/results/reward_emblem.svg.import[39m[0m
+[  55% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/victory_emblem.svg-c91f9bb2c4876080bc8f021e7128bf1e.ctex[39m[0m
+[  55% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/ui/results/victory_emblem.svg.import[39m[0m
+[  55% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/title_crest.svg-50fb3d36dea0ed7746979ec7c599b545.ctex[39m[0m
+[  55% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/ui/title/title_crest.svg.import[39m[0m
+[  56% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/card_back.png-5769a8d124501fa67596d885a0edc059.ctex[39m[0m
+[  56% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/ui/card_back.png.import[39m[0m
+[  56% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/card_common.png-caa2ebae58c9ecd278d84a39fafb70ef.ctex[39m[0m
+[  56% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/ui/card_common.png.import[39m[0m
+[  56% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/card_epic.png-8af0481b3ff39d105217e93a278a53da.ctex[39m[0m
+[  56% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/ui/card_epic.png.import[39m[0m
+[  57% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/card_legendary.png-23cfb87e5759d6a6b0ab85860d22aba6.ctex[39m[0m
+[  57% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/ui/card_legendary.png.import[39m[0m
+[  57% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/card_rare.png-b3e7787e18c00e91d0f8d4dd42cdac66.ctex[39m[0m
+[  57% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/ui/card_rare.png.import[39m[0m
+[  58% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/execute_button.png-99d22f76ae3e3e0ce0d294674c521bcb.ctex[39m[0m
+[  58% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/ui/execute_button.png.import[39m[0m
+[  58% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/fusion_card.png-e350791c1b9a95fdf32265b14cee9375.ctex[39m[0m
+[  58% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/ui/fusion_card.png.import[39m[0m
+[  58% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/info_panel.png-378305e2b2fc14622e23fb604357acaa.ctex[39m[0m
+[  58% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/ui/info_panel.png.import[39m[0m
+[  59% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/large_panel.png-8ac586420a03212aa6f24d9f76538543.ctex[39m[0m
+[  59% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/ui/large_panel.png.import[39m[0m
+[  59% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/redeal_button.png-97748c47f8ed198dbd506ac1d97443f6.ctex[39m[0m
+[  59% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/ui/redeal_button.png.import[39m[0m
+[  60% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/sequence_panel.png-4e8d8d5924e5676f5ca653d262e7fe19.ctex[39m[0m
+[  60% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/ui/sequence_panel.png.import[39m[0m
+[  60% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/blade.png-59fc330005370e9d20eb266197445a78.ctex[39m[0m
+[  60% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v09/fx/blade.png.import[39m[0m
+[  60% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/bolt.png-6b2092914f55395ed78eec183f73007a.ctex[39m[0m
+[  60% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v09/fx/bolt.png.import[39m[0m
+[  61% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/dark_fire.png-f10142aedfa87730f45e94488fa2f880.ctex[39m[0m
+[  61% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v09/fx/dark_fire.png.import[39m[0m
+[  61% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/earth_light.png-93f67f05a03e2c31c11e49ba4e4caafc.ctex[39m[0m
+[  61% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v09/fx/earth_light.png.import[39m[0m
+[  62% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/erosion.png-f24d856fb43d04ba4cb6b5b4f3a8b900.ctex[39m[0m
+[  62% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v09/fx/erosion.png.import[39m[0m
+[  62% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/fireball.png-8039d267b32df850de58da5e5a49685e.ctex[39m[0m
+[  62% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v09/fx/fireball.png.import[39m[0m
+[  62% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/fire_fire.png-2694420b02e089563175f07f7043ee49.ctex[39m[0m
+[  62% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v09/fx/fire_fire.png.import[39m[0m
+[  63% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/fire_wind.png-f1f4a0971da0cef0edf97d5836dfb1fd.ctex[39m[0m
+[  63% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v09/fx/fire_wind.png.import[39m[0m
+[  63% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/flare.png-cce5116093e5712fb38c7aec9eefb34a.ctex[39m[0m
+[  63% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v09/fx/flare.png.import[39m[0m
+[  64% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/gust.png-bbfc7ef9fbc2735cba1e157d6024dc95.ctex[39m[0m
+[  64% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v09/fx/gust.png.import[39m[0m
+[  64% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/heal.png-c43faeb4ba4889937bbc2177b38aab45.ctex[39m[0m
+[  64% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v09/fx/heal.png.import[39m[0m
+[  64% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/mark.png-22ce847326468416e0eb7eab2992a9d0.ctex[39m[0m
+[  64% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v09/fx/mark.png.import[39m[0m
+[  65% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/purify.png-ca8dc5bce7592c9fa7647971c338363e.ctex[39m[0m
+[  65% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v09/fx/purify.png.import[39m[0m
+[  65% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/rock.png-3b1a6eba46424f2ce75598d76a5ea471.ctex[39m[0m
+[  65% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v09/fx/rock.png.import[39m[0m
+[  66% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/wall.png-764150c991efba701a21de65878c9e9b.ctex[39m[0m
+[  66% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v09/fx/wall.png.import[39m[0m
+[  66% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/water_earth.png-1f483fd8e27df87acd99d40cea87fa2e.ctex[39m[0m
+[  66% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v09/fx/water_earth.png.import[39m[0m
+[  66% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/wave.png-07c0ceb7c1ba3a92d0c6cb82fb638c1b.ctex[39m[0m
+[  66% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v09/fx/wave.png.import[39m[0m
+[  66% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/wind_fire.png-d378f34478736be3136eb0df40468b37.ctex[39m[0m
+[  66% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v09/fx/wind_fire.png.import[39m[0m
+[  66% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/battle.ogg-cff8710edb431a8aecbe284749624268.oggvorbisstr[39m[0m
+[  66% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/bgm/battle.ogg.import[39m[0m
+[  67% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/boss.ogg-ed76070847753cc0710ffc803dd4a836.oggvorbisstr[39m[0m
+[  67% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/bgm/boss.ogg.import[39m[0m
+[  67% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/dealer.ogg-d1866a385cc784cf87b72da30198a506.oggvorbisstr[39m[0m
+[  67% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/bgm/dealer.ogg.import[39m[0m
+[  67% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/rest.ogg-50c915c3b8fa87334812e09fc647c8c5.oggvorbisstr[39m[0m
+[  67% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/bgm/rest.ogg.import[39m[0m
+[  68% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/title.ogg-91affad9bfc192e58b0f834cda0fb787.oggvorbisstr[39m[0m
+[  68% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/bgm/title.ogg.import[39m[0m
+[  68% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/victory.ogg-4f39a3650410222f2887dbff27043ff0.oggvorbisstr[39m[0m
+[  68% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/bgm/victory.ogg.import[39m[0m
+[  69% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/blade.wav-33952134138b2bfd57fde6d716f9b98c.sample[39m[0m
+[  69% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/blade.wav.import[39m[0m
+[  69% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/bolt.wav-7b93d952bcff3f27640c2d413f5fa5a3.sample[39m[0m
+[  69% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/bolt.wav.import[39m[0m
+[  69% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/card_cancel.wav-61b40db9343a797d7c92dbcbe678d089.sample[39m[0m
+[  69% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/card_cancel.wav.import[39m[0m
+[  70% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/card_deal.wav-78ee07fafc0d455cb3c78794ea75e3f5.sample[39m[0m
+[  70% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/card_deal.wav.import[39m[0m
+[  70% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/card_fuse.wav-e648701e6e40c37b5fe2c0be9b9c5709.sample[39m[0m
+[  70% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/card_fuse.wav.import[39m[0m
+[  71% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/card_select.wav-b23d2b2f111170e790f026cdf59a7cc2.sample[39m[0m
+[  71% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/card_select.wav.import[39m[0m
+[  71% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/dark_fire.wav-4cc59d2dff7b4fcfa6d27c03a042ee7e.sample[39m[0m
+[  71% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/dark_fire.wav.import[39m[0m
+[  71% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/defeat.wav-eab71e6c2fefa8d7990727892ac7f89e.sample[39m[0m
+[  71% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/defeat.wav.import[39m[0m
+[  72% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/earth_light.wav-d9b6a2865e7c2bf7ebef36f404490cb0.sample[39m[0m
+[  72% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/earth_light.wav.import[39m[0m
+[  72% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/enemy_attack.wav-def59c6fd681eac05a7366797db096a0.sample[39m[0m
+[  72% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/enemy_attack.wav.import[39m[0m
+[  73% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/enemy_death.wav-9a3a42c476716001e20b8940a30bac93.sample[39m[0m
+[  73% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/enemy_death.wav.import[39m[0m
+[  73% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/erosion.wav-1608e9464cf85c0689194be793b28927.sample[39m[0m
+[  73% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/erosion.wav.import[39m[0m
+[  73% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/fireball.wav-a35a095f5c827c3db9526b3e4e2145a1.sample[39m[0m
+[  73% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/fireball.wav.import[39m[0m
+[  74% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/fire_fire.wav-10fc23def5dcda0d58d08ac9a3fb49f3.sample[39m[0m
+[  74% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/fire_fire.wav.import[39m[0m
+[  74% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/fire_wind.wav-ff9569876a27036ff9594e3675047b40.sample[39m[0m
+[  74% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/fire_wind.wav.import[39m[0m
+[  75% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/flare.wav-51b7930ef300d3fff9be39bdd3d799ff.sample[39m[0m
+[  75% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/flare.wav.import[39m[0m
+[  75% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/gold.wav-7accae5b0ebcab26e50b1bdb10c9efe1.sample[39m[0m
+[  75% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/gold.wav.import[39m[0m
+[  75% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/guard.wav-d5d6f4e65a21bd65b82fddc1c872b754.sample[39m[0m
+[  75% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/guard.wav.import[39m[0m
+[  76% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/gust.wav-0aacf8182a4fefea5f5e4b19c022f411.sample[39m[0m
+[  76% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/gust.wav.import[39m[0m
+[  76% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/heal.wav-0a9b5c8a30dd48e2f26e7e179a389029.sample[39m[0m
+[  76% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/heal.wav.import[39m[0m
+[  77% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/impact.wav-157776d656def1d498c126a5ce72d36e.sample[39m[0m
+[  77% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/impact.wav.import[39m[0m
+[  77% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/mark.wav-0268892fd3898f0324056ce442a2b848.sample[39m[0m
+[  77% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/mark.wav.import[39m[0m
+[  77% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/purify.wav-c30d2e6aa2e382b00808c4708c0bb367.sample[39m[0m
+[  77% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/purify.wav.import[39m[0m
+[  78% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/redeal.wav-02798a5e11980961d0552599a641b4db.sample[39m[0m
+[  78% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/redeal.wav.import[39m[0m
+[  78% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/reward.wav-bdf8da38f37f717501c3b1671ff66cd2.sample[39m[0m
+[  78% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/reward.wav.import[39m[0m
+[  79% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/rock.wav-f37255cba755f76922c90feb0030a350.sample[39m[0m
+[  79% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/rock.wav.import[39m[0m
+[  79% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/ui_click.wav-a3ff368702e4c38475bc32d45e47b19c.sample[39m[0m
+[  79% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/ui_click.wav.import[39m[0m
+[  79% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/victory.wav-fd9b6603c82f71d79a740c6be6847878.sample[39m[0m
+[  79% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/victory.wav.import[39m[0m
+[  80% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/wall.wav-dff2eac969b45df103a9bc0098d6f233.sample[39m[0m
+[  80% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/wall.wav.import[39m[0m
+[  80% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/warning.wav-0db3abb69413dbbb960c40e2fc257b02.sample[39m[0m
+[  80% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/warning.wav.import[39m[0m
+[  81% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/water_earth.wav-b24a7e6d2b957c3e886faef3b30c49b4.sample[39m[0m
+[  81% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/water_earth.wav.import[39m[0m
+[  81% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/wave.wav-709fa0ce356fbfc5aa384198b6207a50.sample[39m[0m
+[  81% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/wave.wav.import[39m[0m
+[  81% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/weakness.wav-57c038c9904464986c3bbd82c831284a.sample[39m[0m
+[  81% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/weakness.wav.import[39m[0m
+[  82% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/wind_fire.wav-827f978fad913f551313b7ff3aeb187e.sample[39m[0m
+[  82% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v10/audio/sfx/wind_fire.wav.import[39m[0m
+[  82% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/abyss_wraith.png-977b619a0d403fe3c95beec6b4ba5f87.ctex[39m[0m
+[  82% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v11/actors/abyss_wraith.png.import[39m[0m
+[  83% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/flame_beast.png-e415d83022b0285ce6eb42576e06f376.ctex[39m[0m
+[  83% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v11/actors/flame_beast.png.import[39m[0m
+[  83% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/lava_golem.png-c349b31767b6f3a3840cd45b864f7f69.ctex[39m[0m
+[  83% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v11/actors/lava_golem.png.import[39m[0m
+[  83% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/player.png-cdc3723614c0761fe6da2c360b8ee26f.ctex[39m[0m
+[  83% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v11/actors/player.png.import[39m[0m
+[  84% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/player_cast.png-4b3a6b44f112eee26fa0caab2bef4752.ctex[39m[0m
+[  84% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v11/actors/player_cast.png.import[39m[0m
+[  84% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/player_defeat.png-cc7c15b2fb26f3ee07481fb2757a7785.ctex[39m[0m
+[  84% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v11/actors/player_defeat.png.import[39m[0m
+[  85% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/player_guard.png-5bbc75a4beb3a943e1a47eafbe0bd0c2.ctex[39m[0m
+[  85% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v11/actors/player_guard.png.import[39m[0m
+[  85% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/player_hit.png-d1493165fbae1ccef91e7e380d4fb895.ctex[39m[0m
+[  85% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v11/actors/player_hit.png.import[39m[0m
+[  85% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/player_idle.png-8c83d2f2a77efa95da110bd9b462e2ae.ctex[39m[0m
+[  85% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v11/actors/player_idle.png.import[39m[0m
+[  86% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/player_victory.png-b37f2602d928d0e857c1f9a944e953a7.ctex[39m[0m
+[  86% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v11/actors/player_victory.png.import[39m[0m
+[  86% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/imported/undead_knight.png-ede0ab4401e6d87f4ff5308a1b6ed678.ctex[39m[0m
+[  86% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/v11/actors/undead_knight.png.import[39m[0m
+[  87% ] [90m[1msavepack[22m | 파일 저장 중: res://automation/config.json[39m[0m
+[  87% ] [90m[1msavepack[22m | 파일 저장 중: res://automation/TASK_QUEUE.json[39m[0m
+[  87% ] [90m[1msavepack[22m | 파일 저장 중: res://data/actor_anchors.json[39m[0m
+[  88% ] [90m[1msavepack[22m | 파일 저장 중: res://data/audio_map.json[39m[0m
+[  88% ] [90m[1msavepack[22m | 파일 저장 중: res://data/cards.json[39m[0m
+[  89% ] [90m[1msavepack[22m | 파일 저장 중: res://data/dungeon.json[39m[0m
+[  89% ] [90m[1msavepack[22m | 파일 저장 중: res://data/enemies.json[39m[0m
+[  89% ] [90m[1msavepack[22m | 파일 저장 중: res://data/experiments.json[39m[0m
+[  90% ] [90m[1msavepack[22m | 파일 저장 중: res://data/fusions.json[39m[0m
+[  90% ] [90m[1msavepack[22m | 파일 저장 중: res://data/fx_profiles.json[39m[0m
+[  91% ] [90m[1msavepack[22m | 파일 저장 중: res://data/relics.json[39m[0m
+[  91% ] [90m[1msavepack[22m | 파일 저장 중: res://data/rules.json[39m[0m
+[  91% ] [90m[1msavepack[22m | 파일 저장 중: res://assets/fonts/OFL_LICENSE.txt[39m[0m
+[  92% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/core/save_manager.gdc[39m[0m
+[  92% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/fx/actor_view.gdc[39m[0m
+[  93% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/fx/spell_fx.gdc[39m[0m
+[  93% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/ui/battle_screen.gdc[39m[0m
+[  93% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/ui/card_view.gdc[39m[0m
+[  94% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/ui/ui_kit.gdc[39m[0m
+[  94% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/exported/133200997/export-3ad5c15c4f3250da0cc7c1af1770d85f-main.scn[39m[0m
+[  95% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/main.gdc[39m[0m
+[  95% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/core/turn_plan.gdc[39m[0m
+[  95% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/audio/audio_manager.gdc[39m[0m
+[  96% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/core/auto_player.gdc[39m[0m
+[  96% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/core/battle_engine.gdc[39m[0m
+[  97% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/core/battle_state.gdc[39m[0m
+[  97% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/core/dungeon.gdc[39m[0m
+[  97% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/core/game_data.gdc[39m[0m
+[  98% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/core/game_run.gdc[39m[0m
+[  98% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/core/run_state.gdc[39m[0m
+[  98% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/core/save_manager.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/fx/actor_view.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/fx/spell_fx.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/ui/battle_screen.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/ui/card_view.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/ui/ui_kit.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | 파일 저장 중: res://scenes/main.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/main.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/core/turn_plan.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/audio/audio_manager.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/core/auto_player.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/core/battle_engine.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/core/battle_state.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/core/dungeon.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/core/game_data.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/core/game_run.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | 파일 저장 중: res://scripts/core/run_state.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/global_script_class_cache.cfg[39m[0m
+[  98% ] [90m[1msavepack[22m | 파일 저장 중: res://.godot/uid_cache.bin[39m[0m
+[  98% ] [90m[1msavepack[22m | 파일 저장 중: res://project.binary[39m[0m
+[92m[ DONE ][39m [1msavepack[22m
+[0m

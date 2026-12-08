@@ -1,0 +1,82 @@
+{
+ "task": "P0-05",
+ "summary": "tests/sim_exp.gd 에 변형 F_roles_6_4(화염 폭풍 피해 44, 공격 감소 6/4)를 추가하고 A / F_roles(8/6) / F_roles_6_4 × simple / greedy / survival 9조합을 시드 0~199 로 실행했다(1,800판, 누락·중복·타임아웃 0). 동시 기회 턴 집계(tests/sim_opp_p0_05.gd)와 원자료 재집계·검사(automation/tools/report_p0_05.py)를 만들어 docs/DEV_REPORT.md 11장에 9행 표·같은 시드 비교·동시 기회 표를 넣었다. 결론은 판단 보류: 선택 편중이 greedy 에서는 8/6 이, survival 에서는 6/4 가 균형에 가까워 정책별로 엇갈린다. 기본값과 data/experiments.json 은 바꾸지 않았다.",
+ "files_changed": [
+  "tests/sim_exp.gd",
+  "tests/sim_opp_p0_05.gd",
+  "tests/test_p0_05.gd",
+  "automation/tools/report_p0_05.py",
+  "docs/DEV_REPORT.md",
+  "captures/sim_p0_05/ (raw 27개, logs, metrics.csv, metrics.json, comparison.md, baseline_check.json, opportunity.json, p0_05_summary.json, p0_05_tables.md)"
+ ],
+ "tests_run": [
+  {
+   "cmd": "godot --headless --path . --script res://tests/test_runner.gd",
+   "result": "RESULT: 1110 checks passed, 0 failed / exit 0 / 오류 줄 0"
+  },
+  {
+   "cmd": "godot --headless --path . --script res://tests/test_v1.gd",
+   "result": "RESULT: 7063 checks passed, 0 failed / exit 0 / 오류 줄 0"
+  },
+  {
+   "cmd": "godot --headless --path . --script res://tests/test_exp.gd",
+   "result": "RESULT: 2933 checks passed, 0 failed / exit 0 / 오류 줄 0"
+  },
+  {
+   "cmd": "godot --headless --path . --script res://tests/test_v13.gd",
+   "result": "RESULT: 1494 passed, 0 failed / exit 0 / 오류 줄 0"
+  },
+  {
+   "cmd": "godot --headless --path . --script res://tests/test_p0_05.gd (신규)",
+   "result": "RESULT: 55 passed, 0 failed / exit 0 / 오류 줄 0"
+  },
+  {
+   "cmd": "godot --headless --path . --script res://tests/test_p0_01.gd, test_p0_02.gd, test_p0_03.gd",
+   "result": "143 / 171 / 32 passed, 0 failed / exit 0"
+  },
+  {
+   "cmd": "sim_exp.gd -- --variant={A,F_roles,F_roles_6_4} --policy={simple,greedy,survival} --from=0 --to=200 --out=captures/sim_p0_05/raw --metrics=1 (9개, 동시 실행)",
+   "result": "9개 모두 exit_code 0, 로그에 SCRIPT ERROR/Parse Error/ERROR 0줄 (captures/sim_p0_05/logs/<변형>__<정책>.log)"
+  },
+  {
+   "cmd": "python automation/tools/aggregate_sim_p0_02.py --input captures/sim_p0_05/raw --baseline captures/sim_v13 --out captures/sim_p0_05 --task P0-05",
+   "result": "exit 0, checks_ok=True, baseline[A] 180/180 공통 필드 28개 일치, baseline[F_roles] 180/180 일치, F_roles_6_4 는 기준 원기록 없음(ok=null)"
+  },
+  {
+   "cmd": "godot --headless --path . --script res://tests/sim_opp_p0_05.gd -- --in=captures/sim_p0_05/raw --out=captures/sim_p0_05/opportunity.json",
+   "result": "exit 0, groups=9 bad_lines=0 checks_ok=true"
+  },
+  {
+   "cmd": "python automation/tools/report_p0_05.py --raw captures/sim_p0_05/raw --opp captures/sim_p0_05/opportunity.json --metrics captures/sim_p0_05/metrics.json --baseline-check captures/sim_p0_05/baseline_check.json --out captures/sim_p0_05 --check-report docs/DEV_REPORT.md",
+   "result": "exit 0, total_rows=1800, 검사 15개 전부 True (보고서 표 줄이 원자료 재집계와 일치 포함)"
+  },
+  {
+   "cmd": "python automation/tools/aggregate_sim_p0_02.py --self-test",
+   "result": "SELF-TEST: 63 passed, 0 failed / exit 0"
+  }
+ ],
+ "evidence": [
+  "회차 행 1,800개: 9조합마다 시드 0~199 정확히 한 번씩, 누락 0·중복 0·타임아웃 0, 전부 victory 또는 defeat 로 종료.",
+  "실효 레시피(meta.effective_fusions): A 화염 폭풍 46·감소 없음, F_roles 44·8/6, F_roles_6_4 44·6/4. 다른 융합 5종은 세 변형에서 같음. 집중 화염 id = wind_fire(로드된 레시피 이름으로 확인).",
+  "data/experiments.json 은 작업 시작 사본과 바이트 단위로 같고(cmp), default.fusion_roles=false, 기존 8/6 정의 그대로. git status 에 data/ 변경 없음.",
+  "승리 수/200: A simple 3, greedy 180, survival 144 / F_roles 3, 185, 146 / F_roles_6_4 3, 182, 144.",
+  "화염 폭풍의 전체 융합 중 비중: A greedy 0/1908, survival 0/2287 / F_roles greedy 350/1980(17.7%), survival 533/2485(21.4%) / F_roles_6_4 greedy 170/1935(8.8%), survival 366/2409(15.2%). 집중 화염: A 490/1908, 429/2287 / F_roles 276/1980, 286/2485 / F_roles_6_4 362/1935, 309/2409.",
+  "동시 기회 턴(단일 턴 집계)에서 둘 중 하나라도 넣은 턴 중 화염 폭풍 쪽: greedy 8/6 55.2%(335/607), 6/4 31.9%(167/524), 보스만 68.2%(107/157) 대 10.4%(14/134) / survival 8/6 64.7%(516/797), 6/4 54.6%(363/665), 보스만 79.9%(203/254) 대 68.4%(132/193). 모든 칸에서 분모 = 둘 다 + 화염 폭풍만 + 집중 화염만 + 둘 다 미선택.",
+  "같은 시드 승패 전환: greedy A→8/6 패→승 5/승→패 0, A→6/4 3/1, 8/6→6/4 0/3. survival A→8/6 5/3, A→6/4 2/2, 8/6→6/4 2/4. 평균 전투 턴: greedy 12.65/12.65/12.66, survival 19.22/18.65/19.08.",
+  "A 시드 0~59 × 3정책 180개가 captures/sim_v13 원기록과 공통 게임 결과 필드 28개 전부 일치(집계 명령 종료 코드 0)."
+ ],
+ "not_verified": [
+  "화면·이미지: 이번 실행은 전부 헤드리스라 실제 게임 화면을 보지 못했다(확인 안 됨).",
+  "프레임 시간: 측정하지 않았다(확인 안 됨).",
+  "승패 2~5판 차이의 통계적 유의성(검정하지 않음), 시드 0~199 밖의 표본.",
+  "A 에서 탐색 정책이 화염 폭풍을 0회 고른 원인(피해 46 < 50 때문이라는 것은 추측).",
+  "보스 감소량만 따로 바꾼 조합(8/4, 6/6 등)은 실행하지 않았다.",
+  "지시서의 PowerShell 순차 반복문 그대로가 아니라 같은 인자로 9개 프로세스를 Git Bash 에서 동시에 실행했다(조합별 로그·종료 코드는 남겼다)."
+ ],
+ "needs_human": [
+  "같은 시드에서 8/6 과 6/4 를 직접 플레이해 화염 폭풍의 공격 감소를 체감하는지, 집중 화염과 고민해서 고르는지, 상황과 성장에 따라 선택이 달라지는지.",
+  "조합 발견의 성취감, 반복 계산의 피로, 몰입·조작감·타격감·소리·그림의 인상.",
+  "돈을 내고 살 가치, 한 판 뒤 다시 하고 싶은지, 경쟁작 대신 고를 이유.",
+  "8/6 대 6/4 채택 여부: 자동 정책 결과가 엇갈려 판단 보류로 남겼다. 사람 플레이 확인 또는 보스 감소량만 바꾼 추가 실험 후 결정 필요."
+ ]
+}

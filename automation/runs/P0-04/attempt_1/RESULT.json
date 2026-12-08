@@ -1,0 +1,88 @@
+{
+ "task": "P0-04",
+ "summary": "유물 6종의 원래 효과를 유지한 채 growth_relics 의 같은 정의를 보조 효과로 더하는 추가형 growth_relics_add 를 기본 꺼짐으로 구현했다(동시 활성 거부, 반복 전환 시 원상 복원, 기존/보조 발동 횟수 독립). A / 교체형 / 추가형 × 3정책 × 시드 0~59 = 540판을 실행·집계했고 A·교체형 360판은 v1.3 기록과 공통 필드 전부 일치, 타임아웃 0. survival 승률은 A 45/60, 교체형 41/60, 추가형 42/60 으로, '기존 효과 소실이 하락 원인'이라는 가설은 이번 자료로 지지되지 않았다(가설로만 기록).",
+ "files_changed": [
+  "data/experiments.json",
+  "scripts/core/game_data.gd",
+  "scripts/core/battle_engine.gd",
+  "scripts/ui/battle_screen.gd",
+  "scripts/main.gd",
+  "tests/test_v13.gd",
+  "tests/test_exp.gd",
+  "tests/sim_exp.gd",
+  "automation/tools/aggregate_sim_p0_02.py",
+  "docs/DEV_REPORT.md",
+  "captures/sim_p0_04/raw/* (신규 27개)",
+  "captures/sim_p0_04/logs/* (신규 18개)",
+  "captures/sim_p0_04/metrics.csv",
+  "captures/sim_p0_04/metrics.json",
+  "captures/sim_p0_04/comparison.md",
+  "captures/sim_p0_04/baseline_check.json"
+ ],
+ "tests_run": [
+  {
+   "cmd": "Godot --headless --path . --script res://tests/test_runner.gd",
+   "result": "1110 passed, 0 failed, exit 0, ERROR 문자열 0건"
+  },
+  {
+   "cmd": "Godot --headless --path . --script res://tests/test_v1.gd",
+   "result": "7063 passed, 0 failed, exit 0, ERROR 문자열 0건"
+  },
+  {
+   "cmd": "Godot --headless --path . --script res://tests/test_exp.gd",
+   "result": "2933 passed, 0 failed (e11_growth_relics_add 포함), exit 0, ERROR 문자열 0건"
+  },
+  {
+   "cmd": "Godot --headless --path . --script res://tests/test_v13.gd",
+   "result": "1494 passed, 0 failed (P0-04 사례 474건 추가), exit 0, ERROR 문자열 0건"
+  },
+  {
+   "cmd": "Godot --headless --path . --script res://tests/test_p0_01.gd / test_p0_02.gd / test_p0_03.gd",
+   "result": "143 / 171 / 32 passed, 0 failed, exit 0"
+  },
+  {
+   "cmd": "python automation/tools/aggregate_sim_p0_02.py --self-test",
+   "result": "63 passed, 0 failed, exit 0"
+  },
+  {
+   "cmd": "Godot --headless --path . --script res://tests/sim_exp.gd -- --variant={A,D_relics,D_relics_add} --policy={simple,greedy,survival} --from=0 --to=60 --out=captures/sim_p0_04/raw --metrics=1 (9회, 동시에 실행)",
+   "result": "9개 모두 exit 0, 조합당 60행·시드 0~59 각 1회, 로그에 ERROR 0건"
+  },
+  {
+   "cmd": "python automation/tools/aggregate_sim_p0_02.py --input captures/sim_p0_04/raw --baseline captures/sim_v13 --out captures/sim_p0_04",
+   "result": "exit 0, checks_ok=True, baseline[A] 180/180, baseline[D_relics] 180/180, baseline[D_relics_add] ok=null(원기록 없음). 재집계 시 metrics.csv·comparison.md 바이트 동일"
+  },
+  {
+   "cmd": "Godot --headless --path . --check-only --script res://scripts/main.gd (및 scripts/ui/battle_screen.gd, scripts/core/game_data.gd)",
+   "result": "3개 모두 exit 0, 오류 출력 없음 (문법 검사만)"
+  }
+ ],
+ "evidence": [
+  "JSON default.growth_relics_add=false, GameData.exp 코드 기본값 false (test_exp e11 통과)",
+  "두 플래그 동시 입력 시 set_experiments 가 false 반환 + exp_error 사유, 이전 설정·데이터 유지 (A/교체형/추가형 세 상태에서 확인)",
+  "A→교체형→추가형→A 3회 반복 뒤 데이터 스냅숏·대표 전투·exp_def 가 새 인스턴스와 동일",
+  "test_v13: 6종 각각 추가형에서 원래 효과와 보조 효과를 수치·발동 기록으로 단언 통과 (조건 불충족 미소비, 같은 턴 차단, 다음 턴 재사용, 원래 제한 보존, 예측=실행)",
+  "sun_medallion: HP 80/90/102/119/120, 한 턴 4연속 회복, 융합 회복에서 HP<=120, 방어 전환 턴당 1회·최대 6, 회복 이벤트당 훅 발동 기록 1회",
+  "보조 효과 사용 기록 키를 기존과 같게 바꾸면 test_v13 이 48건 실패 (검사가 실제로 잡는지 확인 후 원복)",
+  "새 A 180판·교체형 180판이 captures/sim_v13 기록과 (정책,시드) 전부 공통 게임 결과 필드 28개 일치",
+  "540판 타임아웃 0",
+  "승률: simple A/교체/추가 = 1/60, 1/60, 1/60; greedy 55/60, 55/60, 57/60; survival 45/60, 41/60, 42/60",
+  "A 대비 같은 시드 전환(패→승/승→패): greedy 교체 4/4, 추가 4/2; survival 교체 3/7, 추가 5/8; simple 0/0",
+  "회차 최대 회복량: simple 152/168/168, greedy 120/93/93, survival 164/178/178 (A/교체/추가)",
+  "A 와 실험 변형은 60개 시드 전부에서 종료 시 유물 조합이 다름(0/60 일치); 교체형과 추가형은 greedy·survival 60/60, simple 59/60 일치",
+  "기존 P0-02 원자료를 확장한 집계기로 다시 집계하면 metrics.csv·metrics.json 이 기존 파일과 동일 (기존 호출 보존)"
+ ],
+ "not_verified": [
+  "실제 게임 화면: 추가형 유물 설명(두 효과)의 표시와 잘림 여부. 창 실행은 %APPDATA%\\Godot(user://) 를 쓰므로 금지 규칙 때문에 실행하지 않음. 캡처 없음",
+  "프레임 시간 (측정 안 함)",
+  "battle_screen.gd 의 aux_relics 발동 표시와 main.gd 의 --exp=growth_relics_add 토큰은 화면 동작 미확인 (--check-only 문법 검사만 exit 0)",
+  "survival 승률 차이의 원인: 유물 효과 변경과 보상 풀 변화(달의 목걸이 개방)가 섞여 있어 분리하지 못함. 통계 검정 안 함",
+  "시드 0~59 밖의 표본",
+  "지시서의 PowerShell 순차 반복문 그대로는 실행하지 않음 (같은 인자의 명령 9개를 Git Bash 에서 동시에 실행)"
+ ],
+ "needs_human": [
+  "실제 플레이에서 추가형 유물의 구매 가치, 한 판 뒤 다시 하고 싶은지, 유물 획득 후 순서·융합 고민의 재미, 조합 발견의 성취감, 불필요한 계산 증가 여부, 몰입감·조작감",
+  "추가형 유물 설명(최대 71자, 기존 최대 45자)이 보상 카드·툴팁·획득 문구에서 잘리지 않는지 실행→캡처→확인",
+  "결정 필요: 추가형에서 달의 목걸이를 보상 풀에 넣은 것(교체형과 같은 풀로 맞춤)을 유지할지, 풀에서 뺀 대조 실험을 추가로 돌릴지"
+ ]
+}

@@ -1,0 +1,90 @@
+## test_test_exp.txt (관리자가 직접 실행한 원문의 끝 25줄)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS  e01_default_off
+PASS  e02_resonance_quad
+PASS  e03_resonance_triple
+PASS  e04_resonance_pairs_diverse
+PASS  e05_recipes
+PASS  e06_golem_break
+PASS  e07_preview_equals_actual
+PASS  e08_off_equals_baseline
+PASS  e09_card_roles
+PASS  e10_fusion_roles_restore
+PASS  e11_growth_relics_add
+
+RESULT: 2933 checks passed, 0 failed
+## test_test_p0_01.txt (관리자가 직접 실행한 원문의 끝 25줄)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  [기본 데이터] 가장 긴 약점 칸 글자: '노출 8 후 피해 32 약점' 폭 201.0 / 206.0
+  [실험 데이터] 가장 긴 약점 칸 글자: '피해 44 · 방해 8 · 약점' 폭 200.0 / 206.0
+RESULT: 143 passed, 0 failed
+## test_test_p0_02.txt (관리자가 직접 실행한 원문의 끝 25줄)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INFO: greedy 시드 3~6 첫 턴 대조에서 계획이 달라진 수 = 4 / 4
+INFO: survival 시드 3~6 첫 턴 대조에서 계획이 달라진 수 = 4 / 4
+RESULT: 171 passed, 0 failed
+## test_test_p0_03.txt (관리자가 직접 실행한 원문의 끝 25줄)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+RESULT: 32 passed, 0 failed
+## test_test_p0_05.txt (관리자가 직접 실행한 원문의 끝 25줄)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+RESULT: 55 passed, 0 failed
+## test_test_runner.txt (관리자가 직접 실행한 원문의 끝 25줄)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS  t01_data_validation
+PASS  t02_deal_six_with_duplicates
+PASS  t03_seed_reproducibility
+PASS  t04_max_four_slots
+PASS  t05_fallback_guard
+PASS  t06_redeal_limit
+PASS  t07_adjacent_fusion
+PASS  t08_fusion_fires_on_second_slot
+PASS  t09_order_matters
+PASS  t10_weakness_multiplier
+PASS  t11_armor_and_expose
+PASS  t12_heal_cap
+PASS  t13_death_and_victory_stop
+      preview=actual 비교 턴 수: 467
+PASS  t14_preview_equals_actual
+PASS  t15_hp_carry_over
+PASS  t16_restart
+PASS  t17_enemy_timeline_matches_execution
+PASS  t18_run_outcomes
+
+RESULT: 1110 checks passed, 0 failed
+## test_test_v1.txt (관리자가 직접 실행한 원문의 끝 25줄)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS  v01_data
+PASS  v02_cards_and_pool
+PASS  v03_fusions
+PASS  v04_weakness
+PASS  v05_status_burn
+PASS  v06_status_disrupt
+PASS  v07_status_fortify_curse
+PASS  v08_preview_equals_actual
+PASS  v09_block_move
+PASS  v10_relics_all_30
+PASS  v11_relic_limits
+PASS  v12_relic_deal_hooks
+PASS  v13_dungeon_maps
+    (정보) 탐욕 자동 플레이 40회 결과: { "victory": 36, "defeat": 4 }
+PASS  v14_run_flow
+PASS  v15_shop
+PASS  v16_events_rest
+PASS  v17_save_roundtrip
+PASS  v18_save_corruption
+PASS  v19_elite_boss
+PASS  v20_no_softlock
+
+RESULT: 7063 checks passed, 0 failed
+## test_test_v13.txt (관리자가 직접 실행한 원문의 끝 25줄)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+RESULT: 1494 passed, 0 failed

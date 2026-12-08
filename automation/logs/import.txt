@@ -1,0 +1,479 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started 프로젝트 초기화 (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | 파일 구조 스캔 중...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | 전역 클래스 이름을 불러오는 중...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | GDExtensions 검증 중...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | 오토로드 스크립트를 만드는 중...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | 플러그인을 초기화 중...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | 파일 스캔 시작 중...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started 전역 클래스를 등록하는 중... (24 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   4% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   8% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  12% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  16% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  20% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  24% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  28% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  32% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  36% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  40% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  44% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  48% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  52% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  56% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  60% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  64% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  68% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  72% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  76% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  80% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  84% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  88% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  92% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started 액션 스캔 중... (217 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | bg_act01_cathedral.png[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | dealer_room.png[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | dealer_room_hd.png[39m[0m
+[   1% ] [90m[1m_update_scan_actions[22m | moonlit_citadel.png[39m[0m
+[   1% ] [90m[1m_update_scan_actions[22m | blade.png[39m[0m
+[   2% ] [90m[1m_update_scan_actions[22m | bolt.png[39m[0m
+[   2% ] [90m[1m_update_scan_actions[22m | erosion.png[39m[0m
+[   3% ] [90m[1m_update_scan_actions[22m | fireball.png[39m[0m
+[   3% ] [90m[1m_update_scan_actions[22m | flare.png[39m[0m
+[   4% ] [90m[1m_update_scan_actions[22m | gust.png[39m[0m
+[   4% ] [90m[1m_update_scan_actions[22m | heal.png[39m[0m
+[   5% ] [90m[1m_update_scan_actions[22m | mark.png[39m[0m
+[   5% ] [90m[1m_update_scan_actions[22m | purify.png[39m[0m
+[   5% ] [90m[1m_update_scan_actions[22m | rock.png[39m[0m
+[   6% ] [90m[1m_update_scan_actions[22m | wall.png[39m[0m
+[   6% ] [90m[1m_update_scan_actions[22m | wave.png[39m[0m
+[   7% ] [90m[1m_update_scan_actions[22m | dark_fire.png[39m[0m
+[   7% ] [90m[1m_update_scan_actions[22m | earth_light.png[39m[0m
+[   8% ] [90m[1m_update_scan_actions[22m | fire_fire.png[39m[0m
+[   8% ] [90m[1m_update_scan_actions[22m | fire_wind.png[39m[0m
+[   9% ] [90m[1m_update_scan_actions[22m | water_earth.png[39m[0m
+[   9% ] [90m[1m_update_scan_actions[22m | wind_fire.png[39m[0m
+[  10% ] [90m[1m_update_scan_actions[22m | dealer_portrait.png[39m[0m
+[  10% ] [90m[1m_update_scan_actions[22m | dealer_portrait_panel.png[39m[0m
+[  11% ] [90m[1m_update_scan_actions[22m | player_idle.png[39m[0m
+[  11% ] [90m[1m_update_scan_actions[22m | abyss_wraith.png[39m[0m
+[  11% ] [90m[1m_update_scan_actions[22m | flame_beast.png[39m[0m
+[  12% ] [90m[1m_update_scan_actions[22m | lava_golem.png[39m[0m
+[  12% ] [90m[1m_update_scan_actions[22m | undead_knight.png[39m[0m
+[  13% ] [90m[1m_update_scan_actions[22m | NotoSansKR-Bold.otf[39m[0m
+[  13% ] [90m[1m_update_scan_actions[22m | NotoSansKR-Regular.otf[39m[0m
+[  14% ] [90m[1m_update_scan_actions[22m | NotoSerifKR-Bold.otf[39m[0m
+[  14% ] [90m[1m_update_scan_actions[22m | dark.png[39m[0m
+[  15% ] [90m[1m_update_scan_actions[22m | earth.png[39m[0m
+[  15% ] [90m[1m_update_scan_actions[22m | fire.png[39m[0m
+[  16% ] [90m[1m_update_scan_actions[22m | light.png[39m[0m
+[  16% ] [90m[1m_update_scan_actions[22m | water.png[39m[0m
+[  16% ] [90m[1m_update_scan_actions[22m | wind.png[39m[0m
+[  17% ] [90m[1m_update_scan_actions[22m | aether.png[39m[0m
+[  17% ] [90m[1m_update_scan_actions[22m | arrow.png[39m[0m
+[  18% ] [90m[1m_update_scan_actions[22m | attack.png[39m[0m
+[  18% ] [90m[1m_update_scan_actions[22m | enemy_hp_bar.png[39m[0m
+[  19% ] [90m[1m_update_scan_actions[22m | fusion.png[39m[0m
+[  19% ] [90m[1m_update_scan_actions[22m | gold.png[39m[0m
+[  20% ] [90m[1m_update_scan_actions[22m | guard.png[39m[0m
+[  20% ] [90m[1m_update_scan_actions[22m | guard_bar.png[39m[0m
+[  21% ] [90m[1m_update_scan_actions[22m | hp_bar.png[39m[0m
+[  21% ] [90m[1m_update_scan_actions[22m | redeal.png[39m[0m
+[  22% ] [90m[1m_update_scan_actions[22m | abyss_mirror.png[39m[0m
+[  22% ] [90m[1m_update_scan_actions[22m | aether_crystal.png[39m[0m
+[  22% ] [90m[1m_update_scan_actions[22m | armillary.png[39m[0m
+[  23% ] [90m[1m_update_scan_actions[22m | coral_pendant.png[39m[0m
+[  23% ] [90m[1m_update_scan_actions[22m | ember_shard.png[39m[0m
+[  24% ] [90m[1m_update_scan_actions[22m | fate_compass.png[39m[0m
+[  24% ] [90m[1m_update_scan_actions[22m | fate_ring.png[39m[0m
+[  25% ] [90m[1m_update_scan_actions[22m | frozen_heart.png[39m[0m
+[  25% ] [90m[1m_update_scan_actions[22m | golden_scales.png[39m[0m
+[  26% ] [90m[1m_update_scan_actions[22m | guardian_crest.png[39m[0m
+[  26% ] [90m[1m_update_scan_actions[22m | healing_potion.png[39m[0m
+[  27% ] [90m[1m_update_scan_actions[22m | hourglass.png[39m[0m
+[  27% ] [90m[1m_update_scan_actions[22m | ivory_dice.png[39m[0m
+[  27% ] [90m[1m_update_scan_actions[22m | jade_whistle.png[39m[0m
+[  28% ] [90m[1m_update_scan_actions[22m | lantern.png[39m[0m
+[  28% ] [90m[1m_update_scan_actions[22m | life_chalice.png[39m[0m
+[  29% ] [90m[1m_update_scan_actions[22m | linked_rings.png[39m[0m
+[  29% ] [90m[1m_update_scan_actions[22m | lucky_clover.png[39m[0m
+[  30% ] [90m[1m_update_scan_actions[22m | moon_pendant.png[39m[0m
+[  30% ] [90m[1m_update_scan_actions[22m | phoenix_heart.png[39m[0m
+[  31% ] [90m[1m_update_scan_actions[22m | ritual_dagger.png[39m[0m
+[  31% ] [90m[1m_update_scan_actions[22m | sealed_scroll.png[39m[0m
+[  32% ] [90m[1m_update_scan_actions[22m | shadow_cloak.png[39m[0m
+[  32% ] [90m[1m_update_scan_actions[22m | shadow_shard.png[39m[0m
+[  33% ] [90m[1m_update_scan_actions[22m | spellbook.png[39m[0m
+[  33% ] [90m[1m_update_scan_actions[22m | stone_seal.png[39m[0m
+[  33% ] [90m[1m_update_scan_actions[22m | storm_crown.png[39m[0m
+[  34% ] [90m[1m_update_scan_actions[22m | storm_feather.png[39m[0m
+[  34% ] [90m[1m_update_scan_actions[22m | sun_medallion.png[39m[0m
+[  35% ] [90m[1m_update_scan_actions[22m | thorn_wreath.png[39m[0m
+[  35% ] [90m[1m_update_scan_actions[22m | armor.png[39m[0m
+[  36% ] [90m[1m_update_scan_actions[22m | bind.png[39m[0m
+[  36% ] [90m[1m_update_scan_actions[22m | buff.png[39m[0m
+[  37% ] [90m[1m_update_scan_actions[22m | burn.png[39m[0m
+[  37% ] [90m[1m_update_scan_actions[22m | curse.png[39m[0m
+[  38% ] [90m[1m_update_scan_actions[22m | wet.png[39m[0m
+[  38% ] [90m[1m_update_scan_actions[22m | 00.png[39m[0m
+[  38% ] [90m[1m_update_scan_actions[22m | 01.png[39m[0m
+[  39% ] [90m[1m_update_scan_actions[22m | 02.png[39m[0m
+[  39% ] [90m[1m_update_scan_actions[22m | 03.png[39m[0m
+[  40% ] [90m[1m_update_scan_actions[22m | 04.png[39m[0m
+[  40% ] [90m[1m_update_scan_actions[22m | 05.png[39m[0m
+[  41% ] [90m[1m_update_scan_actions[22m | 06.png[39m[0m
+[  41% ] [90m[1m_update_scan_actions[22m | 07.png[39m[0m
+[  42% ] [90m[1m_update_scan_actions[22m | 08.png[39m[0m
+[  42% ] [90m[1m_update_scan_actions[22m | 09.png[39m[0m
+[  43% ] [90m[1m_update_scan_actions[22m | 10.png[39m[0m
+[  43% ] [90m[1m_update_scan_actions[22m | 11.png[39m[0m
+[  44% ] [90m[1m_update_scan_actions[22m | 00.png[39m[0m
+[  44% ] [90m[1m_update_scan_actions[22m | 01.png[39m[0m
+[  44% ] [90m[1m_update_scan_actions[22m | 02.png[39m[0m
+[  45% ] [90m[1m_update_scan_actions[22m | 03.png[39m[0m
+[  45% ] [90m[1m_update_scan_actions[22m | 04.png[39m[0m
+[  46% ] [90m[1m_update_scan_actions[22m | 05.png[39m[0m
+[  46% ] [90m[1m_update_scan_actions[22m | 06.png[39m[0m
+[  47% ] [90m[1m_update_scan_actions[22m | 07.png[39m[0m
+[  47% ] [90m[1m_update_scan_actions[22m | 08.png[39m[0m
+[  48% ] [90m[1m_update_scan_actions[22m | 09.png[39m[0m
+[  48% ] [90m[1m_update_scan_actions[22m | 10.png[39m[0m
+[  49% ] [90m[1m_update_scan_actions[22m | 11.png[39m[0m
+[  49% ] [90m[1m_update_scan_actions[22m | atlas.png[39m[0m
+[  50% ] [90m[1m_update_scan_actions[22m | rock_wall_temp.png[39m[0m
+[  50% ] [90m[1m_update_scan_actions[22m | 00.png[39m[0m
+[  50% ] [90m[1m_update_scan_actions[22m | 01.png[39m[0m
+[  51% ] [90m[1m_update_scan_actions[22m | 02.png[39m[0m
+[  51% ] [90m[1m_update_scan_actions[22m | 03.png[39m[0m
+[  52% ] [90m[1m_update_scan_actions[22m | 04.png[39m[0m
+[  52% ] [90m[1m_update_scan_actions[22m | 05.png[39m[0m
+[  53% ] [90m[1m_update_scan_actions[22m | 06.png[39m[0m
+[  53% ] [90m[1m_update_scan_actions[22m | 07.png[39m[0m
+[  54% ] [90m[1m_update_scan_actions[22m | 08.png[39m[0m
+[  54% ] [90m[1m_update_scan_actions[22m | 09.png[39m[0m
+[  55% ] [90m[1m_update_scan_actions[22m | 10.png[39m[0m
+[  55% ] [90m[1m_update_scan_actions[22m | 11.png[39m[0m
+[  55% ] [90m[1m_update_scan_actions[22m | 12.png[39m[0m
+[  56% ] [90m[1m_update_scan_actions[22m | 13.png[39m[0m
+[  56% ] [90m[1m_update_scan_actions[22m | 14.png[39m[0m
+[  57% ] [90m[1m_update_scan_actions[22m | 15.png[39m[0m
+[  57% ] [90m[1m_update_scan_actions[22m | battle.svg[39m[0m
+[  58% ] [90m[1m_update_scan_actions[22m | boss.svg[39m[0m
+[  58% ] [90m[1m_update_scan_actions[22m | event.svg[39m[0m
+[  59% ] [90m[1m_update_scan_actions[22m | rest.svg[39m[0m
+[  59% ] [90m[1m_update_scan_actions[22m | shop.svg[39m[0m
+[  60% ] [90m[1m_update_scan_actions[22m | treasure.svg[39m[0m
+[  60% ] [90m[1m_update_scan_actions[22m | defeat_emblem.svg[39m[0m
+[  61% ] [90m[1m_update_scan_actions[22m | reward_emblem.svg[39m[0m
+[  61% ] [90m[1m_update_scan_actions[22m | victory_emblem.svg[39m[0m
+[  61% ] [90m[1m_update_scan_actions[22m | title_crest.svg[39m[0m
+[  62% ] [90m[1m_update_scan_actions[22m | card_back.png[39m[0m
+[  62% ] [90m[1m_update_scan_actions[22m | card_common.png[39m[0m
+[  63% ] [90m[1m_update_scan_actions[22m | card_epic.png[39m[0m
+[  63% ] [90m[1m_update_scan_actions[22m | card_legendary.png[39m[0m
+[  64% ] [90m[1m_update_scan_actions[22m | card_rare.png[39m[0m
+[  64% ] [90m[1m_update_scan_actions[22m | execute_button.png[39m[0m
+[  65% ] [90m[1m_update_scan_actions[22m | fusion_card.png[39m[0m
+[  65% ] [90m[1m_update_scan_actions[22m | info_panel.png[39m[0m
+[  66% ] [90m[1m_update_scan_actions[22m | large_panel.png[39m[0m
+[  66% ] [90m[1m_update_scan_actions[22m | redeal_button.png[39m[0m
+[  66% ] [90m[1m_update_scan_actions[22m | sequence_panel.png[39m[0m
+[  67% ] [90m[1m_update_scan_actions[22m | blade.png[39m[0m
+[  67% ] [90m[1m_update_scan_actions[22m | bolt.png[39m[0m
+[  68% ] [90m[1m_update_scan_actions[22m | dark_fire.png[39m[0m
+[  68% ] [90m[1m_update_scan_actions[22m | earth_light.png[39m[0m
+[  69% ] [90m[1m_update_scan_actions[22m | erosion.png[39m[0m
+[  69% ] [90m[1m_update_scan_actions[22m | fireball.png[39m[0m
+[  70% ] [90m[1m_update_scan_actions[22m | fire_fire.png[39m[0m
+[  70% ] [90m[1m_update_scan_actions[22m | fire_wind.png[39m[0m
+[  71% ] [90m[1m_update_scan_actions[22m | flare.png[39m[0m
+[  71% ] [90m[1m_update_scan_actions[22m | gust.png[39m[0m
+[  72% ] [90m[1m_update_scan_actions[22m | heal.png[39m[0m
+[  72% ] [90m[1m_update_scan_actions[22m | mark.png[39m[0m
+[  72% ] [90m[1m_update_scan_actions[22m | purify.png[39m[0m
+[  73% ] [90m[1m_update_scan_actions[22m | rock.png[39m[0m
+[  73% ] [90m[1m_update_scan_actions[22m | wall.png[39m[0m
+[  74% ] [90m[1m_update_scan_actions[22m | water_earth.png[39m[0m
+[  74% ] [90m[1m_update_scan_actions[22m | wave.png[39m[0m
+[  75% ] [90m[1m_update_scan_actions[22m | wind_fire.png[39m[0m
+[  75% ] [90m[1m_update_scan_actions[22m | battle.ogg[39m[0m
+[  76% ] [90m[1m_update_scan_actions[22m | boss.ogg[39m[0m
+[  76% ] [90m[1m_update_scan_actions[22m | dealer.ogg[39m[0m
+[  77% ] [90m[1m_update_scan_actions[22m | rest.ogg[39m[0m
+[  77% ] [90m[1m_update_scan_actions[22m | title.ogg[39m[0m
+[  77% ] [90m[1m_update_scan_actions[22m | victory.ogg[39m[0m
+[  78% ] [90m[1m_update_scan_actions[22m | blade.wav[39m[0m
+[  78% ] [90m[1m_update_scan_actions[22m | bolt.wav[39m[0m
+[  79% ] [90m[1m_update_scan_actions[22m | card_cancel.wav[39m[0m
+[  79% ] [90m[1m_update_scan_actions[22m | card_deal.wav[39m[0m
+[  80% ] [90m[1m_update_scan_actions[22m | card_fuse.wav[39m[0m
+[  80% ] [90m[1m_update_scan_actions[22m | card_select.wav[39m[0m
+[  81% ] [90m[1m_update_scan_actions[22m | dark_fire.wav[39m[0m
+[  81% ] [90m[1m_update_scan_actions[22m | defeat.wav[39m[0m
+[  82% ] [90m[1m_update_scan_actions[22m | earth_light.wav[39m[0m
+[  82% ] [90m[1m_update_scan_actions[22m | enemy_attack.wav[39m[0m
+[  83% ] [90m[1m_update_scan_actions[22m | enemy_death.wav[39m[0m
+[  83% ] [90m[1m_update_scan_actions[22m | erosion.wav[39m[0m
+[  83% ] [90m[1m_update_scan_actions[22m | fireball.wav[39m[0m
+[  84% ] [90m[1m_update_scan_actions[22m | fire_fire.wav[39m[0m
+[  84% ] [90m[1m_update_scan_actions[22m | fire_wind.wav[39m[0m
+[  85% ] [90m[1m_update_scan_actions[22m | flare.wav[39m[0m
+[  85% ] [90m[1m_update_scan_actions[22m | gold.wav[39m[0m
+[  86% ] [90m[1m_update_scan_actions[22m | guard.wav[39m[0m
+[  86% ] [90m[1m_update_scan_actions[22m | gust.wav[39m[0m
+[  87% ] [90m[1m_update_scan_actions[22m | heal.wav[39m[0m
+[  87% ] [90m[1m_update_scan_actions[22m | impact.wav[39m[0m
+[  88% ] [90m[1m_update_scan_actions[22m | mark.wav[39m[0m
+[  88% ] [90m[1m_update_scan_actions[22m | purify.wav[39m[0m
+[  88% ] [90m[1m_update_scan_actions[22m | redeal.wav[39m[0m
+[  89% ] [90m[1m_update_scan_actions[22m | reward.wav[39m[0m
+[  89% ] [90m[1m_update_scan_actions[22m | rock.wav[39m[0m
+[  90% ] [90m[1m_update_scan_actions[22m | ui_click.wav[39m[0m
+[  90% ] [90m[1m_update_scan_actions[22m | victory.wav[39m[0m
+[  91% ] [90m[1m_update_scan_actions[22m | wall.wav[39m[0m
+[  91% ] [90m[1m_update_scan_actions[22m | warning.wav[39m[0m
+[  92% ] [90m[1m_update_scan_actions[22m | water_earth.wav[39m[0m
+[  92% ] [90m[1m_update_scan_actions[22m | wave.wav[39m[0m
+[  93% ] [90m[1m_update_scan_actions[22m | weakness.wav[39m[0m
+[  93% ] [90m[1m_update_scan_actions[22m | wind_fire.wav[39m[0m
+[  94% ] [90m[1m_update_scan_actions[22m | abyss_wraith.png[39m[0m
+[  94% ] [90m[1m_update_scan_actions[22m | flame_beast.png[39m[0m
+[  94% ] [90m[1m_update_scan_actions[22m | lava_golem.png[39m[0m
+[  95% ] [90m[1m_update_scan_actions[22m | player.png[39m[0m
+[  95% ] [90m[1m_update_scan_actions[22m | player_cast.png[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | player_defeat.png[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | player_guard.png[39m[0m
+[  97% ] [90m[1m_update_scan_actions[22m | player_hit.png[39m[0m
+[  97% ] [90m[1m_update_scan_actions[22m | player_idle.png[39m[0m
+[  98% ] [90m[1m_update_scan_actions[22m | player_victory.png[39m[0m
+[  98% ] [90m[1m_update_scan_actions[22m | undead_knight.png[39m[0m
+[  99% ] [90m[1m_update_scan_actions[22m | ASSET_MANIFEST.csv[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started 애셋 (다시) 가져오는 중 (217 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   0% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   0% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   1% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   1% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   2% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   2% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   3% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   3% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   4% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   4% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   5% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   5% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   5% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   6% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   6% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   7% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   7% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   8% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   8% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   9% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   9% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  10% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  10% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  11% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  11% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  11% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  12% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  12% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  13% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  13% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  14% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  14% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  15% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  15% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  16% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  16% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  16% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  17% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  17% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  18% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  18% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  19% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  19% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  20% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  20% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  21% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  21% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  22% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  22% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  22% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  23% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  23% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  24% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  24% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  25% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  25% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  26% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  26% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  27% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  27% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  27% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  28% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  28% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  29% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  29% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  30% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  30% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  31% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  31% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  32% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  32% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  33% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  33% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  33% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  34% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  34% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  35% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  35% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  36% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  36% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  37% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  37% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  38% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  38% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  38% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  39% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  39% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  40% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  40% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  41% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  41% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  42% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  42% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  43% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  43% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  44% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  44% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  44% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  45% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  45% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  46% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  46% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  47% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  47% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  48% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  48% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  49% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  49% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  50% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  50% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  50% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  51% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  51% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  52% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  52% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  53% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  53% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  54% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  54% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  55% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  55% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  55% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  56% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  56% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  57% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  57% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  58% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  58% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  59% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  59% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  60% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  60% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  61% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  61% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  61% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  62% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  62% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  63% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  63% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  64% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  64% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  65% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  65% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  66% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  66% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  66% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  67% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  67% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  68% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  68% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  69% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  69% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  70% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  70% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  71% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  71% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  72% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  72% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  72% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  73% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  73% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  74% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  74% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  75% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  75% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  76% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  76% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  77% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  77% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  77% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  78% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  78% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  79% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  79% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  80% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  80% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  81% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  81% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  82% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  82% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  83% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  83% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  83% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  84% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  84% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  85% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  85% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  86% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  86% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  87% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  87% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  88% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  88% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  88% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  89% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  89% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  90% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  90% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  91% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  91% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  92% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  92% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  93% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  93% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  94% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  94% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  94% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  95% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  95% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  96% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  96% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  97% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  97% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  98% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  98% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[  99% ] [90m[1mreimport[22m | 다시 가져올 파일을 준비 중...[39m[0m
+[   0% ] [90m[1mreimport[22m | 다시 가져오기 전 작업을 수행 중...[39m[0m
+[   0% ] [90m[1mreimport[22m | ASSET_MANIFEST.csv[39m[0m
+[   0% ] [90m[1mreimport[22m | ASSET_MANIFEST.csv[39m[0m

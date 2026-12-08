@@ -1,152 +1,129 @@
 diff --git a/captures/p0_01_1080p/_slice_ui.txt b/captures/p0_01_1080p/_slice_ui.txt
 new file mode 100644
-index 0000000..77708d7
+index 0000000..036d8d0
 --- /dev/null
 +++ b/captures/p0_01_1080p/_slice_ui.txt
-@@ -0,0 +1,2 @@
-+ui 캡처 5장 저장
-+weak 캡처 4장 저장 (간단/상세 × 화염 야수/용암 골렘)
+@@ -0,0 +1,4 @@
++ui_06_weak_golem 간단 모드 칸 글: ["피해 23 · 약점", "피해 20", "방어 26", "피해 23 · 약점"]
++ui_07_weak_beast 간단 모드 칸 글: ["융합 대기 ▶", "노출 8 후 피해 32 약점", "노출 6", "피해 18 · 약점"]
++ui_08_weak_wraith_exp 간단 모드 칸 글: ["융합 대기 ▶", "피해 44 · 방해 8 · 약점", "피해 20 · 약점", "방어 26"]
++ui 캡처 5장 + 약점 표시 6장 저장
 \ No newline at end of file
 diff --git a/captures/p0_01_720p/_slice_ui.txt b/captures/p0_01_720p/_slice_ui.txt
 new file mode 100644
-index 0000000..77708d7
+index 0000000..036d8d0
 --- /dev/null
 +++ b/captures/p0_01_720p/_slice_ui.txt
-@@ -0,0 +1,2 @@
-+ui 캡처 5장 저장
-+weak 캡처 4장 저장 (간단/상세 × 화염 야수/용암 골렘)
+@@ -0,0 +1,4 @@
++ui_06_weak_golem 간단 모드 칸 글: ["피해 23 · 약점", "피해 20", "방어 26", "피해 23 · 약점"]
++ui_07_weak_beast 간단 모드 칸 글: ["융합 대기 ▶", "노출 8 후 피해 32 약점", "노출 6", "피해 18 · 약점"]
++ui_08_weak_wraith_exp 간단 모드 칸 글: ["융합 대기 ▶", "피해 44 · 방해 8 · 약점", "피해 20 · 약점", "방어 26"]
++ui 캡처 5장 + 약점 표시 6장 저장
 \ No newline at end of file
 diff --git a/scripts/dev/slice_capture.gd b/scripts/dev/slice_capture.gd
-index def4895..be0113d 100644
+index def4895..93730c0 100644
 --- a/scripts/dev/slice_capture.gd
 +++ b/scripts/dev/slice_capture.gd
-@@ -2,6 +2,7 @@ extends Node
- ## 대표 전투(은발 마도사 vs 용암 골렘) 검증용 실행기. 실제 전투 화면·실제 판정 엔진을 그대로 쓴다.
- ## 사용: godot --path . --resolution 1280x720 res://scenes/slice.tscn -- --mode=<m> --out=<폴더>
- ##   --mode=ui      조작 화면 상태별 캡처 (빈 계획 / 선택·융합 / 실행 중 / 결과)
-+##   --mode=weak    간단/상세 모드 행동 칸의 약점 표시 캡처 (ui 모드 끝에도 함께 찍는다)
- ##   --mode=spell --spell=fireball     한 마법만 실행 (--write-movie 와 함께 쓰면 프레임 단위 검수용 영상)
- ##   --mode=battle  대표 전투 한 판을 끝까지 (--write-movie 와 함께: 실제 플레이 영상)
- ##   --mode=bench   효과 품질별 프레임 시간(평균·최악) 측정. 첫 사용 끊김 포함.
-@@ -113,6 +114,7 @@ func _play_turn(picks: Array, fuses: Array, think := 0.28) -> void:
- func _go() -> void:
- 	match mode:
- 		"ui": await _ui()
-+		"weak": await _weak()
- 		"spell": await _spell()
- 		"battle": await _battle()
- 		"bench": await _bench()
-@@ -152,6 +154,42 @@ func _ui() -> void:
+@@ -151,7 +151,42 @@ func _ui() -> void:
+ 		await get_tree().process_frame
  	await wait(0.8)
  	await shot("ui_05_next_turn")
- 	note("ui 캡처 5장 저장")
-+	await _weak()
-+
-+
-+## 간단 모드 행동 칸 '약점' 표시 확인: 약점 공격 카드·약점 융합(가장 긴 문구)·비약점·비공격·기본 방어를 한 화면에.
-+func _weak() -> void:
-+	var keep_enemy := enemy_id
-+	var keep_tier := tier
+-	note("ui 캡처 5장 저장")
++	# 약점 표시 확인: 간단 모드 칸의 '약점' 글자(잘림·겹침)와 상세 모드 비교
++	var base_enemy := enemy_id
++	var base_tier := tier
++	# 용암 골렘(대지) ← 바람 공격이 약점
++	await _weak_shots("ui_06_weak_golem", ["blade", "fireball", "wall", "blade", "heal", "bolt"], [0, 1, 2, 3], [])
++	# 화염 짐승(불) ← 물 공격·물 융합(침식 붕괴: 가장 긴 글)이 약점, 침식(노출)은 표시 없음
 +	enemy_id = "flame_beast"
 +	tier = "normal"
++	await _weak_shots("ui_07_weak_beast", ["wave", "rock", "erosion", "wave", "fireball", "wall"], [0, 1, 2, 3], [0])
++	# 실험(융합 역할, 기본 꺼짐): 방해가 붙은 가장 긴 글 '피해 N · 방해 N · 약점'
++	enemy_id = "abyss_wraith"
++	exp_cfg = {"fusion_roles": true}
++	await _weak_shots("ui_08_weak_wraith_exp", ["fireball", "gust", "fireball", "wall", "heal", "rock"], [0, 1, 2, 3], [0])
++	exp_cfg = {}
++	enemy_id = base_enemy
++	tier = base_tier
++	note("ui 캡처 5장 + 약점 표시 6장 저장")
++
++
++func _weak_shots(name_: String, hand: Array, picks: Array, fuses: Array) -> void:
 +	await _new_battle()
-+	_set_hand(["wave", "erosion", "wave", "rock", "heal", "bolt"])
-+	for i in [0, 1, 2, 3]:
++	_set_hand(hand)
++	for i in picks:
 +		bt.on_card_pressed(i)
-+	bt.on_fuse(2)
-+	await wait(2.4)
-+	await shot("weak_01_simple_flame_beast")
++	for f in fuses:
++		bt.on_fuse(f)
++	await wait(2.4)      # 융합 알림·배너가 사라진 뒤 찍는다
++	var texts: Array = []
++	for d in bt.slot_nodes:
++		texts.append(d["val"].text)
++	note("%s 간단 모드 칸 글: %s" % [name_, str(texts)])
++	await shot(name_ + "_simple")
 +	bt._toggle_preview()
 +	await wait(0.3)
-+	await shot("weak_02_detail_flame_beast")
++	await shot(name_ + "_detail")
 +	bt._toggle_preview()
-+	enemy_id = "lava_golem"
-+	tier = "boss"
-+	await _new_battle()
-+	_set_hand(["blade", "fireball", "wall", "heal", "rock", "bolt"])
-+	for i in [0, 1, 2]:
-+		bt.on_card_pressed(i)
-+	bt.on_guard()
-+	await wait(0.6)
-+	await shot("weak_03_simple_lava_golem")
-+	bt._toggle_preview()
-+	await wait(0.3)
-+	await shot("weak_04_detail_lava_golem")
-+	bt._toggle_preview()
-+	enemy_id = keep_enemy
-+	tier = keep_tier
-+	note("weak 캡처 4장 저장 (간단/상세 × 화염 야수/용암 골렘)")
  
  
  func _spell() -> void:
 diff --git a/scripts/ui/battle_screen.gd b/scripts/ui/battle_screen.gd
-index 5e56557..c78f556 100644
+index 5e56557..7a84434 100644
 --- a/scripts/ui/battle_screen.gd
 +++ b/scripts/ui/battle_screen.gd
-@@ -855,8 +855,11 @@ func _refresh_slot(i: int, pv: Dictionary, row: Array) -> void:
+@@ -855,8 +855,9 @@ func _refresh_slot(i: int, pv: Dictionary, row: Array) -> void:
  			icon.texture = C.tex(src.get("art", ""))
  			name_l.text = src["ko"]
  			name_l.add_theme_color_override("font_color", elc.lightened(0.3))
 -			val_l.text = (event_text(pe) if not pe.is_empty() else "처치 후 생략") if detailed_preview else effect_text(src)
 -			val_l.add_theme_color_override("font_color", C.C_TEXT if not pe.is_empty() else C.C_DIM)
-+			val_l.text = (event_text(pe) if not pe.is_empty() else "처치 후 생략") if detailed_preview else _simple_slot_text(src, st.enemy_element, val_l)
-+			var val_col: Color = C.C_TEXT if not pe.is_empty() else C.C_DIM
-+			if not detailed_preview and not pe.is_empty() and _slot_weak(src, st.enemy_element):
-+				val_col = C.C_GOLD_HI      # 간단 모드: 약점 공격 칸만 강조 (처치 후 미실행 칸은 흐리게 유지)
-+			val_l.add_theme_color_override("font_color", val_col)
++			val_l.text = (event_text(pe) if not pe.is_empty() else "처치 후 생략") if detailed_preview else _simple_slot_text(src, st.enemy_element)
++			var weak_mark: bool = not detailed_preview and _slot_hits_weakness(src, st.enemy_element)
++			val_l.add_theme_color_override("font_color", C.C_DIM if pe.is_empty() else (C.C_GOLD_HI if weak_mark else C.C_TEXT))
  			border = C.C_PURPLE if act["kind"] == "fusion" else elc
  	d["box"].add_theme_stylebox_override("panel", C.sb(Color(0.16, 0.14, 0.2, 0.86), border, 2, 8))
  	d["remove"].disabled = plan.slots[i]["kind"] == TurnPlan.EMPTY
-@@ -922,6 +925,29 @@ func effect_text(src: Dictionary, up := 0) -> String:
+@@ -922,6 +923,20 @@ func effect_text(src: Dictionary, up := 0) -> String:
  	return ""
  
  
-+## 간단 모드 행동 칸 전용: 이 행동이 적의 약점 원소 공격인가 (판정은 엔진과 같은 data.is_weak 를 쓴다)
-+func _slot_weak(src: Dictionary, enemy_element: String) -> bool:
++## 간단 모드 행동 칸 전용: 약점 원소 공격인지(수치 계산 없이 발동 여부만).
++func _slot_hits_weakness(src: Dictionary, enemy_element: String) -> bool:
 +	return src.get("effect", "") in ["damage", "expose_damage"] and data.is_weak(String(src.get("element", "")), enemy_element)
 +
 +
-+## 간단 모드 행동 칸 문구: 기본 수치 + 약점 공격이면 '약점' 표시만 붙인다 (계산된 피해량은 상세 모드에서만).
-+## 손패 카드·툴팁·토스트는 effect_text 를 그대로 쓴다. fit 을 주면 칸 폭을 넘을 때 구분자를 줄인다.
-+func _simple_slot_text(src: Dictionary, enemy_element: String, fit: Label = null) -> String:
-+	var base := effect_text(src)
-+	if not _slot_weak(src, enemy_element):
-+		return base
-+	var text := base + " · 약점"
-+	if fit != null and _label_text_width(fit, text) > fit.size.x:
-+		text = base + " 약점"
++## 간단 모드 행동 칸 글: 기본 수치 + 약점 공격일 때만 짧은 '약점' 표시. 손패 카드는 effect_text 를 그대로 쓴다.
++## '노출 N 후 피해 N' 은 글이 길어 칸 폭(206px)을 넘으므로 구분점 없이 붙인다(상세 모드의 '피해 N 약점' 과 같은 꼴).
++func _simple_slot_text(src: Dictionary, enemy_element: String) -> String:
++	var text := effect_text(src)
++	if _slot_hits_weakness(src, enemy_element):
++		text += " 약점" if src.get("effect", "") == "expose_damage" else " · 약점"
 +	return text
-+
-+
-+func _label_text_width(l: Label, text: String) -> float:
-+	var f: Font = l.get_theme_font("font")
-+	var fs: int = l.get_theme_font_size("font_size")
-+	return f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 +
 +
  func event_text(ev: Dictionary) -> String:
  	var parts: Array = []
  	if ev["expose_set"] >= 0:
-diff --git a/tests/test_slot_weak.gd b/tests/test_slot_weak.gd
+diff --git a/tests/test_p0_01.gd b/tests/test_p0_01.gd
 new file mode 100644
-index 0000000..02233e3
+index 0000000..5714e6a
 --- /dev/null
-+++ b/tests/test_slot_weak.gd
-@@ -0,0 +1,203 @@
++++ b/tests/test_p0_01.gd
+@@ -0,0 +1,216 @@
 +extends SceneTree
 +## P0-01: 예측 간단 모드 행동 칸의 '약점' 표시 검사.
-+## 실제 전투 화면(BattleScreen)을 SceneTree 에 올려 slot_nodes[i]["val"].text 를 직접 본다.
-+## 실행: godot --headless --path . --script res://tests/test_slot_weak.gd
++## 실제 전투 화면(BattleScreen)을 SceneTree 에 올려 refresh() 뒤 칸 글자를 직접 읽는다.
 +const GameData = preload("res://scripts/core/game_data.gd")
 +const RunState = preload("res://scripts/core/run_state.gd")
 +const Battle = preload("res://scripts/ui/battle_screen.gd")
 +const C = preload("res://scripts/ui/ui_kit.gd")
-+
++const MARK := "약점"
 +var data
-+var passed := 0
-+var failed := 0
 +var bt
 +var run
++var passed := 0
++var failed := 0
 +
 +
 +func check(ok: bool, msg: String) -> void:
@@ -157,20 +134,23 @@ index 0000000..02233e3
 +		print("FAIL: ", msg)
 +
 +
-+func _init() -> void:
++func _initialize() -> void:
 +	_run_all.call_deferred()
 +
 +
-+func open_battle(enemy_id: String, tier: String, hand: Array) -> void:
++func open_battle(enemy_id: String, hand: Array, tier := "normal", exps := {}) -> void:
 +	if bt != null:
 +		bt.queue_free()
 +		await process_frame
++	data = GameData.new()
++	check(data.load_all("res://"), "load data")
++	data.set_experiments(exps)
 +	run = RunState.new(data, 7, {"encounters": [{"id": enemy_id, "tier": tier}]})
-+	run.state.hand = hand.duplicate()
 +	bt = Battle.new()
 +	bt.setup(data, run, "dungeon", {"no_auto_quality": true, "settings": {"quality": 0, "shake": false, "flash": false, "speed": 0}})
 +	root.add_child(bt)
 +	await process_frame
++	run.state.hand = hand.duplicate()
 +	run.plan.clear()
 +	bt.refresh()
 +
@@ -179,167 +159,171 @@ index 0000000..02233e3
 +	return bt.slot_nodes[i]["val"].text
 +
 +
-+func val_color(i: int) -> Color:
++func val_col(i: int) -> Color:
 +	return bt.slot_nodes[i]["val"].get_theme_color("font_color")
 +
 +
-+func text_width(i: int, text := "") -> float:
-+	var l: Label = bt.slot_nodes[i]["val"]
-+	var t := text if text != "" else l.text
-+	return l.get_theme_font("font").get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x
++func hand_has_mark() -> bool:
++	for cv in bt.cards:
++		if MARK in cv._eff.text or MARK in cv._detail.text:
++			return true
++	return false
 +
 +
-+func fits(i: int, text := "") -> bool:
-+	return text_width(i, text) <= bt.slot_nodes[i]["val"].size.x
++## 상세 모드 칸 글자의 기존 규칙: event_text(해당 칸 player 이벤트), 없으면 "처치 후 생략"
++func detail_expected(i: int) -> String:
++	var pv: Dictionary = run.preview()
++	for ev in pv["events"]:
++		if ev.get("slot", -1) == i and ev["type"] == "player":
++			return bt.event_text(ev)
++	return "처치 후 생략"
 +
 +
-+func player_event(pv: Dictionary, slot: int) -> Dictionary:
-+	for e in pv["events"]:
-+		if e["type"] == "player" and e.get("slot", -1) == slot:
-+			return e
-+	return {}
++## 융합 첫 칸은 모드와 무관하게 "융합 대기 ▶" (기존 동작)
++func is_hold(i: int) -> bool:
++	return run.plan.is_fusion_start(i)
 +
 +
-+## 손패 카드에 보이는 모든 글자(이름·효과·보조·꼬리표·배지·툴팁)
-+func card_texts(i: int) -> String:
-+	var cv = bt.cards[i]
-+	return "|".join([cv._name.text, cv._eff.text, cv._detail.text, cv._tag.text, cv._badge_lbl.text, cv.tooltip_text])
++func check_detail_unchanged(label: String, slots: Array) -> void:
++	check(not bt.detailed_preview, label + ": 기본은 간단 모드")
++	var simple: Array = []
++	for i in 4:
++		simple.append(val(i))
++	bt._toggle_preview()
++	check(bt.detailed_preview, label + ": 상세 모드 전환")
++	for i in slots:
++		if is_hold(i):
++			check(val(i) == "융합 대기 ▶", "%s: 상세 모드 융합 첫 칸 %d 그대로 ('%s')" % [label, i + 1, val(i)])
++			continue
++		check(val(i) == detail_expected(i), "%s: 상세 모드 칸 %d = event_text (실제 '%s' / 기대 '%s')" % [label, i + 1, val(i), detail_expected(i)])
++	bt._toggle_preview()
++	check(not bt.detailed_preview, label + ": 간단 모드 복귀")
++	for i in 4:
++		check(val(i) == simple[i], "%s: 간단 모드 복귀 후 칸 %d 동일" % [label, i + 1])
 +
 +
-+func check_hand_clean(label: String) -> void:
-+	for i in bt.cards.size():
-+		check(not ("약점" in card_texts(i)), "%s: 손패 카드 %d 에 '약점' 없음 (실제: %s)" % [label, i, card_texts(i)])
++func text_width(s: String) -> float:
++	var l: Label = bt.slot_nodes[0]["val"]
++	return l.get_theme_font("font").get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x
++
++
++func check_all_widths(label: String) -> void:
++	var l: Label = bt.slot_nodes[0]["val"]
++	var longest := ""
++	var srcs: Array = data.cards.duplicate()
++	srcs.append_array(data.fusions)
++	for src in srcs:
++		if not (src.get("effect", "") in ["damage", "expose_damage"]):
++			continue
++		# 약점 상대 원소를 찾아 실제 칸 글자 함수를 그대로 쓴다
++		var enemy_el := ""
++		for el in data.rules["weakness"].keys():
++			if data.is_weak(String(src.get("element", "")), el):
++				enemy_el = el
++		var s: String = bt._simple_slot_text(src, enemy_el)
++		check(s.ends_with(MARK), "%s: %s 약점 글자 생성 ('%s')" % [label, src["ko"], s])
++		var w := text_width(s)
++		check(w <= l.size.x, "%s: '%s' 폭 %.1f <= 칸 글자 폭 %.1f" % [label, s, w, l.size.x])
++		if s.length() > longest.length():
++			longest = s
++	print("  [%s] 가장 긴 약점 칸 글자: '%s' 폭 %.1f / %.1f" % [label, longest, text_width(longest), l.size.x])
 +
 +
 +func _run_all() -> void:
-+	# 이 검사는 글자만 본다: 소리 목록을 비워 재생 자체를 하지 않게 한다 (종료 시 재생 중 리소스가 남지 않도록)
-+	var audio = root.get_node_or_null("Audio")
++	# 헤드리스에서는 재생을 시작한 소리가 끝나지 않아 종료 시 "resources still in use" ERROR 가 난다.
++	# 이 테스트는 글자만 보므로 소리 목록을 비워 재생 자체를 막는다 (테스트 프로세스 안에서만, 파일은 그대로).
++	var audio := root.get_node_or_null("Audio")
 +	if audio != null:
 +		audio._map = {}
-+	data = GameData.new()
-+	check(data.load_all("res://"), "load data")
-+	check(is_equal_approx(float(data.rules["weakness_multiplier"]), 1.25), "약점 배율 기본값 1.25 유지")
-+
-+	# ---------- A. 언데드 기사(암) : 정화(빛·피해)=약점 / 화염구=비약점 / 빛의 회복=약점 원소지만 비공격 / 기본 방어
-+	await open_battle("undead_knight", "normal", ["purify", "fireball", "heal", "wall", "erosion", "mark"])
-+	check(bt.detailed_preview == false, "간단 모드가 기본값")
-+	check(run.state.enemy_element == "dark", "undead_knight 는 암 속성")
++	# --- A. 망령 기사(dark): 빛 공격은 약점, 불 공격·빛 회복·기본 방어는 아님
++	await open_battle("undead_knight", ["purify", "fireball", "heal", "wall", "wave", "rock"])
++	check(run.state.enemy_element == "dark", "undead_knight 는 dark")
++	check(bt.slot_nodes[0]["val"].size.x == 206.0, "칸 글자 폭 206 유지")
 +	for i in 4:
-+		check(val(i) == "대기", "빈 칸 %d 는 '대기' (실제: %s)" % [i, val(i)])
-+		check(not ("약점" in val(i)), "빈 칸 %d 에 '약점' 없음" % i)
-+	check_hand_clean("A 빈 계획")
-+	bt.on_card_pressed(0)
-+	bt.on_card_pressed(1)
-+	bt.on_card_pressed(2)
-+	bt.on_guard()
-+	check(val(0) == "피해 14 · 약점", "간단: 정화(약점 공격) 칸 = '피해 14 · 약점' (실제: %s)" % val(0))
-+	check("약점" in val(0), "간단: 약점 공격 카드 칸에 '약점' 포함")
-+	check(fits(0), "정화 칸 문구가 칸 폭 안 (%.1f / %.1f)" % [text_width(0), bt.slot_nodes[0]["val"].size.x])
-+	check(val_color(0).is_equal_approx(C.C_GOLD_HI), "간단: 약점 공격 칸은 강조색")
-+	check(val(1) == "피해 20", "간단: 화염구(비약점) 칸 = '피해 20' (실제: %s)" % val(1))
-+	check(val_color(1).is_equal_approx(C.C_TEXT), "간단: 비약점 칸은 기본색")
-+	check(val(2) == "회복 16", "간단: 빛의 회복(약점 원소·비공격) 칸 = '회복 16' (실제: %s)" % val(2))
-+	check(val(3) == "방어 %d" % int(data.rules["fallback_guard"]), "간단: 기본 방어 칸 문구 유지 (실제: %s)" % val(3))
-+	for i in [1, 2, 3]:
-+		check(not ("약점" in val(i)), "간단: 칸 %d 에 '약점' 없음 (실제: %s)" % [i, val(i)])
-+	check_hand_clean("A 계획 후")
-+	check(not ("약점" in bt.effect_text(data.card_by_id["purify"])), "effect_text 는 '약점' 을 붙이지 않음")
-+	check(bt.effect_text(data.card_by_id["purify"]) == "피해 14", "effect_text(정화) 그대로 '피해 14'")
++		check(val(i) == "대기" and not (MARK in val(i)), "빈 칸 %d 은 '대기', 약점 없음" % (i + 1))
++	run.plan.add_card(0)
++	run.plan.add_card(1)
++	run.plan.add_card(2)
++	run.plan.add_guard()
++	bt.refresh()
++	check(val(0) == bt.effect_text(data.card_by_id["purify"]) + " · 약점", "purify 칸 = 기본 수치 + 약점 ('%s')" % val(0))
++	check(MARK in val(0), "간단: dark 상대 purify(light 공격) 약점 표시")
++	check(val_col(0) == C.C_GOLD_HI, "약점 칸 글자색 금색")
++	check(val(1) == bt.effect_text(data.card_by_id["fireball"]), "간단: 비약점 fireball 은 기존 글자 그대로 ('%s')" % val(1))
++	check(not (MARK in val(1)), "간단: dark 상대 fireball 약점 없음")
++	check(val_col(1) == C.C_TEXT, "비약점 칸 글자색 기본")
++	check(val(2) == bt.effect_text(data.card_by_id["heal"]) and not (MARK in val(2)), "간단: 약점 원소지만 회복(heal)은 약점 없음 ('%s')" % val(2))
++	check(val(3) == "방어 %d" % int(data.rules["fallback_guard"]) and not (MARK in val(3)), "간단: 기본 방어 칸 약점 없음 ('%s')" % val(3))
++	check(not hand_has_mark(), "손패 카드에는 약점 글자 없음 (A)")
++	check(bt.cards[0]._eff.text == bt.effect_text(data.card_by_id["purify"]), "손패 purify 글자는 기본 수치 그대로")
++	check_detail_unchanged("A", [0, 1, 2, 3])
++	check(not hand_has_mark(), "상세 전환 뒤에도 손패 약점 글자 없음")
 +
-+	# 상세 모드: 기존 event_text 결과 그대로
-+	var pv: Dictionary = run.preview()
-+	bt._toggle_preview()
-+	check(bt.detailed_preview == true, "상세 모드 전환")
-+	for i in 4:
-+		var pe: Dictionary = player_event(pv, i)
-+		check(not pe.is_empty(), "상세: 칸 %d 예측 이벤트 있음" % i)
-+		if not pe.is_empty():
-+			check(val(i) == bt.event_text(pe), "상세: 칸 %d 문구 = event_text (실제: %s / 기대: %s)" % [i, val(i), bt.event_text(pe)])
-+	var pe0: Dictionary = player_event(pv, 0)
-+	check(pe0.get("weak", false) == true, "엔진 판정: 정화는 약점")
-+	check(val(0) == "피해 %d 약점" % int(pe0["damage"]), "상세: 기존 형식 '피해 N 약점' 유지 (실제: %s)" % val(0))
-+	check(val(1) == "피해 %d" % int(player_event(pv, 1)["damage"]), "상세: 비약점은 '피해 N' (실제: %s)" % val(1))
-+	check(not (" · 약점" in val(0)), "상세: 간단 모드용 구분자가 섞이지 않음")
-+	check(val_color(0).is_equal_approx(C.C_TEXT), "상세: 칸 색은 기존대로 기본색")
-+	check_hand_clean("A 상세")
-+	bt._toggle_preview()
-+	check(bt.detailed_preview == false and val(0) == "피해 14 · 약점", "간단 모드로 되돌리면 다시 약점 표시")
-+
-+	# 처치 후 미실행 칸: 약점 공격이어도 흐린 색 유지
-+	run.plan.clear()
++	# --- A2. 처치 후 미실행 칸: 약점이어도 흐린 색(C_DIM) 유지
 +	run.state.enemy_hp = 1
-+	bt.on_card_pressed(1)
-+	bt.on_card_pressed(0)
-+	pv = run.preview()
-+	check(player_event(pv, 1).is_empty(), "처치 후 칸은 실행되지 않음(전제)")
-+	check("약점" in val(1), "처치 후 미실행 약점 칸도 문구는 유지 (실제: %s)" % val(1))
-+	check(val_color(1).is_equal_approx(C.C_DIM), "처치 후 미실행 칸은 흐린 색 유지")
++	run.plan.clear()
++	run.plan.add_card(0)
++	run.plan.add_card(4)
++	bt.refresh()
++	check(MARK in val(0) and val_col(0) == C.C_GOLD_HI, "처치하는 약점 칸은 금색")
++	run.plan.clear()
++	run.plan.add_card(1)
++	run.plan.add_card(0)
++	bt.refresh()
++	check(MARK in val(1), "처치 후 칸도 글자는 약점 표시 ('%s')" % val(1))
++	check(val_col(1) == C.C_DIM, "처치 후 미실행 약점 칸은 흐린 색 유지")
++	check_detail_unchanged("A2", [0, 1])
 +
-+	# ---------- B. 용암 골렘(땅) 보스 : 폭풍 칼날(바람·피해)=약점
-+	await open_battle("lava_golem", "boss", ["blade", "fireball", "wall", "heal", "rock", "bolt"])
-+	check(run.state.enemy_element == "earth", "lava_golem 은 땅 속성")
-+	bt.on_card_pressed(0)
-+	bt.on_card_pressed(1)
-+	bt.on_card_pressed(2)
-+	check("약점" in val(0), "간단: 골렘 상대 폭풍 칼날 칸에 '약점' (실제: %s)" % val(0))
-+	check(val(0).begins_with(bt.effect_text(data.card_by_id["blade"])), "폭풍 칼날 칸은 기본 수치로 시작 (실제: %s)" % val(0))
-+	check(fits(0), "폭풍 칼날 칸 문구가 칸 폭 안")
-+	check(not ("약점" in val(1)), "간단: 골렘 상대 화염구 칸에 '약점' 없음")
-+	check(val(2) == "방어 26" and not ("약점" in val(2)), "간단: 대지 방벽 칸 그대로 (실제: %s)" % val(2))
-+	check(val(3) == "대기", "간단: 남은 빈 칸 '대기'")
-+	check_hand_clean("B")
++	# --- B. 용암 골렘(earth, 보스): 바람 공격 약점. 나머지 빈 칸은 대기
++	await open_battle("lava_golem", ["blade", "gust", "wall", "heal", "fireball", "bolt"], "boss")
++	check(run.state.enemy_element == "earth", "lava_golem 은 earth")
++	run.plan.add_card(0)
++	run.plan.add_card(4)
++	bt.refresh()
++	check(MARK in val(0), "간단: earth 상대 blade(wind 공격) 약점 표시 ('%s')" % val(0))
++	check(not (MARK in val(1)), "간단: earth 상대 fireball 약점 없음")
++	check(val(2) == "대기" and val(3) == "대기", "남은 칸은 대기")
++	check(not hand_has_mark(), "손패 카드에는 약점 글자 없음 (B)")
++	check_detail_unchanged("B", [0, 1])
 +
-+	# ---------- C. 화염 야수(불) : 물의 파동=약점 / 침식(물·노출)=비공격 / 융합 침식 붕괴(물·노출 후 피해)=약점 / 융합 첫 칸
-+	await open_battle("flame_beast", "normal", ["wave", "erosion", "wave", "rock", "heal", "bolt"])
-+	check(run.state.enemy_element == "fire", "flame_beast 는 불 속성")
-+	bt.on_card_pressed(0)
-+	bt.on_card_pressed(1)
-+	bt.on_card_pressed(2)
-+	bt.on_card_pressed(3)
-+	check(val(0) == "피해 18 · 약점", "간단: 물의 파동(약점) 칸 (실제: %s)" % val(0))
-+	check(val(1) == "노출 6", "간단: 침식(약점 원소·비공격) 칸 = '노출 6' (실제: %s)" % val(1))
-+	check(not ("약점" in val(3)), "간단: 바위(비약점) 칸에 '약점' 없음 (실제: %s)" % val(3))
-+	bt.on_fuse(2)
-+	check(run.plan.is_fusion_start(2), "물+땅 융합 성립")
-+	check(val(2) == "융합 대기 ▶", "간단: 융합 첫 칸 = '융합 대기 ▶' (실제: %s)" % val(2))
-+	check(not ("약점" in val(2)), "간단: 융합 첫 칸에 '약점' 없음")
-+	check(bt.slot_nodes[3]["name"].text == "침식 붕괴", "융합 뒤 칸은 침식 붕괴 (실제: %s)" % bt.slot_nodes[3]["name"].text)
-+	check("약점" in val(3), "간단: 약점 원소 공격 융합 칸에 '약점' (실제: %s)" % val(3))
-+	check(val(3).begins_with("노출 8 후 피해 32"), "간단: 융합 칸은 기본 수치로 시작 (실제: %s)" % val(3))
-+	check(fits(3), "침식 붕괴 칸 문구가 칸 폭 안 (%.1f / %.1f, '%s')" % [text_width(3), bt.slot_nodes[3]["val"].size.x, val(3)])
-+	check(val_color(3).is_equal_approx(C.C_GOLD_HI), "간단: 약점 융합 칸 강조색")
-+	check_hand_clean("C")
-+	pv = run.preview()
-+	bt._toggle_preview()
-+	for i in [0, 1, 3]:
-+		var pe: Dictionary = player_event(pv, i)
-+		check(not pe.is_empty() and val(i) == bt.event_text(pe), "상세(C): 칸 %d 문구 = event_text (실제: %s)" % [i, val(i)])
-+	check(val(2) == "융합 대기 ▶", "상세(C): 융합 첫 칸 그대로")
-+	bt._toggle_preview()
++	# --- C. 화염 짐승(fire): 물 공격·물 융합(침식 붕괴) 약점, 물 노출(erosion)·융합 첫 칸은 아님
++	await open_battle("flame_beast", ["wave", "rock", "erosion", "wave", "fireball", "wall"])
++	check(run.state.enemy_element == "fire", "flame_beast 는 fire")
++	run.plan.add_card(0)
++	run.plan.add_card(1)
++	run.plan.add_card(2)
++	run.plan.add_card(3)
++	check(run.plan.fuse(0, data, run.state.hand), "water|earth 융합")
++	bt.refresh()
++	var recipe: Dictionary = data.get_recipe("water", "earth")
++	check(recipe.get("effect", "") == "expose_damage", "침식 붕괴는 expose_damage")
++	check(val(0) == "융합 대기 ▶" and not (MARK in val(0)), "간단: 융합 첫 칸(fusion_hold) 약점 없음 ('%s')" % val(0))
++	check(val(1) == bt.effect_text(recipe) + " 약점", "간단: 침식 붕괴 칸 = 기본 수치 + 약점 ('%s')" % val(1))
++	check(val_col(1) == C.C_GOLD_HI, "약점 융합 칸 글자색 금색")
++	check(val(2) == bt.effect_text(data.card_by_id["erosion"]) and not (MARK in val(2)), "간단: 약점 원소지만 노출(erosion)은 약점 없음 ('%s')" % val(2))
++	check(MARK in val(3), "간단: fire 상대 wave(water 공격) 약점 표시 ('%s')" % val(3))
++	check(not hand_has_mark(), "손패 카드에는 약점 글자 없음 (C)")
++	check_detail_unchanged("C", [0, 1, 2, 3])
++	check_all_widths("기본 데이터")
 +
-+	# ---------- D. 가장 긴 문구도 칸 폭 안 (방해 수치가 붙는 피해, 노출 후 피해)
-+	var long_dmg := {"effect": "damage", "value": 46, "attack_reduce": 8, "element": "water"}
-+	var long_exp := {"effect": "expose_damage", "value": 32, "expose": 8, "element": "water"}
-+	var lbl: Label = bt.slot_nodes[0]["val"]
-+	for src in [long_dmg, long_exp]:
-+		var t: String = bt._simple_slot_text(src, "fire", lbl)
-+		check(t.begins_with(bt.effect_text(src)) and t.ends_with("약점"), "긴 문구도 기본 수치 + 약점 (실제: %s)" % t)
-+		check(fits(0, t), "긴 문구 '%s' 가 칸 폭 안 (%.1f / %.1f)" % [t, text_width(0, t), lbl.size.x])
-+		print("INFO: '%s' 폭 %.1f / 칸 %.1f" % [t, text_width(0, t), lbl.size.x])
-+		check(bt._simple_slot_text(src, "earth", lbl) == bt.effect_text(src), "비약점 상대면 기본 수치만")
-+	for eff in ["heal", "guard", "expose", "cleanse", "guard_heal"]:
-+		var s2 := {"effect": eff, "value": 10, "heal": 5, "element": "water"}
-+		check(not ("약점" in bt._simple_slot_text(s2, "fire", lbl)), "비공격 효과 %s 에는 '약점' 없음" % eff)
-+		check(not bt._slot_weak(s2, "fire"), "비공격 효과 %s 는 약점 칸이 아님" % eff)
++	# --- D. 실험(fusion_roles): '피해 44 · 방해 8 · 약점' 처럼 가장 긴 글자도 칸 폭 안
++	await open_battle("abyss_wraith", ["fireball", "gust", "wall", "heal", "wave", "rock"], "normal", {"fusion_roles": true, "recipe": "wind_dark"})
++	check(run.state.enemy_element == "wind", "abyss_wraith 는 wind")
++	run.plan.add_card(0)
++	run.plan.add_card(1)
++	check(run.plan.fuse(0, data, run.state.hand), "fire|wind 융합")
++	bt.refresh()
++	check(val(1).contains("방해") and val(1).ends_with(" · 약점"), "실험: 화염 폭풍(방해 포함) 약점 표시 ('%s')" % val(1))
++	check(text_width(val(1)) <= bt.slot_nodes[1]["val"].size.x, "실험: '%s' 폭 %.1f 이 칸 안" % [val(1), text_width(val(1))])
++	check_all_widths("실험 데이터")
++	check_detail_unchanged("D", [0, 1])
++	data.set_experiments({})
 +
 +	bt.queue_free()
-+	await process_frame
++	bt = null
++	run = null
++	data = null
++	for i in 5:
++		await process_frame
 +	print("RESULT: ", passed, " passed, ", failed, " failed")
 +	quit(0 if failed == 0 else 1)
-diff --git a/tests/test_slot_weak.gd.uid b/tests/test_slot_weak.gd.uid
-new file mode 100644
-index 0000000..d5607b6
---- /dev/null
-+++ b/tests/test_slot_weak.gd.uid
-@@ -0,0 +1 @@
-+uid://chxd674jw8p40

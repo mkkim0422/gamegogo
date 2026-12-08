@@ -1,0 +1,51 @@
+{
+  "task": "P0-06",
+  "summary": "tests/sim_exp.gd 에 --reward-policy=first|random|build_fit 을 추가했다(전투 정책과 독립, 생략 시 first 이며 기존 파일명·JSONL 스키마 유지, 알 수 없는 값은 종료 코드 1). 정책은 전투 보상(phase reward)에만 적용하고 보물·시작 유물은 기존대로 첫 칸, random 은 회차 시드로 초기화한 전용 RNG 만 쓴다.\n시드 0~59 에서 A/D_rewards × simple/greedy/survival × first/random/build_fit 18조합(1,080회차)과 기존 호출 회귀 3개를 실행하고, 신규 집계기 automation/tools/aggregate_sim_p0_06.py(P0-02 집계 함수 재사용)로 검산·CSV·JSON·표를 만들었다. 합격 기준 5개 모두 실행·검산으로 ok=true.\n결과: 이 표본에서 A 대 D_rewards 의 승률 차이는 -3.3%p~+3.3%p(60판 중 0~2판), 고유 빌드 서명은 조합마다 53~60/60 으로 두 변형이 거의 구분되지 않았다. build_fit 은 전투 보상 화면의 85~100% 에서 첫 칸을 골라 first 와 크게 다르지 않았다. docs/DEV_REPORT.md 12장에 명령·결과·경로·기준 대조를 기록했다.",
+  "files_changed": [
+    "tests/sim_exp.gd",
+    "tests/sim_reward_p0_06.gd",
+    "tests/test_p0_06.gd",
+    "automation/tools/aggregate_sim_p0_06.py",
+    "docs/DEV_REPORT.md",
+    "captures/sim_p0_06/ (raw 54개, regression 9개, regression_p0_02 5개, logs, p0_06_metrics.csv/.json, p0_06_comparison.csv/.json, p0_06_checks.json, p0_06_tables.md — 약 12MB, 최대 파일 0.9MB)"
+  ],
+  "tests_run": [
+    {"cmd": "\"C:/tools/godot/Godot_v4.7.2-stable_win64_console.exe\" --headless --path . --script res://tests/test_runner.gd", "result": "1110 passed, 0 failed, exit 0, SCRIPT ERROR/Parse Error/ERROR 0건 (captures/sim_p0_06/logs/test_runner.log)"},
+    {"cmd": "\"C:/tools/godot/Godot_v4.7.2-stable_win64_console.exe\" --headless --path . --script res://tests/test_v1.gd", "result": "7063 passed, 0 failed, exit 0, 오류 0건"},
+    {"cmd": "\"C:/tools/godot/Godot_v4.7.2-stable_win64_console.exe\" --headless --path . --script res://tests/test_exp.gd", "result": "2933 passed, 0 failed, exit 0, 오류 0건"},
+    {"cmd": "\"C:/tools/godot/Godot_v4.7.2-stable_win64_console.exe\" --headless --path . --script res://tests/test_v13.gd", "result": "1494 passed, 0 failed, exit 0, 오류 0건"},
+    {"cmd": "\"C:/tools/godot/Godot_v4.7.2-stable_win64_console.exe\" --headless --path . --script res://tests/test_p0_06.gd", "result": "(신규) 101 passed, 0 failed, exit 0, 오류 0건"},
+    {"cmd": "같은 방식으로 test_p0_01 / test_p0_02 / test_p0_03 / test_p0_05", "result": "143 / 171 / 32 / 55 전부 통과, exit 0, 오류 0건"},
+    {"cmd": "python automation/tools/aggregate_sim_p0_06.py --self-test", "result": "(신규) 33 passed, 0 failed, exit 0"},
+    {"cmd": "python automation/tools/aggregate_sim_p0_02.py --self-test", "result": "63 passed, 0 failed, exit 0"},
+    {"cmd": "sim_exp.gd -- --variant=A --policy={simple,greedy,survival} --from=0 --to=60 --out=captures/sim_p0_06/regression --metrics=1", "result": "3개 모두 exit 0 (logs/regression__A__*.log)"},
+    {"cmd": "sim_exp.gd -- --variant={A,D_rewards} --policy={simple,greedy,survival} --from=0 --to=60 --out=captures/sim_p0_06/raw --metrics=1 --reward-policy={first,random,build_fit}", "result": "18개 모두 exit 0, 로그에 SCRIPT ERROR/Parse Error/ERROR 0건 (logs/<변형>__<전투 정책>__<보상 정책>.log)"},
+    {"cmd": "python automation/tools/aggregate_sim_p0_06.py --input captures/sim_p0_06/raw --regression captures/sim_p0_06/regression --baseline captures/sim_v13 --out captures/sim_p0_06", "result": "exit 0. combos=18/18 runs=1080/1080 ok=True, 기준 대조 4종 각 180/180 일치, experiments ok=True"},
+    {"cmd": "위 명령 + --verify", "result": "exit 0. 원자료에서 다시 만든 6개 파일이 기존 파일과 바이트 단위로 같음"},
+    {"cmd": "python automation/tools/aggregate_sim_p0_02.py --input captures/sim_p0_06/regression --baseline captures/sim_v13 --out captures/sim_p0_06/regression_p0_02", "result": "exit 0. baseline[A] ok=True 180/180 (기존 집계기가 새 sim_exp.gd 의 기존 형식 출력으로 계속 동작)"},
+    {"cmd": "sim_opp_p0_05.gd -- --in=captures/sim_p0_06/regression --out=captures/sim_p0_06/regression_p0_02/opportunity_check.json", "result": "exit 0. groups=3 bad_lines=0 checks_ok=true"}
+  ],
+  "evidence": [
+    "기준 1: 옵션 생략 A 180판(3정책×시드 0~59)이 captures/sim_v13/A__{simple,greedy,survival}__0_60.jsonl 과 (정책, 시드)별 원기록 필드 28개 전부 일치(ms·p0_* 제외). --reward-policy=first A 180판도 원기록과 28개 필드 일치, 옵션 생략 실행과는 ms 제외 30개 필드 일치. first D_rewards 180판도 sim_v13 의 D_rewards 원기록과 일치.",
+    "기준 2: test_p0_06 101/101 — 빈 후보(-1, 난수 미사용), 단일 후보, first 첫 칸, build_fit 그룹 우선·저체력 우선(경계 0.45)·동점 앞 칸, random 같은 시드 같은 선택열 및 첫 칸 외 선택, A·D_rewards 같은 입력 같은 선택, 실제 GameRun 에서 정책 호출 전후 rng.state 동일.",
+    "기준 3: 18조합 각 고유 시드 60개, 총 1,080회차, 누락 0·중복 0·타임아웃 0·보상 선택 실패 0. 획득 id ∈ 제시 후보, 칸 번호 일치, 분자·분모·서명 빈도 검산 통과. --verify 재생성 일치. 원자료 사본에서 한 줄 삭제+한 줄 중복 시 집계 명령 exit 1 (logs/aggregate_negative.log).",
+    "기준 4: test_runner/test_v1/test_exp/test_v13 모두 exit 0, 실패 0, SCRIPT ERROR·Parse Error·ERROR 0건.",
+    "기준 5: data/experiments.json default.growth_rewards=false, 실행 meta 9쌍 전부에서 A=기본값이고 A 와 D_rewards 의 차이 키는 growth_rewards 하나. git status --short data 출력 없음(데이터 파일 불변).",
+    "결과(자동 정책 집계, 재미의 근거 아님): 승률 A→D_rewards — simple first 1/60→2/60, random 2→3, build_fit 1→3 / greedy first 55→56, random 58→59, build_fit 56→56 / survival first 45→43, random 46→46, build_fit 44→43.",
+    "고유 빌드 서명(60판 중) A/D_rewards — simple 57/54, 54/53, 54/54; greedy 59/58, 60/60, 58/58; survival 59/58, 59/60, 58/58 (first, random, build_fit 순).",
+    "전투 보상 화면은 조합당 76~93개(회차당 1.27~1.55), 보물 화면 18~21개, 시작 유물 화면 0개. build_fit 의 첫 칸 선택률 85.5~100%. D_rewards+survival+build_fit 은 93개 화면 전부 첫 칸이며 회차 행이 first 와 ms 제외 전 필드에서 같음.",
+    "적용 범위: 보상 정책은 전투 보상(reward)에만 적용, 보물·시작 유물은 기존 첫 칸 유지, 보스 승리 후보는 기존대로 고르지 않음, 상점은 이 경로가 아님 (docs/DEV_REPORT.md 12.2, meta 의 reward_policy_scope)."
+  ],
+  "not_verified": [
+    "화면 확인 안 됨: 전부 헤드리스 실행이라 보상 화면·영상은 보지 못했다(이 작업은 화면 변경 없음).",
+    "시드 0~59 밖의 표본과 통계적 유의성(검정하지 않음). 60판 중 0~2판 차이라 A 와 D_rewards 의 우열은 말할 수 없다.",
+    "build_fit 이 화면마다 그 칸을 고른 이유(당시 체력·보유 유물)는 기록하지 않아 원자료로 재검증하지 못했다. 정책은 단위 검사로만 확인. 보고서 12.1 의 원인 설명 2건은 '추측'으로 표기했다.",
+    "보물·시작 유물·상점에 보상 정책을 적용한 경우는 실행하지 않았다(지시 범위 밖)."
+  ],
+  "needs_human": [
+    "보상 선택이 매 턴의 고민과 이후 전투 방식에 영향을 주는지, 성장에 따라 플레이가 달라지는지, 조합을 발견하는 성취감이 있는지 — A 와 D_rewards 를 직접 플레이해 판단.",
+    "보상 선택 흐름이 조작하기 편하고 몰입을 유지하는지, 반복 계산이나 불필요한 선택이 생기는지, 구매 가치·재도전 의향·경쟁작 대신 선택할 이유.",
+    "보상 화면과 영상의 실제 모습(이번 실행에서 화면 상태는 확인 안 됨).",
+    "회차당 전투 보상 화면이 1.3~1.6개뿐이라 보상 정책으로는 두 변형이 거의 갈리지 않았다. 보물·상점까지 정책을 넓혀 다시 비교할지는 관리자 판단이 필요하다."
+  ]
+}

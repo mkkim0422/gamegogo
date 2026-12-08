@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INFO: greedy 시드 3~6 첫 턴 대조에서 계획이 달라진 수 = 4 / 4
+INFO: survival 시드 3~6 첫 턴 대조에서 계획이 달라진 수 = 4 / 4
+RESULT: 171 passed, 0 failed

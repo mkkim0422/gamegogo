@@ -1,0 +1,91 @@
+{
+  "task": "P1-01",
+  "summary": "slice_capture 에 --mode=timing 을 추가해 기본 카드 12종 + 융합 6종의 VFX 기준점 / 피해·회복 숫자 표시 / HP 라벨 변경 시각을 실제 창(1280x720, 60Hz, 1x)에서 측정했다.\n수정 전 표에서 0.100초를 넘은 마법은 wave 하나(+0.1155 / +0.1164초, 7프레임)였고, spell_fx._wave 의 명중 호출 시점만 첫 물결 도착에 맞춰 +0.0155 / +0.0164초로 줄였다. 나머지 17종 연출은 바꾸지 않았다.\ntiming_before/after.json, outliers.json, wave 전후 PNG 8장, test_p1_01.gd, DEV_REPORT 13절을 남겼다.",
+  "files_changed": [
+    "scripts/dev/slice_capture.gd",
+    "scripts/fx/spell_fx.gd",
+    "scripts/ui/battle_screen.gd",
+    "tests/test_p1_01.gd",
+    "docs/DEV_REPORT.md",
+    "captures/slice/timing/timing_before.json",
+    "captures/slice/timing/timing_after.json",
+    "captures/slice/timing/outliers.json",
+    "captures/slice/timing/shots_before.json",
+    "captures/slice/timing/shots_after.json",
+    "captures/slice/timing/shot_before_wave_*.png (4장, .gitignore 대상)",
+    "captures/slice/timing/shot_after_wave_*.png (4장, .gitignore 대상)",
+    "captures/slice/timing/run_before.log",
+    "captures/slice/timing/run_after.log",
+    "captures/slice/timing/run_shots_after.log",
+    "captures/slice/timing/run_equiv.log",
+    "captures/slice/timing/equiv/_qa_equiv.txt",
+    "captures/slice/timing/_slice_timing_*.txt",
+    "captures/slice/timing/logs/test_*.log"
+  ],
+  "tests_run": [
+    {
+      "cmd": "Godot --path . --resolution 1280x720 res://scenes/slice.tscn -- --mode=timing --label=before  (_wave 수정 전 코드)",
+      "result": "종료 코드 0, 18종, 계측 오류 0, 초과 1종 [wave]"
+    },
+    {
+      "cmd": "Godot --path . --resolution 1280x720 res://scenes/slice.tscn -- --mode=timing --label=after",
+      "result": "종료 코드 0, 18종, 계측 오류 0, wave +0.015546 / +0.016429초, 새 초과 없음, ERROR 0건"
+    },
+    {
+      "cmd": "Godot --path . --resolution 1280x720 res://scenes/slice.tscn -- --mode=timing --label=before|after --shots=wave",
+      "result": "각 PNG 4장 저장, 종료 코드 0"
+    },
+    {
+      "cmd": "Godot --path . --resolution 1280x720 res://scenes/qa.tscn -- --out=captures/slice/timing/equiv --mode=equiv",
+      "result": "17 passed, 0 failed, 종료 코드 0, ERROR 0건"
+    },
+    {
+      "cmd": "Godot --headless --path . --script res://tests/test_runner.gd",
+      "result": "1110 passed, 0 failed, 종료 코드 0, 오류 0건"
+    },
+    {
+      "cmd": "Godot --headless --path . --script res://tests/test_v1.gd",
+      "result": "7063 passed, 0 failed, 종료 코드 0, 오류 0건"
+    },
+    {
+      "cmd": "Godot --headless --path . --script res://tests/test_exp.gd",
+      "result": "2933 passed, 0 failed, 종료 코드 0, 오류 0건"
+    },
+    {
+      "cmd": "Godot --headless --path . --script res://tests/test_v13.gd",
+      "result": "1494 passed, 0 failed, 종료 코드 0, 오류 0건"
+    },
+    {
+      "cmd": "Godot --headless --path . --script res://tests/test_p1_01.gd (신규)",
+      "result": "333 passed, 0 failed, 종료 코드 0, 오류 0건"
+    },
+    {
+      "cmd": "Godot --headless --path . --script res://tests/test_p0_01|02|03|05|06.gd",
+      "result": "143 / 171 / 32 / 55 / 101 전부 통과, 종료 코드 0 (slice_capture 종료 정리 코드를 넣기 전에 실행)"
+    }
+  ],
+  "evidence": [
+    "수정 전 표: wave 만 abs(간격) > 0.100초 (숫자−VFX +0.115549, HP−VFX +0.116357, VFX f28 → 숫자·HP f35). 수정 전 3번 실행 모두 7프레임 차이",
+    "수정 후 표: wave +0.015546 / +0.016429초 (f28 → f29). 18종 간격 최댓값 0.0520초(water_earth). 수정 후에 새로 넘은 마법 없음",
+    "캡처를 직접 열어 확인: 수정 전 f28 에 첫 물결이 골렘에 닿았는데 HP 300/300·숫자 없음, f34 도 300/300, f35 에 -10 과 290/300. 수정 후 f28 접촉, f29 에 -10 과 290/300",
+    "실제 연출 경로: blade 만 _staged_generic, 나머지 17종 전용 함수, fallback 0종",
+    "wall·erosion·mark 는 피해·회복 숫자와 HP 변화가 없어 null + 사유 기록",
+    "연출 타이밍을 바꾼 코드는 spell_fx._wave 뿐. BattleEngine·RunState·data/*.json 은 건드리지 않음 (git status: 수정 3파일 + 신규 테스트·산출물)",
+    "equiv 17/17 은 _wave 수정 뒤 실행 결과"
+  ],
+  "not_verified": [
+    "wave 외 17종의 화면 캡처는 찍지 않음 (표의 숫자만 있음)",
+    "2x, 품질 낮음·끔, 1080p, 다른 적, 60Hz 외 주사율·낮은 프레임에서의 간격",
+    "전·후 표는 각 1회 실행 값 (수정 후 전체 실행 3회에서 wave +0.0155 ~ +0.0174초, 캡처 실행 5회에서 +0.0163 ~ +0.0203초)",
+    "모니터 표시 지연, 소리와 명중의 시차",
+    "purify 의 빛 파동 고리가 적에게 닿는 시각",
+    "timing 실행 2번에서 종료 직전 'ERROR: resources still in use at exit' 가 나왔고, 종료 전 정리 코드를 넣은 뒤 4번 실행에서는 안 나왔으나 원인은 끝까지 확인하지 못함",
+    "기준점을 '피해·회복을 전달하는 박자'로 정한 것은 구현자의 판단이다. 선행 박자(회오리 시작 등)를 기준으로 하면 fire_wind·water_earth·heal·earth_light·rock 이 0.1초를 넘는다 (DEV_REPORT 13.7, outliers.json 의 reference_only_pre_beats_over_threshold)"
+  ],
+  "needs_human": [
+    "고친 wave 가 실제 플레이에서 명중과 숫자·HP 반응이 한 타격으로 읽히는지",
+    "fire_wind 회오리(숫자까지 0.54초), water_earth 물 스밈, heal 빛기둥, earth_light 암석·빛기둥처럼 숫자보다 먼저 보이는 박자가 어색한지, 숫자를 어느 박자에 붙일지",
+    "타격감·소리·몰입·조작감",
+    "구매 가치, 재플레이 의향, 매 턴 고민의 재미, 성장 체감, 조합 발견의 성취감, 경쟁작 대신 고를 이유, 지루하거나 불필요한 요소"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+ "task": "P0-02",
+ "summary": "tests/sim_exp.gd 에 기본 꺼짐 계측(--metrics=1)을 붙여 카드 사용률·융합 선택률·전략 변화율(단일 턴 대조)·유물 조합 다양성의 정수 카운터와 턴 기록을 captures/sim_p0_02/raw 에 남기게 했다.\nautomation/tools/aggregate_sim_p0_02.py(표준 라이브러리만)가 metrics.csv / metrics.json / baseline_check.json 을 만들고 내부 검산과 --self-test 를 수행한다.\n시드 0~59 × 변형 5(A, F_roles, D_relics, D_rewards, D_combined) × 정책 3 = 900회차를 실행했고, 변형 A 180키의 승패·턴 수가 captures/sim_v13 원기록과 전부 일치했다. 정의와 재현 명령은 docs/DEV_REPORT.md 9장에 적었다.",
+ "files_changed": [
+  "tests/sim_exp.gd",
+  "tests/sim_metrics_p0_02.gd",
+  "tests/test_p0_02.gd",
+  "automation/tools/aggregate_sim_p0_02.py",
+  "docs/DEV_REPORT.md",
+  "captures/sim_p0_02/raw/*.jsonl, *.turns.jsonl, *.meta.json (15조합, 45파일)",
+  "captures/sim_p0_02/metrics.csv",
+  "captures/sim_p0_02/metrics.json",
+  "captures/sim_p0_02/baseline_check.json",
+  "captures/sim_p0_02/logs/*.log"
+ ],
+ "tests_run": [
+  {"cmd": "godot --headless --path . --script res://tests/test_runner.gd", "result": "종료 코드 0, RESULT: 1110 checks passed, 0 failed, 오류 줄 0"},
+  {"cmd": "godot --headless --path . --script res://tests/test_v1.gd", "result": "종료 코드 0, RESULT: 7063 checks passed, 0 failed, 오류 줄 0"},
+  {"cmd": "godot --headless --path . --script res://tests/test_exp.gd", "result": "종료 코드 0, RESULT: 2386 checks passed, 0 failed, 오류 줄 0"},
+  {"cmd": "godot --headless --path . --script res://tests/test_v13.gd", "result": "종료 코드 0, RESULT: 1020 passed, 0 failed, 오류 줄 0"},
+  {"cmd": "godot --headless --path . --script res://tests/test_p0_01.gd", "result": "종료 코드 0, RESULT: 143 passed, 0 failed, 오류 줄 0"},
+  {"cmd": "godot --headless --path . --script res://tests/test_p0_02.gd (신규)", "result": "종료 코드 0, RESULT: 171 passed, 0 failed, 오류 줄 0"},
+  {"cmd": "python automation/tools/aggregate_sim_p0_02.py --self-test", "result": "종료 코드 0, SELF-TEST: 43 passed, 0 failed"},
+  {"cmd": "godot --headless --path . --script res://tests/sim_exp.gd -- --variant=<A|F_roles|D_relics|D_rewards|D_combined> --policy=<simple|greedy|survival> --from=0 --to=60 --out=captures/sim_p0_02/raw --metrics=1 (15회)", "result": "15개 전부 종료, 로그에 ERROR/Parse Error 없음, 회차 행 합계 900"},
+  {"cmd": "python automation/tools/aggregate_sim_p0_02.py --input captures/sim_p0_02/raw --baseline captures/sim_v13 --out captures/sim_p0_02", "result": "종료 코드 0. groups=15 rows=1725 checks_ok=True csv_matches_json=True / baseline ok=True expected=180 matched=180 mismatch=0 missing_base=0 missing_new=0 dup=0"}
+ ],
+ "evidence": [
+  "baseline_check.json: ok=true, expected_keys=180, matched=180, mismatch_count=0, missing_in_baseline=0, missing_in_new=0, duplicate_count=0. 참고 값인 나머지 필드(ms·p0_02 제외) 차이도 0행.",
+  "metrics.json groups[].checks 가 15개 조합 전부 true: 기본 카드 12행·기존 융합 6행 존재, 카드 제출 ≤ 손패 출현, 레시피별 합 = 전체 융합, 전략 변경 ≤ 유효 비교, 조합별 회차 합 = 종료 회차, 비율 재계산 일치, 턴 기록으로 Python 이 다시 센 값 = GDScript 카운터, 계측 중 상태 변경 0.",
+  "metrics.csv 를 다시 읽은 행이 metrics.json rows 와 같음(csv_matches_json=True).",
+  "A 승률: simple 1/60, greedy 55/60, survival 45/60. 회차당 전투 턴: 698/60, 760/60, 1152/60. 미완료(타임아웃) 회차 0.",
+  "A 전략 변화율: greedy 614/760, survival 1054/1152, simple 은 null(policy_without_search). 평가 불가 비교 0건.",
+  "A greedy·survival 에서 fire_wind 융합 제출 0건(분모 558 / 695), erosion 사용률 52/373, 45/591.",
+  "A 유물 고유 조합/종료 회차: simple 57/60, greedy 59/60, survival 59/60.",
+  "집계 명령 종료 코드 직접 확인: 원기록 사본의 턴 수 1개를 바꾸면 종료 코드 1 + mismatches 에 해당 행(greedy 시드 5), 기준 폴더가 없으면 ok=null + 사유. 사본은 worktree 안 임시 폴더에 만들었다가 지움.",
+  "git status 기준 captures/sim_v13 변경 0건, scripts/core·data 변경 0건. 산출물 폴더 전체 6.5MB, 가장 큰 파일 약 460KB."
+ ],
+ "not_verified": [
+  "화면 증거 없음: 이번 작업은 화면을 바꾸지 않는 데이터 산출이라 캡처를 찍지 않았다.",
+  "시드 0~59 밖의 표본과 변형 B / C 3종 / E 는 실행하지 않았다.",
+  "전략 변화율의 대조 상태는 내가 정한 규칙(등급 유지, 남은 체력 비율 유지, 노출·화상·저주 유지, 적별 플래그 초기화)이다. 대조 적은 원소뿐 아니라 체력·방어·패턴도 달라서, 변화의 원인이 약점인지 다른 차이인지는 이 값으로 구분되지 않는다.",
+  "변형 4종의 지표 해석(어느 변형이 나은지)은 하지 않았다. 값은 metrics.csv 에만 있다.",
+  "유물 조합 다양성은 자동 정책이 보상에서 항상 첫 후보를 고른 결과다. 사람이 고를 때의 다양성은 알 수 없다. 원자료에 보상 후보·선택 기록이 없어 보유 결과만 집계했다."
+ ],
+ "needs_human": [
+  "구매 가치, 한 판 뒤 다시 하고 싶은지, 매 턴 고민이 재미있는지, 성장에 따라 플레이가 달라지는지, 조합 발견의 성취감, 경쟁작 대신 고를 이유, 지루하거나 불필요한 요소.",
+  "몰입감·조작감·타격감·소리·그림의 인상 (실제 플레이로만 확인 가능).",
+  "전략 변화율의 대조 상태 규칙(체력 비율 유지 vs 만피 기준 등)이 의도에 맞는지 결정.",
+  "리팩터 확인: 기존 _plan_for 본문을 tests/sim_metrics_p0_02.gd 의 plan_for_state 로 옮겼다(내용 동일, A 180키 일치로 확인). 이 구조를 받아들일지."
+ ]
+}
