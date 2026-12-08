@@ -1,0 +1,1 @@
+comp M_undead_knight: 39장, 주인공 키 282 적 키 280, 손 (651.026, 350.2857), 동작 { "idle": "fallback", "cast": "fallback", "guard": "fallback", "hit": "fallback", "attack": "fallback", "die": "fallback", "defeat": "fallback" } / { "idle": "fallback", "cast": "fallback", "guard": "fallback", "hit": "fallback", "attack": "fallback", "die": "fallback", "defeat": "fallback" }

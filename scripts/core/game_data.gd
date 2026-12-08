@@ -34,7 +34,9 @@ var rules: Dictionary = {}
 var load_errors: Array = []
 ## 게임성 실험 (data/experiments.json). exp 가 비어 있거나 전부 꺼져 있으면 v1.0 과 같은 결과.
 var exp_def: Dictionary = {}
-var exp: Dictionary = {"resonance": false, "recipe": "", "golem_break": false}
+var exp: Dictionary = {"resonance": false, "recipe": "", "golem_break": false, "fusion_roles": false, "growth_relics": false, "growth_rewards": false}
+var _base_fusions: Array = []
+var _base_relics: Array = []
 
 
 func load_all(root_path := "res://", data_path := "data/") -> bool:
@@ -86,13 +88,30 @@ func load_all(root_path := "res://", data_path := "data/") -> bool:
 	for k in ["player_hp", "hand_size", "slots", "free_redeal_per_battle", "fallback_guard", "seed"]:
 		if rules.has(k):
 			rules[k] = int(rules[k])
+	_base_fusions = fusions.duplicate(true)
+	_base_relics = relics.duplicate(true)
 	return load_errors.is_empty()
 
 
 ## 실험 켜기/끄기. cfg: {"resonance": bool, "recipe": "water_light" 또는 "", "golem_break": bool}
 ## 신규 융합은 한 번에 최대 1종만 활성 (기존 6종은 항상 유지).
 func set_experiments(cfg: Dictionary) -> void:
-	exp = {"resonance": bool(cfg.get("resonance", false)), "recipe": String(cfg.get("recipe", "")), "golem_break": bool(cfg.get("golem_break", false))}
+	exp = {"resonance": bool(cfg.get("resonance", false)), "recipe": String(cfg.get("recipe", "")), "golem_break": bool(cfg.get("golem_break", false)),
+		"fusion_roles": bool(cfg.get("fusion_roles", false)), "growth_relics": bool(cfg.get("growth_relics", false)), "growth_rewards": bool(cfg.get("growth_rewards", false))}
+	fusions = _base_fusions.duplicate(true)
+	relics = _base_relics.duplicate(true)
+	if exp_on("fusion_roles"):
+		for f in fusions:
+			var key := String(f["a"]) + "_" + String(f["b"])
+			var patch_values: Dictionary = exp_def["fusion_roles"].get(key, {})
+			f.merge(patch_values, true)
+	if exp_on("growth_relics"):
+		for r in relics:
+			var patch_values: Dictionary = exp_def["growth_relics"].get(r["id"], {})
+			r.merge(patch_values, true)
+	relic_by_id.clear()
+	for r in relics:
+		relic_by_id[r["id"]] = r
 	fusion_by_pair.clear()
 	for f in fusions:
 		fusion_by_pair[pair_key(f["a"], f["b"])] = f

@@ -1,0 +1,7 @@
+턴 1: 적 HP 300 → 266, 내 HP 116, 결과 ongoing
+턴 2: 적 HP 266 → 212, 내 HP 101, 결과 ongoing
+턴 3: 적 HP 212 → 150, 내 HP 79, 결과 ongoing
+턴 4: 적 HP 150 → 88, 내 HP 65, 결과 ongoing
+턴 5: 적 HP 88 → 6, 내 HP 27, 결과 ongoing
+턴 6: 적 HP 6 → 0, 내 HP 27, 결과 victory
+대표 전투 종료: victory (6턴)

@@ -257,8 +257,17 @@ static func resolve_turn(data, state, plan) -> Dictionary:
 				ctx["nth_fusion_damage"] = fusion_damage_n if is_fusion else 0
 				ctx["after_individual_wind"] = prev_ind_wind and is_card
 				var base := val + rb_dmg + int(_relic_sum(data, s, turn_used, "damage_bonus", ctx, trig))
+				if data.exp_on("growth_relics") and s.burn > 0:
+					var catalyst := int(_relic_sum(data, s, turn_used, "burn_catalyst", ctx, trig))
+					if catalyst > 0:
+						var consumed := mini(2, s.burn)
+						s.burn -= consumed
+						base += catalyst * consumed
+						ev["burn_consumed"] = consumed
 				if s.curse > 0 and st.has("curse"):
 					var cb := int(st["curse"].get("bonus_damage", 0))
+					if data.exp_on("growth_relics"):
+						cb += int(_relic_sum(data, s, turn_used, "curse_consume_bonus", ctx, trig))
 					base += cb
 					ev["curse_bonus"] = cb
 					s.curse -= 1
@@ -286,6 +295,14 @@ static func resolve_turn(data, state, plan) -> Dictionary:
 				s.player_hp += gain
 				ev["heal"] = gain
 				healed += gain
+				if data.exp_on("growth_relics") and amount > gain:
+					var overflow_cap := int(_relic_sum(data, s, turn_used, "overheal_guard", ctx, trig))
+					var overflow_guard := mini(overflow_cap, amount - gain)
+					if overflow_guard > 0:
+						s.guard += overflow_guard
+						guard_gained += overflow_guard
+						ev["guard_gain"] = int(ev["guard_gain"]) + overflow_guard
+						ev["overheal_guard"] = overflow_guard
 			if is_fusion and src.has("end_heal"):
 				end_heal_pending += int(src["end_heal"])
 				ev["end_heal"] = int(src["end_heal"])
@@ -300,7 +317,10 @@ static func resolve_turn(data, state, plan) -> Dictionary:
 			# 상태 효과 부여 (원소 + 효과 종류 기준, 전부 상한 있음)
 			if not st.is_empty() and kind != "guard" and s.enemy_hp > 0:
 				if _apply_status(st, "burn", el, eff):
-					s.burn = mini(int(st["burn"]["max_stacks"]), s.burn + int(st["burn"].get("stacks_per_hit", 1)))
+					var burn_gain := int(st["burn"].get("stacks_per_hit", 1))
+					if data.exp_on("growth_relics") and s.burn + burn_gain < int(st["burn"]["max_stacks"]):
+						burn_gain += int(_relic_sum(data, s, turn_used, "burn_bonus", ctx, trig))
+					s.burn = mini(int(st["burn"]["max_stacks"]), s.burn + burn_gain)
 					ev["status"].append("burn")
 				if _apply_status(st, "curse", el, eff):
 					s.curse = mini(int(st["curse"]["max_stacks"]), s.curse + int(st["curse"].get("stacks_per_hit", 1)))
@@ -313,7 +333,11 @@ static func resolve_turn(data, state, plan) -> Dictionary:
 					ev["status"].append("fortify")
 				if _apply_status(st, "disrupt", el, eff) and disrupt_count < int(st["disrupt"].get("max_per_turn", 1)):
 					disrupt_count += 1
-					disrupt_pending += int(st["disrupt"]["boss_reduction"] if s.enemy_tier == "boss" else st["disrupt"]["reduction"])
+					var disruption := int(st["disrupt"]["boss_reduction"] if s.enemy_tier == "boss" else st["disrupt"]["reduction"])
+					if data.exp_on("growth_relics"):
+						var bonus := int(_relic_sum(data, s, turn_used, "disrupt_bonus", ctx, trig))
+						disruption += mini(2, bonus) if s.enemy_tier == "boss" else bonus
+					disrupt_pending += disruption
 					ev["status"].append("disrupt")
 		prev_ind_wind = this_ind_wind
 		ev["enemy_hp"] = s.enemy_hp

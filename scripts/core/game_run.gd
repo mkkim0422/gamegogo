@@ -96,7 +96,7 @@ func enter(idx: int) -> bool:
 			phase = "treasure"
 			var cfg: Dictionary = data.dungeon["rewards"]["treasure"]
 			pending = {"gold": rng.randi_range(int(cfg["gold"][0]), int(cfg["gold"][1])), "aether": 0,
-				"relic_choices": roll_relics(int(cfg["relic_choices"])), "title": "보물 상자"}
+				"relic_choices": roll_relics(int(cfg["relic_choices"]), [], true), "title": "보물 상자"}
 			gold += int(pending["gold"])
 		"event":
 			phase = "event"
@@ -148,7 +148,7 @@ func finish_battle(session) -> void:
 		nchoice = int(rw["first_battle"]["relic_choices"])
 	gold += g
 	aether_earned += ae
-	pending = {"gold": g, "aether": ae, "relic_choices": roll_relics(nchoice), "title": "전투 승리"}
+	pending = {"gold": g, "aether": ae, "relic_choices": roll_relics(nchoice, [], true), "title": "전투 승리"}
 	phase = "victory" if tier == "boss" else "reward"
 	if tier == "boss":
 		nodes_cleared += 1
@@ -168,7 +168,7 @@ func leave_node() -> void:
 
 # ---------------------------------------------------------------- 유물
 
-func roll_relics(n: int, rarities: Array = []) -> Array:
+func roll_relics(n: int, rarities: Array = [], growth_aware := false) -> Array:
 	var cand: Array = []
 	for r in data.relics:
 		if r["id"] in relics or r.get("consumable", false) or not r.get("available", true):
@@ -176,12 +176,53 @@ func roll_relics(n: int, rarities: Array = []) -> Array:
 		if not rarities.is_empty() and not (r["rarity"] in rarities):
 			continue
 		cand.append(r["id"])
+	if growth_aware and data.exp_on("growth_rewards") and n >= 2:
+		return _growth_reward_choices(cand, n)
 	var out: Array = []
 	while out.size() < n and not cand.is_empty():
 		var k := rng.randi_range(0, cand.size() - 1)
 		out.append(cand[k])
 		cand.remove_at(k)
 	return out
+
+
+## 실험 D: 최대 한 칸만 현재 방향 보정, 별도 생존/전환 선택지. 상점/첫 시작은 기존 추첨.
+func _growth_reward_choices(cand: Array, n: int) -> Array:
+	var cfg: Dictionary = data.exp_def["growth_rewards"]
+	var groups: Dictionary = cfg["groups"]
+	var primary := ""
+	var best := 0
+	for group in groups.keys():
+		if group == "utility":
+			continue
+		var count := 0
+		for id in relics:
+			if id in groups[group]:
+				count += 1
+		if count > best:
+			best = count
+			primary = String(group)
+	var out: Array = []
+	if primary != "":
+		var relevant: Array = cand.filter(func(id): return id in groups[primary])
+		_take_growth_choice(cand, relevant, out)
+	if out.size() < n and float(hp) / maxf(1.0, float(max_hp)) <= float(cfg["low_hp_ratio"]):
+		var survival: Array = cand.filter(func(id): return id in cfg["survival"])
+		_take_growth_choice(cand, survival, out)
+	if out.size() < n and primary != "":
+		var pivot: Array = cand.filter(func(id): return not (id in groups[primary]))
+		_take_growth_choice(cand, pivot, out)
+	while out.size() < n and not cand.is_empty():
+		_take_growth_choice(cand, cand.duplicate(), out)
+	return out
+
+
+func _take_growth_choice(cand: Array, pool: Array, out: Array) -> void:
+	if pool.is_empty():
+		return
+	var id = pool[rng.randi_range(0, pool.size() - 1)]
+	out.append(id)
+	cand.erase(id)
 
 
 ## 중복 불가. 즉시 발동형(소모품)은 보유 목록에 넣지 않고 효과만 적용.

@@ -1,0 +1,67 @@
+{
+  "id": "blade",
+  "element": "wind",
+  "frame_size": [
+    448,
+    448
+  ],
+  "duration_ms": 790,
+  "damage_event_ms": 450,
+  "scale": 1.0,
+  "additive_glow": true,
+  "phases": [
+    {
+      "name": "charge",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "start_ms": 0,
+      "end_ms": 260,
+      "anchor": "caster_hand",
+      "pivot": [
+        224,
+        224
+      ],
+      "scale": 0.72
+    },
+    {
+      "name": "travel",
+      "frames": [
+        4,
+        5,
+        6
+      ],
+      "start_ms": 260,
+      "end_ms": 450,
+      "anchor": "interpolate_hand_to_target",
+      "pivot": [
+        280,
+        224
+      ],
+      "scale": 1
+    },
+    {
+      "name": "impact",
+      "frames": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "start_ms": 450,
+      "end_ms": 790,
+      "anchor": "target_hit",
+      "pivot": [
+        224,
+        224
+      ],
+      "scale": 1
+    }
+  ],
+  "source": "prior_generated_expansion_reformatted_not_new_art",
+  "status": "candidate_not_approved"
+}

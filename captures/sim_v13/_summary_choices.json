@@ -1,0 +1,317 @@
+[
+ {
+  "variant": "A",
+  "policy": "simple",
+  "n": 60,
+  "fire_wind": 39,
+  "wind_fire": 39,
+  "fire_wind_share_pct": 17.2,
+  "fusion_kinds_used": 6,
+  "distinct_relics_seen": 28,
+  "avg_relics": 2.35,
+  "six_exp_relic_holds": 23,
+  "top_relics": {
+   "storm_crown": 8,
+   "stone_seal": 7,
+   "aether_crystal": 7,
+   "life_chalice": 7,
+   "spellbook": 7
+  },
+  "max_healed_run": 152,
+  "max_turns_run": 17
+ },
+ {
+  "variant": "F_roles",
+  "policy": "simple",
+  "n": 60,
+  "fire_wind": 39,
+  "wind_fire": 39,
+  "fire_wind_share_pct": 17.0,
+  "fusion_kinds_used": 6,
+  "distinct_relics_seen": 28,
+  "avg_relics": 2.35,
+  "six_exp_relic_holds": 23,
+  "top_relics": {
+   "storm_crown": 8,
+   "stone_seal": 7,
+   "aether_crystal": 7,
+   "life_chalice": 7,
+   "spellbook": 7
+  },
+  "max_healed_run": 152,
+  "max_turns_run": 17
+ },
+ {
+  "variant": "D_relics",
+  "policy": "simple",
+  "n": 60,
+  "fire_wind": 44,
+  "wind_fire": 39,
+  "fire_wind_share_pct": 19.2,
+  "fusion_kinds_used": 6,
+  "distinct_relics_seen": 29,
+  "avg_relics": 2.35,
+  "six_exp_relic_holds": 36,
+  "top_relics": {
+   "moon_pendant": 10,
+   "sealed_scroll": 9,
+   "fate_ring": 7,
+   "ember_shard": 6,
+   "spellbook": 6
+  },
+  "max_healed_run": 168,
+  "max_turns_run": 17
+ },
+ {
+  "variant": "D_rewards",
+  "policy": "simple",
+  "n": 60,
+  "fire_wind": 39,
+  "wind_fire": 39,
+  "fire_wind_share_pct": 17.1,
+  "fusion_kinds_used": 6,
+  "distinct_relics_seen": 28,
+  "avg_relics": 2.35,
+  "six_exp_relic_holds": 24,
+  "top_relics": {
+   "aether_crystal": 11,
+   "storm_crown": 9,
+   "sun_medallion": 9,
+   "life_chalice": 8,
+   "ivory_dice": 7
+  },
+  "max_healed_run": 184,
+  "max_turns_run": 18
+ },
+ {
+  "variant": "D_combined",
+  "policy": "simple",
+  "n": 60,
+  "fire_wind": 44,
+  "wind_fire": 38,
+  "fire_wind_share_pct": 19.3,
+  "fusion_kinds_used": 6,
+  "distinct_relics_seen": 29,
+  "avg_relics": 2.38,
+  "six_exp_relic_holds": 32,
+  "top_relics": {
+   "sealed_scroll": 9,
+   "life_chalice": 8,
+   "ivory_dice": 8,
+   "sun_medallion": 8,
+   "ember_shard": 7
+  },
+  "max_healed_run": 168,
+  "max_turns_run": 17
+ },
+ {
+  "variant": "A",
+  "policy": "survival",
+  "n": 60,
+  "fire_wind": 0,
+  "wind_fire": 129,
+  "fire_wind_share_pct": 0.0,
+  "fusion_kinds_used": 5,
+  "distinct_relics_seen": 28,
+  "avg_relics": 3.07,
+  "six_exp_relic_holds": 31,
+  "top_relics": {
+   "phoenix_heart": 10,
+   "storm_crown": 10,
+   "fate_ring": 10,
+   "ivory_dice": 9,
+   "armillary": 9
+  },
+  "max_healed_run": 164,
+  "max_turns_run": 26
+ },
+ {
+  "variant": "F_roles",
+  "policy": "survival",
+  "n": 60,
+  "fire_wind": 161,
+  "wind_fire": 86,
+  "fire_wind_share_pct": 21.0,
+  "fusion_kinds_used": 6,
+  "distinct_relics_seen": 28,
+  "avg_relics": 3.13,
+  "six_exp_relic_holds": 31,
+  "top_relics": {
+   "phoenix_heart": 10,
+   "storm_crown": 10,
+   "fate_ring": 10,
+   "ivory_dice": 9,
+   "lucky_clover": 9
+  },
+  "max_healed_run": 146,
+  "max_turns_run": 25
+ },
+ {
+  "variant": "D_relics",
+  "policy": "survival",
+  "n": 60,
+  "fire_wind": 0,
+  "wind_fire": 137,
+  "fire_wind_share_pct": 0.0,
+  "fusion_kinds_used": 5,
+  "distinct_relics_seen": 29,
+  "avg_relics": 3.07,
+  "six_exp_relic_holds": 42,
+  "top_relics": {
+   "ritual_dagger": 12,
+   "moon_pendant": 11,
+   "sealed_scroll": 11,
+   "spellbook": 9,
+   "fate_ring": 8
+  },
+  "max_healed_run": 178,
+  "max_turns_run": 29
+ },
+ {
+  "variant": "D_rewards",
+  "policy": "survival",
+  "n": 60,
+  "fire_wind": 0,
+  "wind_fire": 132,
+  "fire_wind_share_pct": 0.0,
+  "fusion_kinds_used": 5,
+  "distinct_relics_seen": 28,
+  "avg_relics": 3.08,
+  "six_exp_relic_holds": 36,
+  "top_relics": {
+   "stone_seal": 11,
+   "life_chalice": 11,
+   "aether_crystal": 10,
+   "sun_medallion": 10,
+   "coral_pendant": 10
+  },
+  "max_healed_run": 152,
+  "max_turns_run": 27
+ },
+ {
+  "variant": "D_combined",
+  "policy": "survival",
+  "n": 60,
+  "fire_wind": 164,
+  "wind_fire": 98,
+  "fire_wind_share_pct": 21.1,
+  "fusion_kinds_used": 6,
+  "distinct_relics_seen": 29,
+  "avg_relics": 3.08,
+  "six_exp_relic_holds": 35,
+  "top_relics": {
+   "spellbook": 14,
+   "sealed_scroll": 14,
+   "ritual_dagger": 12,
+   "linked_rings": 11,
+   "lantern": 9
+  },
+  "max_healed_run": 142,
+  "max_turns_run": 26
+ },
+ {
+  "variant": "A",
+  "policy": "greedy",
+  "n": 60,
+  "fire_wind": 0,
+  "wind_fire": 144,
+  "fire_wind_share_pct": 0.0,
+  "fusion_kinds_used": 5,
+  "distinct_relics_seen": 28,
+  "avg_relics": 2.98,
+  "six_exp_relic_holds": 29,
+  "top_relics": {
+   "storm_crown": 10,
+   "fate_ring": 10,
+   "ivory_dice": 9,
+   "phoenix_heart": 9,
+   "life_chalice": 8
+  },
+  "max_healed_run": 120,
+  "max_turns_run": 18
+ },
+ {
+  "variant": "F_roles",
+  "policy": "greedy",
+  "n": 60,
+  "fire_wind": 106,
+  "wind_fire": 73,
+  "fire_wind_share_pct": 18.0,
+  "fusion_kinds_used": 6,
+  "distinct_relics_seen": 28,
+  "avg_relics": 2.98,
+  "six_exp_relic_holds": 29,
+  "top_relics": {
+   "storm_crown": 10,
+   "fate_ring": 10,
+   "ivory_dice": 9,
+   "phoenix_heart": 9,
+   "life_chalice": 8
+  },
+  "max_healed_run": 102,
+  "max_turns_run": 18
+ },
+ {
+  "variant": "D_relics",
+  "policy": "greedy",
+  "n": 60,
+  "fire_wind": 0,
+  "wind_fire": 135,
+  "fire_wind_share_pct": 0.0,
+  "fusion_kinds_used": 5,
+  "distinct_relics_seen": 29,
+  "avg_relics": 2.97,
+  "six_exp_relic_holds": 41,
+  "top_relics": {
+   "ritual_dagger": 12,
+   "moon_pendant": 11,
+   "sealed_scroll": 10,
+   "spellbook": 9,
+   "fate_ring": 8
+  },
+  "max_healed_run": 93,
+  "max_turns_run": 17
+ },
+ {
+  "variant": "D_rewards",
+  "policy": "greedy",
+  "n": 60,
+  "fire_wind": 0,
+  "wind_fire": 150,
+  "fire_wind_share_pct": 0.0,
+  "fusion_kinds_used": 5,
+  "distinct_relics_seen": 28,
+  "avg_relics": 3.02,
+  "six_exp_relic_holds": 33,
+  "top_relics": {
+   "life_chalice": 11,
+   "stone_seal": 10,
+   "aether_crystal": 10,
+   "sun_medallion": 10,
+   "coral_pendant": 10
+  },
+  "max_healed_run": 102,
+  "max_turns_run": 18
+ },
+ {
+  "variant": "D_combined",
+  "policy": "greedy",
+  "n": 60,
+  "fire_wind": 105,
+  "wind_fire": 72,
+  "fire_wind_share_pct": 17.9,
+  "fusion_kinds_used": 6,
+  "distinct_relics_seen": 29,
+  "avg_relics": 2.98,
+  "six_exp_relic_holds": 34,
+  "top_relics": {
+   "spellbook": 14,
+   "sealed_scroll": 13,
+   "ritual_dagger": 12,
+   "linked_rings": 10,
+   "lantern": 9
+  },
+  "max_healed_run": 95,
+  "max_turns_run": 17
+ }
+]

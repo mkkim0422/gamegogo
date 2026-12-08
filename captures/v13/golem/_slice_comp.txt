@@ -1,0 +1,1 @@
+comp golemtrial: 37장, 주인공 키 235 적 키 312, 손 (625.855, 390.5714), 동작 { "idle": "fallback", "cast": "fallback", "guard": "fallback", "hit": "fallback", "attack": "fallback", "die": "fallback", "defeat": "fallback" } / { "idle": "fallback", "cast": "fallback", "guard": "fallback", "hit": "fallback", "attack": "clip", "die": "fallback", "defeat": "fallback" }

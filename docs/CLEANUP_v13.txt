@@ -1,0 +1,16 @@
+1075MB	elemental_godot/captures/slice/video/battle_v12_720p60.avi
+268MB	elemental_godot/captures/video/battle_boss_720p.avi
+59MB	elemental_godot/captures/v13/vfx_rec/blade_cur.avi
+59MB	elemental_godot/captures/v13/vfx_rec/blade_trial.avi
+77MB	elemental_godot/captures/v13/vfx_rec/fire_wind_cur.avi
+76MB	elemental_godot/captures/v13/vfx_rec/fire_wind_trial.avi
+85MB	elemental_godot/captures/v13/vfx_rec/golem_trial.avi
+59MB	elemental_godot/captures/v13/vfx_rec/heal_cur.avi
+60MB	elemental_godot/captures/v13/vfx_rec/heal_trial.avi
+243MB	ELEMENTAL_REVIEW_full.zip
+93MB	ELEMENTAL_REVIEW
+120MB	_incoming_v012
+30MB	_incoming_vslice
+1221MB	_downloads/templates_4.7.2.tpz
+318MB	elemental_godot/captures/v13/comp (비교 시트에 쓰지 않은 중간 프레임 236장, 재생성 가능)
+확보: 3633MB (전 12379MB → 후 16012MB)

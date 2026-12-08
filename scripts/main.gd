@@ -34,7 +34,13 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS   # Esc 는 일시정지 중에도 받는다 (화면들은 PAUSABLE)
 	data = GameData.new()
 	data.load_all("res://")
-	saves = SaveManager.new()
+	# 실험판(--exp=)은 실제 세이브와 분리된 폴더를 쓴다 (실험 규칙으로 만든 런이 본 세이브를 덮어쓰지 않게)
+	var save_base := "user://"
+	for a0 in OS.get_cmdline_user_args():
+		if a0.begins_with("--exp="):
+			save_base = "user://exp/"
+			DirAccess.make_dir_recursive_absolute(save_base)
+	saves = SaveManager.new(save_base)
 	meta = saves.load_meta()
 	if saves.last_recovery == "bak":
 		notice = "설정 파일이 손상되어 백업에서 복구했습니다."
@@ -54,6 +60,8 @@ func _ready() -> void:
 					cfg["resonance"] = true
 				elif tok == "golem":
 					cfg["golem_break"] = true
+				elif tok in ["fusion_roles", "growth_relics", "growth_rewards"]:
+					cfg[tok] = true
 				elif tok.begins_with("recipe:"):
 					cfg["recipe"] = tok.substr(7)
 			data.set_experiments(cfg)
@@ -61,6 +69,8 @@ func _ready() -> void:
 			if data.exp["resonance"]: on.append("공명")
 			if data.exp["recipe"] != "": on.append("신규 융합 " + data.exp["recipe"])
 			if data.exp["golem_break"]: on.append("골렘 갑옷 균열")
+			for flag in ["fusion_roles", "growth_relics", "growth_rewards"]:
+				if data.exp.get(flag, false): on.append(flag)
 			exp_label = "실험판: " + (", ".join(on) if not on.is_empty() else "없음")
 			DisplayServer.window_set_title("ELEMENTAL — " + exp_label)
 		elif a == "--dev-battle":

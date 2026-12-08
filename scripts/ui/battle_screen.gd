@@ -122,6 +122,8 @@ var _anchors: Dictionary = {}
 var _shake_tw: Tween
 var _built := false
 var _summary_text := ""
+var detailed_preview := false
+var preview_btn: Button
 var _cue_key := ""
 var shadows: Array = []
 var _cue_col := Color.WHITE
@@ -484,6 +486,16 @@ func _build_timeline() -> void:
 	summary_lbl.add_theme_color_override("default_color", C.C_TEXT)
 	summary_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sp.add_child(summary_lbl)
+	preview_btn = C.btn(sp, "상세", Rect2(246, 2, 76, 28), _toggle_preview, 20)
+	preview_btn.tooltip_text = "행동별 예상 피해와 방어를 표시합니다"
+
+
+func _toggle_preview() -> void:
+	if busy:
+		return
+	detailed_preview = not detailed_preview
+	preview_btn.text = "간단" if detailed_preview else "상세"
+	refresh()
 
 
 func _build_hand() -> void:
@@ -693,9 +705,9 @@ func refresh() -> void:
 
 	var php_after: int = sm["player_hp_after"]
 	var ehp_after: int = sm["enemy_hp_after"]
-	p_preview_lbl.text = ("예상 → HP %d" % php_after) if filled > 0 else "카드를 골라 행동을 계획하세요"
+	p_preview_lbl.text = ("예상 → HP %d" % php_after) if filled > 0 and detailed_preview else ("카드를 골라 행동을 계획하세요" if filled == 0 else "")
 	p_preview_lbl.add_theme_color_override("font_color", C.C_DIM if filled == 0 else (Color("#FF9A8A") if php_after < st.player_hp else C.C_GREEN))
-	e_preview_lbl.text = ("예상 → %d" % ehp_after) if filled > 0 else ""
+	e_preview_lbl.text = ("예상 → %d" % ehp_after) if filled > 0 and detailed_preview else ""
 	e_preview_lbl.add_theme_color_override("font_color", C.C_GOLD_HI)
 	var t := "[b][color=#B49A65]예상 결과[/color][/b]\n"
 	t += "내 HP %d → [color=%s]%d[/color]" % [sm["player_hp_before"], "#E0574C" if php_after < sm["player_hp_before"] else "#73C978", php_after]
@@ -717,6 +729,12 @@ func refresh() -> void:
 				t += _exp_line(pv)
 			else:
 				t += "[color=#9A9082]방어는 턴 종료 시 소멸[/color]"
+	if not detailed_preview:
+		t = "[b][color=#B49A65]예상 결과[/color][/b]\n"
+		if filled == 0:
+			t += "카드를 선택하세요"
+		else:
+			t += "내 HP %d → %d\n적 HP %d → %d" % [sm["player_hp_before"], php_after, sm["enemy_hp_before"], ehp_after]
 	_summary_text = t
 	summary_lbl.text = t
 
@@ -783,7 +801,7 @@ func _refresh_slot(i: int, pv: Dictionary, row: Array) -> void:
 	d["atk"].position.x = 54 if atk > 0 else 30
 	if atk > 0:
 		var eff_atk: int = int(ee.get("attack_eff", atk))
-		d["atk"].text = ("%d→%d" % [atk, eff_atk]) if eff_atk != atk else str(atk)
+		d["atk"].text = ("%d→%d" % [atk, eff_atk]) if detailed_preview and eff_atk != atk else str(atk)
 		d["atk"].add_theme_color_override("font_color", Color("#FF9A8A"))
 		intent.add_theme_stylebox_override("panel", C.sb(Color(0.34, 0.08, 0.07, 0.95), C.C_RED, 1, 5))
 	else:
@@ -791,7 +809,7 @@ func _refresh_slot(i: int, pv: Dictionary, row: Array) -> void:
 		d["atk"].add_theme_color_override("font_color", C.C_DIM)
 		intent.add_theme_stylebox_override("panel", C.sb(Color(0.1, 0.09, 0.12, 0.95), Color(0.3, 0.28, 0.32), 1, 5))
 	var apv: Label = d["atk_pv"]
-	if plan.filled_count() == 0 or atk == 0:
+	if not detailed_preview or plan.filled_count() == 0 or atk == 0:
 		apv.text = ""
 	elif ee.is_empty():
 		apv.text = "처치로 취소"
@@ -820,7 +838,7 @@ func _refresh_slot(i: int, pv: Dictionary, row: Array) -> void:
 			icon.texture = C.tex("assets/icons/interface/guard.png")
 			name_l.text = "기본 방어"
 			name_l.add_theme_color_override("font_color", C.C_BLUE)
-			val_l.text = event_text(pe) if not pe.is_empty() else "처치 후 생략"
+			val_l.text = (event_text(pe) if not pe.is_empty() else "처치 후 생략") if detailed_preview else "방어 %d" % int(data.rules["fallback_guard"])
 			val_l.add_theme_color_override("font_color", C.C_BLUE)
 			border = C.C_BLUE
 		"fusion_hold":
@@ -837,7 +855,7 @@ func _refresh_slot(i: int, pv: Dictionary, row: Array) -> void:
 			icon.texture = C.tex(src.get("art", ""))
 			name_l.text = src["ko"]
 			name_l.add_theme_color_override("font_color", elc.lightened(0.3))
-			val_l.text = event_text(pe) if not pe.is_empty() else "처치 후 생략"
+			val_l.text = (event_text(pe) if not pe.is_empty() else "처치 후 생략") if detailed_preview else effect_text(src)
 			val_l.add_theme_color_override("font_color", C.C_TEXT if not pe.is_empty() else C.C_DIM)
 			border = C.C_PURPLE if act["kind"] == "fusion" else elc
 	d["box"].add_theme_stylebox_override("panel", C.sb(Color(0.16, 0.14, 0.2, 0.86), border, 2, 8))
@@ -854,26 +872,27 @@ func _refresh_card(i: int) -> void:
 	var up := int(st.upgrades.get(c["id"], 0))
 	cv.set_card(c, up)
 	var val: int = int(c["value"]) + up
-	var det := ""
-	var det_col := C.C_DIM
-	match c["effect"]:
-		"damage":
-			var dm: Dictionary = BattleEngine.calc_damage(data, val, el, st.enemy_element, st.enemy_armor, st.expose)
-			det = "실제 %d" % dm["damage"]
-			if dm["weak"]:
-				det += "·약점"
-				det_col = C.C_GOLD_HI
-		"expose":
-			det = "적 방어 -%d" % val
-		"guard":
-			det = "이번 턴만"
-		"heal":
-			det = "최대 HP까지"
+	var tags: Array = []
+	var descriptions: Array = []
 	var sts: Dictionary = data.statuses()
 	for sn in sts.keys():
 		if sts[sn].get("element", "") == el and c["effect"] in sts[sn].get("on", []):
-			det += ("·" if det != "" else "") + String(sts[sn]["ko"])
-	cv.set_texts(effect_text(c, up), det, det_col)
+			tags.append(String(sts[sn]["ko"]))
+			descriptions.append(String(sts[sn].get("desc", "")))
+	if c["effect"] == "expose":
+		descriptions.append("적 고정 방어를 %d만큼 낮춥니다. 전투 동안 가장 높은 노출 수치 유지." % val)
+	elif c["effect"] == "guard":
+		descriptions.append("이번 턴 동안 피해를 막습니다.")
+	elif c["effect"] == "heal":
+		descriptions.append("최대 HP까지만 회복합니다. 일부 유물은 초과 회복을 활용합니다.")
+	if c.get("cleanse", false):
+		tags.append("정화")
+		descriptions.append("플레이어의 해제 가능한 약화 효과를 제거합니다. 현재 1지역 적은 약화 효과를 부여하지 않습니다.")
+	cv.set_texts(effect_text(c, up), " · ".join(tags), C.C_DIM)
+	cv.tooltip_text = "%s · %s\n%s" % [c["ko"], GameData.ELEMENT_KO.get(el, ""), effect_text(c, up)]
+	for desc in descriptions:
+		cv.tooltip_text += "\n" + String(desc)
+
 	var slot: int = run.plan.slot_of_hand(i)
 	var fused: bool = slot >= 0 and run.plan.fusion_at(slot) >= 0
 	var off: bool = slot < 0 and run.plan.first_empty() < 0 and _pick_mode == ""
@@ -883,7 +902,11 @@ func _refresh_card(i: int) -> void:
 func effect_text(src: Dictionary, up := 0) -> String:
 	match src.get("effect", ""):
 		"damage":
-			return "피해 %d" % (int(src["value"]) + up)
+			var text := "피해 %d" % (int(src["value"]) + up)
+			if src.has("attack_reduce"):
+				var reduction := int(src.get("attack_reduce_boss", src["attack_reduce"]) if run.state.enemy_tier == "boss" else src["attack_reduce"])
+				text += " · 방해 %d" % reduction
+			return text
 		"expose":
 			return "노출 %d" % (int(src["value"]) + up)
 		"guard":
@@ -1563,6 +1586,9 @@ func _set_readonly(on: bool) -> void:
 	hand_root.modulate = Color(0.62, 0.62, 0.68) if on else Color.WHITE
 	exec_lbl.visible = on
 	keys_lbl.visible = not on
+	if is_instance_valid(preview_btn):
+		preview_btn.disabled = on
+		preview_btn.visible = not on
 	if on:
 		summary_lbl.text = _summary_text.replace("예상 결과", "확정된 결과 · 실행 중")
 	for d in slot_nodes:

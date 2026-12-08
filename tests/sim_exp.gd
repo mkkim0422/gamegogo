@@ -18,6 +18,10 @@ const VARIANTS := {
 	"C_dark_water": {"recipe": "dark_water"},
 	"C_wind_dark": {"recipe": "wind_dark"},
 	"E": {"golem_break": true},
+	"F_roles": {"fusion_roles": true},
+	"D_relics": {"growth_relics": true},
+	"D_rewards": {"growth_rewards": true},
+	"D_combined": {"fusion_roles": true, "growth_relics": true, "growth_rewards": true},
 }
 
 var data
@@ -180,4 +184,5 @@ func _run(seed_in: int, policy: String) -> Dictionary:
 	st["outcome"] = g.phase
 	st["hp_end"] = g.hp
 	st["relics"] = g.relics.size()
+	st["relic_ids"] = g.relics.duplicate()
 	return st
