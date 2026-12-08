@@ -152,3 +152,62 @@ func swap(i: int, j: int) -> bool:
 	slots[i] = slots[j]
 	slots[j] = t
 	return true
+
+
+# ---------------------------------------------------------------- v1.0: 묶음 단위 이동
+# 단위 = 단일 칸 또는 융합된 2칸. 융합을 풀지 않고 묶음째 순서를 바꾼다.
+
+func units() -> Array:
+	var out: Array = []
+	var i := 0
+	while i < slot_count:
+		if is_fusion_start(i):
+			out.append({"start": i, "len": 2})
+			i += 2
+		else:
+			out.append({"start": i, "len": 1})
+			i += 1
+	return out
+
+
+func _unit_index(us: Array, slot: int) -> int:
+	for k in us.size():
+		if slot >= us[k]["start"] and slot < us[k]["start"] + us[k]["len"]:
+			return k
+	return -1
+
+
+func _unit_empty(u: Dictionary) -> bool:
+	return u["len"] == 1 and slots[u["start"]]["kind"] == EMPTY
+
+
+func can_move_unit(slot: int, dir: int) -> bool:
+	if slot < 0 or slot >= slot_count:
+		return false
+	var us := units()
+	var a := _unit_index(us, slot)
+	var b := a + dir
+	if a < 0 or b < 0 or b >= us.size():
+		return false
+	return not (_unit_empty(us[a]) and _unit_empty(us[b]))
+
+
+func move_unit(slot: int, dir: int) -> bool:
+	if not can_move_unit(slot, dir):
+		return false
+	var us := units()
+	var a := _unit_index(us, slot)
+	var b := a + dir
+	var t = us[a]
+	us[a] = us[b]
+	us[b] = t
+	var new_slots: Array = []
+	var new_fus: Array = []
+	for u in us:
+		if u["len"] == 2:
+			new_fus.append(new_slots.size())
+		for k in u["len"]:
+			new_slots.append(slots[u["start"] + k])
+	slots = new_slots
+	fusions = new_fus
+	return true
