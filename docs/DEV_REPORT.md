@@ -18,7 +18,7 @@
 | 자동 시뮬레이션 | 6개 변형 × 3개 정책 × 200시드 = 3,600런 (4절) |
 | 테스트 | 회귀 1,110 / 신규 7,063 / 실험 2,386 전부 통과, 스크립트 오류 0 |
 | 실제 클릭 QA | 720p 64/64, 1080p 64/64, 속도·스킵 동일성 17/17 |
-| 실제 영상 | `captures/slice/video/battle_v12_720p60.mp4` (71.8초, 새 구도) |
+| 실제 영상 | `captures/slice/video/battle_v12_720p60_sound.mp4` (71.8초, 새 구도, 소리 포함) |
 | 사람 검증 | **없음.** 영상을 재생해 본 사람도, 플레이한 사람도 없다 |
 
 "기존 지시대로 병행"의 "기존 지시"는 대화에 따로 없어서, 같은 시각 폴더에 들어온 `ELEMENTAL_director_consolidated.zip` 으로 **해석**했다. 그 문서는 "대표 전투 리뉴얼이 끝나고 GPT가 검수한 뒤 적용"이라고 적혀 있지만 사용자가 "병행"을 지시했으므로 사용자 지시를 따랐다. 해석이 틀렸으면 실험 코드는 꺼진 상태라 게임에 영향이 없다.
@@ -173,7 +173,7 @@ D(유물 한 쌍 시험·배분 가중치), 반응 3종, 나머지 적 기믹 3�
 
 | 내용 | 경로 |
 |---|---|
-| **대표 전투 실제 플레이 영상 (새 구도)** | `captures/slice/video/battle_v12_720p60.mp4` (231MB, 소리 없음) |
+| **대표 전투 실제 플레이 영상 (새 구도)** | `captures/slice/video/battle_v12_720p60_sound.mp4` (88MB, H.264 + AAC, 소리 포함) |
 | 같은 영상 원본 (소리 포함) | `captures/slice/video/battle_v12_720p60.avi` (1.13GB — 본 뒤 지워도 됨) |
 | 구도 비교 시트 | `captures/slice/comp/_compare_boss.png`, `_compare_normal.png` |
 | 조작 화면 캡처 | `captures/slice/720p/ui_*.png`, `captures/slice/1080p/ui_*.png` |
@@ -204,10 +204,12 @@ D(유물 한 쌍 시험·배분 가중치), 반응 3종, 나머지 적 기믹 3�
 - 새로 설치한 도구 없음. C 드라이브 여유 약 15GB. 큰 파일: 위 `.avi` 1.13GB, `captures/slice/comp` 385MB(비교용 캡처, 지워도 됨).
 - `C:\game`(Aether Plaza)은 건드리지 않았다(변경 0건 확인).
 
-## 10. 추가 (같은 날, 검수 자료 요청 대응)
+## 10. 추가 (같은 날, 검수 자료 정리 — 새 개발 없음)
 
-- 실험 실제 실행 영상 3개 추가: `captures/slice/video/exp_water_light.mp4`, `exp_dark_water.mp4`, `exp_wind_dark.mp4` (각 약 29초. 공명 → 갑옷 균열 → 신규 융합. 손패·입력 고정, 판정은 실제 엔진).
-- 기존(v1.0) 성장 흐름 화면 영상: `captures/slice/video/run_flow_v10_growth.mp4` (자동 점검 스크립트 주행, 신규 기능 아님).
-- **신규 성장 시스템(실험 D)은 만들지 않았으므로 그 영상은 없다.**
-- 검수 묶음: `C:\민규앱\123\ELEMENTAL_review_v12\` (같은 내용의 `ELEMENTAL_review_v12.zip`, 603MB). 현황표는 그 안의 `5_STATUS.md`.
+- 영상을 전부 소리 포함 MP4(H.264 + AAC)로 다시 만들었다. 소리 없는 MP4는 지웠다. 변환용 ffmpeg 를 `C:	oolsfmpeg_pip` 에 설치했다(101MB, 폴더만 지우면 제거됨).
+- 실험 실제 실행 영상 3개: `captures/slice/video/exp_water_light.mp4`, `exp_dark_water.mp4`, `exp_wind_dark.mp4` (각 약 29초. 공명 → 갑옷 균열 → 신규 융합. 손패·입력 고정, 판정은 실제 엔진).
+- 기존(v1.0) 흐름 화면 영상: `captures/slice/video/run_flow_v10.mp4` (자동 점검 스크립트 주행, 신규 기능 아님, 장면이 건너뜀).
+- **신규 유물 성장(실험 D)·신규 보상(실험 F)은 만들지 않았으므로 그 영상은 없다.**
+- 검수 묶음: `C:\민규앱S\ELEMENTAL_REVIEW.zip` (255MB, 풀린 폴더 `ELEMENTAL_REVIEW\`). 현황표는 그 안의 `09_STATUS.md`.
 - 캐릭터 원본 이미지 확인 결과: 몸통 알파가 255가 아니라 251~253 (원인 확인 안 됨).
+- 성장 밸런스만 따로 본 시뮬레이션(유물별 기여·빌드별 승률)은 없다.
