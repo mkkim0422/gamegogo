@@ -367,6 +367,41 @@ def test_digest(rdir):
     return out
 
 
+LESSONS_F = AUTO / "LESSONS.md"
+
+
+def harvest_lessons(state):
+    """끝난 시도의 불합격 사유·게이트 실패를 LESSONS.md 에 쌓는다 (AI 추가 호출 없음, 중복 제외).
+    다음 지시서·구현·검수 요청문에 최근 것이 들어가 같은 실수를 반복하지 않게 한다."""
+    seen = set(state.setdefault("lessons_seen", []))
+    new = []
+    for tid, ts in state.get("tasks", {}).items():
+        for h in ts.get("history", []):
+            v = h.get("verdict", "")
+            if v not in ("fail", "hold", "invalid"):
+                continue
+            src = "게이트" if h.get("gate_problems") else "검수(%s)" % h.get("reviewer", "-")
+            for f in (h.get("gate_problems") or h.get("fixes") or [])[:5]:
+                f = " ".join(str(f).split())[:300]
+                key = "%s|%s" % (tid, f[:80])
+                if f and key not in seen:
+                    seen.add(key)
+                    new.append("- [%s %d회차 %s] %s" % (tid, h.get("attempt", 0), src, f))
+    if new:
+        head = "" if LESSONS_F.exists() else "# 누적 교훈 (자동 기록 — 이전 작업에서 불합격·실패한 이유)\n\n"
+        with open(LESSONS_F, "a", encoding="utf-8") as fo:
+            fo.write(head + "\n".join(new) + "\n")
+        state["lessons_seen"] = sorted(seen)
+        log("교훈 %d건 기록" % len(new))
+
+
+def lessons_text(limit=30):
+    if not LESSONS_F.exists():
+        return "(아직 없음)"
+    lines = [l for l in LESSONS_F.read_text(encoding="utf-8", errors="replace").splitlines() if l.startswith("- ")]
+    return "\n".join(lines[-limit:]) or "(아직 없음)"
+
+
 def code_map():
     """파일을 못 읽는 에이전트용 코드 지도: 파일 목록, 함수 서명, 실험 데이터, 최신 보고서 앞부분."""
     out = RUNS / "_codemap.txt"
@@ -407,6 +442,9 @@ def directive_prompt(task, ctx):
 [작업]
 %s
 
+[이전 작업들의 누적 교훈 — 같은 문제가 생기지 않도록 지시서의 범위·합격 기준에 반영하라]
+%s
+
 출력 형식 (마크다운, 한국어, 이 형식만):
 # 지시서 %s
 ## 목표 (3줄 이내)
@@ -414,11 +452,12 @@ def directive_prompt(task, ctx):
 ## 하지 말 것
 ## 합격 기준 (각 항목은 실행 명령 또는 파일 내용으로 기계적으로 확인 가능해야 한다. 최소 3개)
 ## 사람만 확인할 수 있는 것 (재미·몰입·조작감 — 합격 기준에 넣지 말고 따로 적는다)
-""" % (ctx, json.dumps(task, ensure_ascii=False, indent=1), task["id"])
+""" % (ctx, json.dumps(task, ensure_ascii=False, indent=1), lessons_text(), task["id"])
 
 
 def dev_prompt(task, directive, attempt, fixes, run_dir):
     p = "너는 ELEMENTAL(Godot 4, GDScript) 구현 담당이다. 아래 지시서를 구현하고 직접 테스트하라.\n\n" + RULES
+    p += "\n[이전 작업들의 누적 교훈 — 같은 실수를 반복하지 마라]\n" + lessons_text() + "\n"
     p += "\n[지시서]\n" + directive + "\n"
     if fixes:
         p += "\n[이전 시도(%d회차)의 불합격 사유 — 이것부터 고쳐라]\n- " % (attempt - 1) + "\n- ".join(fixes) + "\n"
@@ -449,6 +488,9 @@ def review_prompt(task, directive, run_dir, gate, diff_stat):
 - 구현 담당 보고: %s
 - 테스트 로그: %s 폴더의 test_*.txt
 
+[이전 작업들의 누적 교훈 — 같은 문제가 다시 나타났는지도 확인하라]
+%s
+
 [판정 규칙]
 - 지시서의 합격 기준을 항목별로 확인한다. 하나라도 확인되지 않으면 fail.
 - 기본 규칙 데이터 기본값 변경, 기존 검사 삭제·약화, worktree 밖 변경 흔적, 지어낸 수치가 있으면 fail.
@@ -458,7 +500,7 @@ def review_prompt(task, directive, run_dir, gate, diff_stat):
 
 마지막에 아래 JSON 하나만 출력하라 (다른 JSON 금지):
 {"verdict": "pass|fail|hold", "criteria": [{"item": "합격 기준", "ok": true, "evidence": "확인한 파일·수치"}], "evidence": ["..."], "fixes": ["불합격 시 구체적 수정 지시"], "needs_human": ["..."]}
-""" % (directive, json.dumps(gate, ensure_ascii=False), diff_stat, str(run_dir / "diff.patch"), str(run_dir / "RESULT.json"), str(run_dir))
+""" % (directive, json.dumps(gate, ensure_ascii=False), diff_stat, str(run_dir / "diff.patch"), str(run_dir / "RESULT.json"), str(run_dir), lessons_text())
 
 
 # ------------------------------------------------------------------ 보고서
@@ -497,6 +539,7 @@ def write_report(state, queue, reason=""):
         L.append("- 자료: `automation/runs/%s/`" % t["id"])
     nxt = [t for t in queue["tasks"] if state["tasks"].get(t["id"], {}).get("status", S_NEW) in (S_NEW, S_FIX, S_SENT)]
     L += ["", "## 다음 작업"] + (["- %s %s (%s)" % (t["id"], t["title"], t["priority"]) for t in nxt[:6]] or ["- 대기 중인 작업 없음"])
+    L += ["", "## 누적 교훈 (다음 작업의 지시·구현·검수에 자동 반영)", lessons_text(15)]
     L += ["", "## 이 보고서의 한계", "- 여기의 '검수 통과'는 AI 검수자와 자동 테스트 기준이다. 재미·몰입감·조작감·그래픽 인상은 사람이 플레이해야 확인된다.", "- 실패·롤백 내역은 위 작업별 기록과 `automation/logs/` 에 있다."]
     (AUTO / "MORNING_REPORT.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
@@ -673,6 +716,7 @@ def cmd_run(a):
                 raise StopRun("기준선 테스트 실패 — 무인 개발을 시작하지 않음: " + "; ".join(probs))
             state["baseline"] = {t: r["passed"] for t, r in base.items()}
         save_json(STATE_F, state)
+        harvest_lessons(state)
         ctx = (AUTO / "DIRECTOR_CONTEXT.md").read_text(encoding="utf-8")
         done = 0
         order = {"P0": 0, "P1": 1, "P2": 2}
@@ -709,6 +753,8 @@ def cmd_run(a):
                 ts["note"] = "관리자 오류: %r" % (e,)
                 save_json(STATE_F, state)
             done += 1
+            harvest_lessons(state)
+            save_json(STATE_F, state)
             write_report(state, queue, "진행 중")
     except StopRun as e:
         reason = str(e)
