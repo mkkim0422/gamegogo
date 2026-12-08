@@ -18,7 +18,8 @@ func _init() -> void:
 	data = GameData.new()
 	data.load_all("res://")
 	for t in ["e01_default_off", "e02_resonance_quad", "e03_resonance_triple", "e04_resonance_pairs_diverse",
-			"e05_recipes", "e06_golem_break", "e07_preview_equals_actual", "e08_off_equals_baseline"]:
+			"e05_recipes", "e06_golem_break", "e07_preview_equals_actual", "e08_off_equals_baseline",
+			"e09_card_roles", "e10_fusion_roles_restore"]:
 		_cur = t
 		data.set_experiments({})
 		var before := failed
@@ -346,3 +347,184 @@ func e08_off_equals_baseline() -> void:
 		else:
 			eq(out.size(), base.size(), "턴 수 동일")
 			eq("|".join(out), "|".join(base), "끄면 기준과 완전히 같은 결과")
+
+
+# ---------------------------------------------------------------- P0-03: 감사 후보 (전부 기본 꺼짐)
+
+func fresh_data():
+	var d = GameData.new()
+	d.load_all("res://")
+	return d
+
+
+## 변경 대상 배열·인덱스를 문자열로 (실험을 끈 새 인스턴스와 비교용).
+func snapshot(d) -> Dictionary:
+	var pair_keys: Array = d.fusion_by_pair.keys()
+	pair_keys.sort()
+	var pairs: Array = []
+	for k in pair_keys:
+		pairs.append([k, d.fusion_by_pair[k]])
+	var by_id: Array = []
+	for c in d.cards:
+		by_id.append(d.card_by_id.get(c["id"], {}))
+	return {"cards": JSON.stringify(d.cards), "card_by_id": JSON.stringify(by_id), "card_index_size": d.card_by_id.size(),
+		"deal_pool": JSON.stringify(d.deal_pool), "fusions": JSON.stringify(d.fusions), "fusion_by_pair": JSON.stringify(pairs),
+		"relics": JSON.stringify(d.relics), "exp": JSON.stringify(d.exp)}
+
+
+## 대표 전투 결과: 자동 플레이 요약 문자열 (같은 시드 = 같은 배분).
+func battle_trace(d, seeds: Array) -> String:
+	var out: Array = []
+	for sd in seeds:
+		var r = RunState.new(d, sd)
+		var t := 0
+		while r.run_outcome == "ongoing" and t < 200:
+			t += 1
+			if r.state.outcome == "victory":
+				r.advance_battle()
+				continue
+			r.plan = AutoPlayer.best_plan(d, r.state)
+			out.append(JSON.stringify(r.execute()["summary"]))
+	return "|".join(out)
+
+
+func e09_card_roles() -> void:
+	# 기본 꺼짐: experiments.json default, GameData.exp (로드 전·후) 양쪽
+	check(data.exp_def["default"].has("card_roles"), "experiments.json default 에 card_roles 등록")
+	eq(data.exp_def["default"].get("card_roles", true), false, "experiments.json default.card_roles = false")
+	eq(GameData.new().exp.get("card_roles", true), false, "GameData.exp.card_roles 초기값 false")
+	var fresh = fresh_data()
+	eq(fresh.exp.get("card_roles", true), false, "로드 직후 card_roles false")
+	check(not data.exp_on("card_roles"), "기본 상태에서 card_roles 꺼짐")
+	var base_snap := snapshot(fresh)
+	var base_trace := battle_trace(fresh, [900, 901, 902, 903])
+	eq(snapshot(data), base_snap, "꺼진 상태 = 새 인스턴스")
+	eq(data.card_by_id["erosion"]["effect"], "expose", "기본 침식 = 노출")
+	eq(data.card_by_id["erosion"]["value"], 6, "기본 침식 값 6")
+	check(not data.card_by_id["erosion"].has("expose"), "기본 침식에는 expose 키 없음")
+	var r0 = battle("flame_beast", ["erosion", "wave", "rock", "wall", "heal", "mark"])
+	plan_of(r0, [0])
+	var p0: Dictionary = r0.preview()
+	eq(pev(p0, 0)["damage"], 0, "꺼짐: 침식 피해 0")
+	eq(pev(p0, 0)["expose_set"], 6, "꺼짐: 침식 노출 6")
+
+	# 켰을 때의 효과
+	data.set_experiments({"card_roles": true})
+	check(data.exp_on("card_roles"), "card_roles 켜짐")
+	for k in ["resonance", "golem_break", "fusion_roles", "growth_relics", "growth_rewards"]:
+		eq(data.exp[k], false, "다른 실험 %s 는 꺼진 채" % k)
+	eq(data.exp["recipe"], "", "신규 융합 꺼진 채")
+	var er: Dictionary = data.card_by_id["erosion"]
+	eq(er["effect"], "expose_damage", "켜짐: 침식 = 노출 후 피해")
+	eq(er["value"], 12, "켜짐: 침식 피해 12")
+	eq(er["expose"], 6, "켜짐: 침식 노출 6")
+	check(er["value"] is int and er["expose"] is int, "패치 수치는 정수")
+	eq(data.cards.size(), 12, "카드 12종 유지")
+	eq(data.card_by_id.size(), 12, "id 인덱스 12종")
+	eq(JSON.stringify(data.deal_pool), base_snap["deal_pool"], "배분 풀(순서 포함) 그대로")
+	for c in data.cards:
+		check(is_same(data.card_by_id[c["id"]], c), "id 인덱스가 카드 배열의 같은 사전을 가리킨다 (%s)" % c["id"])
+		if c["id"] != "erosion":
+			eq(JSON.stringify(c), JSON.stringify(fresh.card_by_id[c["id"]]), "다른 카드는 그대로 (%s)" % c["id"])
+	eq(JSON.stringify(data.fusions), base_snap["fusions"], "융합 6종 그대로")
+	eq(JSON.stringify(data.relics), base_snap["relics"], "유물 그대로")
+	eq(data.validate().size(), 0, "켠 상태의 데이터 검증 오류 없음: %s" % str(data.validate()))
+	# 화 속성 적(수에 약함, 방어 0): floor(12 * 1.25) = 15
+	var r1 = battle("flame_beast", ["erosion", "wave", "rock", "wall", "heal", "mark"])
+	plan_of(r1, [0])
+	var p1: Dictionary = r1.preview()
+	eq(pev(p1, 0)["damage"], 15, "켜짐: 화염 포식자에 침식 피해 15 (약점)")
+	eq(pev(p1, 0)["expose_set"], 6, "켜짐: 노출 6 유지")
+	check(pev(p1, 0)["weak"], "약점 표시")
+	eq(JSON.stringify(r1.execute()["summary"]), JSON.stringify(p1["summary"]), "미리보기 = 실제 (같은 resolve_turn 경로)")
+	# 용암 골렘(방어 8): 노출 6 먼저 → 12 - (8 - 6) = 10
+	var r2 = battle("lava_golem", ["erosion", "wave", "rock", "wall", "heal", "mark"])
+	plan_of(r2, [0, 1])
+	var p2: Dictionary = r2.preview()
+	eq(pev(p2, 0)["damage"], 10, "켜짐: 골렘에 침식 피해 10 (노출 먼저)")
+	eq(pev(p2, 1)["damage"], 16, "뒤따르는 물의 파동 18 - 2 = 16")
+	# 암흑 표식 뒤에서는 더 큰 노출을 유지하고 저주를 소모한다
+	var r3 = battle("lava_golem", ["mark", "erosion", "rock", "wall", "heal", "wave"])
+	plan_of(r3, [0, 1])
+	var p3: Dictionary = r3.preview()
+	eq(pev(p3, 1)["expose_set"], 8, "노출은 최대값 유지 (표식 8)")
+	eq(pev(p3, 1)["damage"], 16, "침식 12 + 저주 4 = 16 (방어 8 - 노출 8 = 0)")
+	# 수+토 융합 재료로는 그대로 쓰인다
+	var r4 = battle("lava_golem", ["erosion", "rock", "wave", "wall", "heal", "mark"])
+	plan_of(r4, [0, 1], [0])
+	eq(pev(r4.preview(), 1)["id"], "water_earth", "침식+바위 = 침식 붕괴 그대로")
+	# 강화는 피해에 붙고 노출은 그대로
+	var r5 = RunState.new(data, 7, {"encounters": [{"id": "undead_knight", "tier": "normal"}], "upgrades": {"erosion": 3}})
+	r5.state.hand = ["erosion", "wave", "rock", "wall", "heal", "mark"]
+	plan_of(r5, [0])
+	eq(pev(r5.preview(), 0)["damage"], 15, "강화 +3 은 피해에 (12 + 3)")
+	eq(pev(r5.preview(), 0)["expose_set"], 6, "강화해도 노출 6")
+
+	# 반복 적용: 두 번 켜도 한 번 켠 것과 같다
+	var on_snap := snapshot(data)
+	var on_trace := battle_trace(data, [900, 901, 902, 903])
+	data.set_experiments({"card_roles": true})
+	data.set_experiments({"card_roles": true})
+	eq(snapshot(data), on_snap, "반복 적용해도 같은 데이터")
+	eq(battle_trace(data, [900, 901, 902, 903]), on_trace, "반복 적용해도 같은 전투 결과")
+	check(on_trace != base_trace, "켠 상태의 대표 전투 결과는 기준과 다르다 (효과가 실제로 반영됨)")
+	# 다른 실험으로 바꾸면 card_roles 는 꺼진다
+	data.set_experiments({"fusion_roles": true})
+	eq(data.card_by_id["erosion"]["effect"], "expose", "다른 실험만 켜면 침식은 기본")
+	eq(JSON.stringify(data.cards), base_snap["cards"], "다른 실험만 켜면 카드 배열은 기본")
+
+	# set_experiments({}) 후 복원: 실험을 끈 새 인스턴스와 배열·인덱스·대표 전투 결과 비교
+	data.set_experiments({"card_roles": true})
+	data.set_experiments({})
+	check(not data.exp_on("card_roles"), "끄면 꺼짐")
+	eq(snapshot(data), base_snap, "끄면 카드 배열·id 인덱스·배분 풀·융합·유물이 새 인스턴스와 같다")
+	for c in data.cards:
+		check(is_same(data.card_by_id[c["id"]], c), "복원 뒤에도 인덱스가 배열의 사전을 가리킨다 (%s)" % c["id"])
+	eq(battle_trace(data, [900, 901, 902, 903]), base_trace, "끄면 대표 전투 결과가 새 인스턴스와 같다")
+	eq(data.validate().size(), 0, "끈 상태의 데이터 검증 오류 없음")
+	var r6 = battle("flame_beast", ["erosion", "wave", "rock", "wall", "heal", "mark"])
+	plan_of(r6, [0])
+	eq(JSON.stringify(r6.preview()["summary"]), JSON.stringify(p0["summary"]), "끈 뒤 침식 단독 턴 = 처음과 같다")
+
+
+func e10_fusion_roles_restore() -> void:
+	# 기존 실험 fusion_roles 를 P0-03 후보로 재사용: 기본 꺼짐·효과·반복 적용·복원
+	eq(data.exp_def["default"].get("fusion_roles", true), false, "experiments.json default.fusion_roles = false")
+	eq(GameData.new().exp.get("fusion_roles", true), false, "GameData.exp.fusion_roles 초기값 false")
+	var fresh = fresh_data()
+	var base_snap := snapshot(fresh)
+	var base_trace := battle_trace(fresh, [910, 911, 912, 913])
+	eq(int(data.get_recipe("fire", "wind")["value"]), 46, "기본 화염 폭풍 46")
+	check(not data.get_recipe("fire", "wind").has("attack_reduce"), "기본 화염 폭풍에 방해 없음")
+	data.set_experiments({"fusion_roles": true})
+	eq(data.exp["card_roles"], false, "card_roles 는 꺼진 채")
+	eq(int(data.get_recipe("fire", "wind")["value"]), 44, "켜짐: 화염 폭풍 44")
+	eq(int(data.get_recipe("fire", "wind")["attack_reduce"]), 8, "켜짐: 방해 8")
+	eq(int(data.get_recipe("fire", "wind")["attack_reduce_boss"]), 6, "켜짐: 보스 방해 6")
+	eq(int(data.get_recipe("wind", "fire")["value"]), 50, "집중 화염은 그대로 50")
+	eq(data.fusions.size(), 6, "융합 6종 유지")
+	for f in data.fusions:
+		check(is_same(data.fusion_by_pair[GameData.pair_key(f["a"], f["b"])], f), "순서쌍 인덱스가 융합 배열의 같은 사전을 가리킨다 (%s_%s)" % [f["a"], f["b"]])
+	eq(JSON.stringify(data.cards), base_snap["cards"], "카드는 그대로")
+	# 화염 포식자 1턴: 적 공격 [10, 0, 18, 0]. 슬롯 0·1 융합 → 다음 공격(슬롯 2의 18)이 8 줄어든다
+	var r = battle("flame_beast", ["fireball", "gust", "wall", "heal", "erosion", "mark"])
+	plan_of(r, [0, 1], [0])
+	var p: Dictionary = r.preview()
+	eq(pev(p, 1)["damage"], 44, "켜짐: 화염 폭풍 피해 44")
+	eq(eev(p, 2)["disrupted"], 8, "켜짐: 다음 적 공격 -8")
+	eq(JSON.stringify(r.execute()["summary"]), JSON.stringify(p["summary"]), "미리보기 = 실제")
+	var on_snap := snapshot(data)
+	var on_trace := battle_trace(data, [910, 911, 912, 913])
+	data.set_experiments({"fusion_roles": true})
+	data.set_experiments({"fusion_roles": true})
+	eq(snapshot(data), on_snap, "반복 적용해도 같은 데이터")
+	eq(battle_trace(data, [910, 911, 912, 913]), on_trace, "반복 적용해도 같은 전투 결과")
+	data.set_experiments({})
+	eq(snapshot(data), base_snap, "끄면 융합 배열·순서쌍 인덱스가 새 인스턴스와 같다")
+	for f in data.fusions:
+		check(is_same(data.fusion_by_pair[GameData.pair_key(f["a"], f["b"])], f), "복원 뒤에도 인덱스가 배열의 사전을 가리킨다 (%s_%s)" % [f["a"], f["b"]])
+	eq(battle_trace(data, [910, 911, 912, 913]), base_trace, "끄면 대표 전투 결과가 새 인스턴스와 같다")
+	var r2 = battle("flame_beast", ["fireball", "gust", "wall", "heal", "erosion", "mark"])
+	plan_of(r2, [0, 1], [0])
+	eq(pev(r2.preview(), 1)["damage"], 46, "끈 뒤 화염 폭풍 46")
+	eq(eev(r2.preview(), 2)["disrupted"], 0, "끈 뒤 방해 없음")

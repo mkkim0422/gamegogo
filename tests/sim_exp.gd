@@ -8,6 +8,11 @@ extends SceneTree
 ##   같은 폴더에 <이름>.turns.jsonl(턴별 손패·제출 계획·대조 계획)과 <이름>.meta.json(카드·융합·적 id 목록)을 쓴다.
 ##   예: -- --variant=A --policy=greedy --from=0 --to=60 --out=captures/sim_p0_02/raw --metrics=1
 ##   계측은 상태를 읽기만 하고 회차·전투 RNG 를 쓰지 않는다 (정의: tests/sim_metrics_p0_02.gd).
+## P0-03 감사 계측(기본 꺼짐, --metrics=1 과 함께만 동작): --audit=1 을 붙이면
+##   턴 기록에 "state"(제출 직전 BattleState.to_dict), "fuse_opp"(TurnPlan.can_fuse 기준 합법 융합 id),
+##   "exec"(실제 발동한 행동 [슬롯, 종류, id, 피해]), "after"(턴 뒤 전투 결과) 가 추가되고,
+##   회차 행에 "p0_03"(보상 후보 제시·선택 횟수), meta 에 deal_pool·배분 제외 효과가 추가된다.
+##   --audit 가 없으면 --metrics=1 의 출력 필드는 P0-02 와 같다 (정의: tests/sim_audit_p0_03.gd).
 
 const GameData = preload("res://scripts/core/game_data.gd")
 const GameRun = preload("res://scripts/core/game_run.gd")
@@ -15,6 +20,7 @@ const BattleEngine = preload("res://scripts/core/battle_engine.gd")
 const AutoPlayer = preload("res://scripts/core/auto_player.gd")
 const TurnPlan = preload("res://scripts/core/turn_plan.gd")
 const Metrics = preload("res://tests/sim_metrics_p0_02.gd")
+const Audit = preload("res://tests/sim_audit_p0_03.gd")
 
 const VARIANTS := {
 	"A": {},
@@ -27,10 +33,12 @@ const VARIANTS := {
 	"D_relics": {"growth_relics": true},
 	"D_rewards": {"growth_rewards": true},
 	"D_combined": {"fusion_roles": true, "growth_relics": true, "growth_rewards": true},
+	"G_card_roles": {"card_roles": true},
 }
 
 var data
 var metrics_on := false
+var audit_on := false
 var turn_log: FileAccess = null
 var cur_variant := ""
 
@@ -48,6 +56,8 @@ func _init() -> void:
 		elif a.begins_with("--to="): s1 = int(a.substr(5))
 		elif a.begins_with("--out="): out = a.substr(6)
 		elif a.begins_with("--metrics="): metrics_on = a.substr(10) in ["1", "true", "on"]
+		elif a.begins_with("--audit="): audit_on = a.substr(8) in ["1", "true", "on"]
+	audit_on = audit_on and metrics_on
 	data = GameData.new()
 	data.load_all("res://")
 	var base_fusions: Array = Metrics.base_fusion_ids(data)   # 기본 실험 설정(전부 꺼짐)에서 읽은 기존 융합 id
@@ -65,9 +75,24 @@ func _init() -> void:
 			enemy_ids.append(e["id"])
 		enemy_ids.sort()
 		var mf := FileAccess.open(stem + ".meta.json", FileAccess.WRITE)
-		mf.store_string(JSON.stringify({"variant": variant, "policy": policy, "from": s0, "to": s1,
+		var meta := {"variant": variant, "policy": policy, "from": s0, "to": s1,
 			"card_ids": card_ids, "base_fusion_ids": base_fusions, "enemy_ids_sorted": enemy_ids,
-			"experiments": data.exp, "strategy_search": Metrics.policy_uses_search(policy)}, " "))
+			"experiments": data.exp, "strategy_search": Metrics.policy_uses_search(policy)}
+		if audit_on:
+			var card_info := {}
+			for c in data.cards:
+				card_info[c["id"]] = {"element": c["element"], "effect": c["effect"], "value": int(c["value"])}
+				if c.has("expose"):
+					card_info[c["id"]]["expose"] = int(c["expose"])
+			var pairs := {}
+			for fu in data.fusions:
+				pairs[Metrics.recipe_id(fu)] = {"a": fu["a"], "b": fu["b"], "element": fu["element"], "effect": fu["effect"], "value": int(fu["value"])}
+			meta["audit"] = true
+			meta["deal_pool"] = data.deal_pool.duplicate()
+			meta["deal_excluded_effects"] = Array(GameData.DEAL_EXCLUDED_EFFECTS)
+			meta["card_info"] = card_info
+			meta["fusion_pairs"] = pairs
+		mf.store_string(JSON.stringify(meta, " "))
 		mf.close()
 		turn_log = FileAccess.open(stem + ".turns.jsonl", FileAccess.WRITE)
 	for sd in range(s0, s1):
@@ -93,6 +118,14 @@ func _bump(d: Dictionary, k: String, n := 1) -> void:
 	d[k] = int(d.get(k, 0)) + n
 
 
+## P0-03: 보상 화면 1회의 후보 제시·선택 기록 (자동 정책은 항상 첫 후보를 고른다).
+func _note_reward(a: Dictionary, offered: Array, taken: String) -> void:
+	a["reward_screens"] += 1
+	for id in offered:
+		_bump(a["reward_offered"], id)
+	_bump(a["reward_taken"], taken)
+
+
 func _run(seed_in: int, policy: String) -> Dictionary:
 	var g = GameRun.new(data)
 	g.start(seed_in, {})
@@ -107,6 +140,8 @@ func _run(seed_in: int, policy: String) -> Dictionary:
 	if metrics_on:
 		m = Metrics.new_counters(data, policy)
 		st["p0_02"] = m
+		if audit_on:
+			st["p0_03"] = {"reward_offered": {}, "reward_taken": {}, "reward_screens": 0}
 	var rec: Dictionary = {}
 	for r in data.exp_def.get("recipes", []):
 		if r["id"] == data.exp["recipe"]:
@@ -116,6 +151,8 @@ func _run(seed_in: int, policy: String) -> Dictionary:
 		guard += 1
 		match g.phase:
 			"start_relic":
+				if audit_on:
+					_note_reward(st["p0_03"], g.pending["relic_choices"], g.pending["relic_choices"][0])
 				g.take_reward_relic(g.pending["relic_choices"][0])
 				g.leave_node()
 			"map":
@@ -145,19 +182,27 @@ func _run(seed_in: int, policy: String) -> Dictionary:
 					s.plan = _plan_for(s, policy)
 					if s.plan.filled_count() == 0:
 						s.plan.add_guard()
+					var row: Dictionary = {}
 					if metrics_on:
 						# 제출 직전의 최종 손패·계획 (이 시뮬은 재배분을 쓰지 않는다. 쓰더라도 이 시점은 재배분 후다).
-						var row: Dictionary = Metrics.record_turn(m, data, s.state, s.plan, policy, seq)
+						row = Metrics.record_turn(m, data, s.state, s.plan, policy, seq)
 						row["variant"] = cur_variant
 						row["policy"] = policy
 						row["seed"] = seed_in
 						row["battle"] = battle_no
-						turn_log.store_line(JSON.stringify(row))
+						if audit_on:
+							row["state"] = s.state.to_dict()
+							row["fuse_opp"] = Audit.fuse_opportunities(data, s.state.hand)
 						seq += 1
 					var rs: Dictionary = BattleEngine.resonance_of(data, s.plan, s.state.hand)
 					if not rs.is_empty():
 						_bump(st["reso_turns"], rs["type"])
 					var res: Dictionary = s.execute()
+					if metrics_on:
+						if audit_on:
+							row["exec"] = Audit.executed_actions(res)
+							row["after"] = String(res["summary"]["outcome"])
+						turn_log.store_line(JSON.stringify(row))
 					for e in res["events"]:
 						if e["type"] == "player":
 							match e["kind"]:
@@ -197,6 +242,8 @@ func _run(seed_in: int, policy: String) -> Dictionary:
 			"reward", "treasure":
 				var ch: Array = g.pending.get("relic_choices", [])
 				if not ch.is_empty():
+					if audit_on:
+						_note_reward(st["p0_03"], ch, ch[0])
 					g.take_reward_relic(ch[0])
 				g.leave_node()
 			"shop":

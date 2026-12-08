@@ -1,0 +1,168 @@
+{
+ "audit": true,
+ "base_fusion_ids": [
+  "fire_wind",
+  "wind_fire",
+  "water_earth",
+  "dark_fire",
+  "fire_fire",
+  "earth_light"
+ ],
+ "card_ids": [
+  "fireball",
+  "flare",
+  "wave",
+  "erosion",
+  "gust",
+  "blade",
+  "wall",
+  "rock",
+  "heal",
+  "purify",
+  "mark",
+  "bolt"
+ ],
+ "card_info": {
+  "blade": {
+   "effect": "damage",
+   "element": "wind",
+   "value": 23
+  },
+  "bolt": {
+   "effect": "damage",
+   "element": "dark",
+   "value": 22
+  },
+  "erosion": {
+   "effect": "expose",
+   "element": "water",
+   "value": 6
+  },
+  "fireball": {
+   "effect": "damage",
+   "element": "fire",
+   "value": 20
+  },
+  "flare": {
+   "effect": "damage",
+   "element": "fire",
+   "value": 24
+  },
+  "gust": {
+   "effect": "damage",
+   "element": "wind",
+   "value": 16
+  },
+  "heal": {
+   "effect": "heal",
+   "element": "light",
+   "value": 16
+  },
+  "mark": {
+   "effect": "expose",
+   "element": "dark",
+   "value": 8
+  },
+  "purify": {
+   "effect": "damage",
+   "element": "light",
+   "value": 14
+  },
+  "rock": {
+   "effect": "damage",
+   "element": "earth",
+   "value": 22
+  },
+  "wall": {
+   "effect": "guard",
+   "element": "earth",
+   "value": 26
+  },
+  "wave": {
+   "effect": "damage",
+   "element": "water",
+   "value": 18
+  }
+ },
+ "deal_excluded_effects": [
+  "cleanse"
+ ],
+ "deal_pool": [
+  "fireball",
+  "flare",
+  "wave",
+  "erosion",
+  "gust",
+  "blade",
+  "wall",
+  "rock",
+  "heal",
+  "purify",
+  "mark",
+  "bolt"
+ ],
+ "enemy_ids_sorted": [
+  "abyss_wraith",
+  "flame_beast",
+  "lava_golem",
+  "undead_knight"
+ ],
+ "experiments": {
+  "card_roles": false,
+  "fusion_roles": false,
+  "golem_break": false,
+  "growth_relics": false,
+  "growth_rewards": false,
+  "recipe": "",
+  "resonance": false
+ },
+ "from": 0,
+ "fusion_pairs": {
+  "dark_fire": {
+   "a": "dark",
+   "b": "fire",
+   "effect": "damage",
+   "element": "dark",
+   "value": 48
+  },
+  "earth_light": {
+   "a": "earth",
+   "b": "light",
+   "effect": "guard_heal",
+   "element": "earth",
+   "value": 36
+  },
+  "fire_fire": {
+   "a": "fire",
+   "b": "fire",
+   "effect": "damage",
+   "element": "fire",
+   "value": 54
+  },
+  "fire_wind": {
+   "a": "fire",
+   "b": "wind",
+   "effect": "damage",
+   "element": "fire",
+   "value": 46
+  },
+  "water_earth": {
+   "a": "water",
+   "b": "earth",
+   "effect": "expose_damage",
+   "element": "water",
+   "value": 32
+  },
+  "wind_fire": {
+   "a": "wind",
+   "b": "fire",
+   "effect": "damage",
+   "element": "fire",
+   "value": 50
+  }
+ },
+ "policy": "survival",
+ "strategy_search": true,
+ "to": 60,
+ "variant": "A"
+}

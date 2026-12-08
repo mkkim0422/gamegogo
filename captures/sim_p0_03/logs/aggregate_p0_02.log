@@ -1,0 +1,3 @@
+groups=9 rows=1033 checks_ok=True csv_matches_json=True
+baseline ok=True expected=180 matched=180 mismatch=0 missing_base=0 missing_new=0 dup=0
+exit=0

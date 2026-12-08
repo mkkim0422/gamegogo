@@ -7,6 +7,8 @@ const CARD_EFFECTS := ["damage", "expose", "guard", "heal", "cleanse"]
 const FUSION_EFFECTS := ["damage", "expose_damage", "guard_heal"]
 ## 배분 풀에서 제외하는 효과: 정화는 현재 적이 디버프를 부여하지 않아 실질 효과가 없다 (GAME_DESIGN 판정 순서).
 const DEAL_EXCLUDED_EFFECTS := ["cleanse"]
+## 실험 card_roles 가 켜졌을 때만 카드에 허용하는 효과 (기본 데이터에는 없다).
+const CARD_EFFECTS_EXPERIMENT := ["expose_damage"]
 
 const ELEMENT_KO := {
 	"fire": "화(火)", "water": "수(水)", "earth": "토(土)",
@@ -34,7 +36,8 @@ var rules: Dictionary = {}
 var load_errors: Array = []
 ## 게임성 실험 (data/experiments.json). exp 가 비어 있거나 전부 꺼져 있으면 v1.0 과 같은 결과.
 var exp_def: Dictionary = {}
-var exp: Dictionary = {"resonance": false, "recipe": "", "golem_break": false, "fusion_roles": false, "growth_relics": false, "growth_rewards": false}
+var exp: Dictionary = {"resonance": false, "recipe": "", "golem_break": false, "fusion_roles": false, "growth_relics": false, "growth_rewards": false, "card_roles": false}
+var _base_cards: Array = []
 var _base_fusions: Array = []
 var _base_relics: Array = []
 
@@ -53,13 +56,9 @@ func load_all(root_path := "res://", data_path := "data/") -> bool:
 	relic_by_id.clear()
 	for r in relics:
 		relic_by_id[r["id"]] = r
-	card_by_id.clear()
-	deal_pool.clear()
 	for c in cards:
 		c["value"] = int(c.get("value", 0))
-		card_by_id[c["id"]] = c
-		if not (c["effect"] in DEAL_EXCLUDED_EFFECTS):
-			deal_pool.append(c["id"])
+	_index_cards()
 	exp_def = _read_json(data_dir + "experiments.json", {}, true)
 	for r in exp_def.get("recipes", []):
 		for k in ["value", "expose", "heal", "end_heal", "attack_reduce", "attack_reduce_boss"]:
@@ -88,16 +87,38 @@ func load_all(root_path := "res://", data_path := "data/") -> bool:
 	for k in ["player_hp", "hand_size", "slots", "free_redeal_per_battle", "fallback_guard", "seed"]:
 		if rules.has(k):
 			rules[k] = int(rules[k])
+	_base_cards = cards.duplicate(true)
 	_base_fusions = fusions.duplicate(true)
 	_base_relics = relics.duplicate(true)
 	return load_errors.is_empty()
+
+
+## 카드 배열 → id 인덱스·배분 풀 (load_all 과 set_experiments 가 같은 함수를 쓴다).
+func _index_cards() -> void:
+	card_by_id.clear()
+	deal_pool.clear()
+	for c in cards:
+		card_by_id[c["id"]] = c
+		if not (c["effect"] in DEAL_EXCLUDED_EFFECTS):
+			deal_pool.append(c["id"])
 
 
 ## 실험 켜기/끄기. cfg: {"resonance": bool, "recipe": "water_light" 또는 "", "golem_break": bool}
 ## 신규 융합은 한 번에 최대 1종만 활성 (기존 6종은 항상 유지).
 func set_experiments(cfg: Dictionary) -> void:
 	exp = {"resonance": bool(cfg.get("resonance", false)), "recipe": String(cfg.get("recipe", "")), "golem_break": bool(cfg.get("golem_break", false)),
-		"fusion_roles": bool(cfg.get("fusion_roles", false)), "growth_relics": bool(cfg.get("growth_relics", false)), "growth_rewards": bool(cfg.get("growth_rewards", false))}
+		"fusion_roles": bool(cfg.get("fusion_roles", false)), "growth_relics": bool(cfg.get("growth_relics", false)), "growth_rewards": bool(cfg.get("growth_rewards", false)),
+		"card_roles": bool(cfg.get("card_roles", false))}
+	# 항상 기본 데이터를 먼저 복원한 다음 켜진 패치만 적용한다 (반복 호출·끄기에 잔여 상태 없음).
+	cards = _base_cards.duplicate(true)
+	if exp_on("card_roles"):
+		for c in cards:
+			var card_patch: Dictionary = exp_def["card_roles"].get(c["id"], {})
+			c.merge(card_patch, true)
+			for k in ["value", "expose", "heal"]:
+				if c.has(k):
+					c[k] = int(c[k])
+	_index_cards()
 	fusions = _base_fusions.duplicate(true)
 	relics = _base_relics.duplicate(true)
 	if exp_on("fusion_roles"):
@@ -159,8 +180,10 @@ func validate() -> Array:
 		ids[c["id"]] = true
 		if not (c["element"] in ELEMENTS):
 			errs.append("카드 %s: 알 수 없는 원소 %s" % [c["id"], c["element"]])
-		if not (c["effect"] in CARD_EFFECTS):
+		if not (c["effect"] in CARD_EFFECTS) and not (exp_on("card_roles") and c["effect"] in CARD_EFFECTS_EXPERIMENT):
 			errs.append("카드 %s: 알 수 없는 효과 %s" % [c["id"], c["effect"]])
+		if c["effect"] == "expose_damage" and not c.has("expose"):
+			errs.append("카드 %s: expose 값 없음" % c["id"])
 		if not FileAccess.file_exists(root + String(c.get("art", ""))):
 			errs.append("카드 %s: 아트 없음 %s" % [c["id"], c.get("art", "")])
 	var pairs := {}

@@ -1,0 +1,1303 @@
+{
+ "task": "P0-02",
+ "variant": "A",
+ "compared_fields": [
+  "outcome",
+  "turns"
+ ],
+ "key": [
+  "policy",
+  "seed"
+ ],
+ "policies": [
+  "simple",
+  "greedy",
+  "survival"
+ ],
+ "seed_from": 0,
+ "seed_to_inclusive": 59,
+ "expected_keys": 180,
+ "baseline_rows_A": 180,
+ "new_rows_A": 180,
+ "matched": 180,
+ "mismatch_count": 0,
+ "mismatches": [],
+ "missing_in_baseline": [],
+ "missing_in_new": [],
+ "duplicates": [],
+ "duplicate_count": 0,
+ "rows_with_unreadable_fields": {
+  "baseline": 0,
+  "new": 0
+ },
+ "other_field_diffs_info": {
+  "note": "outcome·turns 외 필드(ms, p0_02 제외) 차이. 판정에는 쓰지 않는 참고 값.",
+  "count": 180,
+  "rows": [
+   {
+    "policy": "simple",
+    "seed": 0,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 1,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 2,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 3,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 4,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 5,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 6,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 7,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 8,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 9,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 10,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 11,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 12,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 13,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 14,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 15,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 16,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 17,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 18,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 19,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 20,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 21,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 22,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 23,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 24,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 25,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 26,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 27,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 28,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 29,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 30,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 31,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 32,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 33,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 34,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 35,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 36,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 37,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 38,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 39,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 40,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 41,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 42,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 43,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 44,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 45,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 46,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 47,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 48,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 49,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 50,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 51,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 52,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 53,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 54,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 55,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 56,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 57,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 58,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "simple",
+    "seed": 59,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 0,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 1,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 2,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 3,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 4,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 5,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 6,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 7,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 8,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 9,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 10,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 11,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 12,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 13,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 14,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 15,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 16,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 17,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 18,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 19,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 20,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 21,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 22,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 23,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 24,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 25,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 26,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 27,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 28,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 29,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 30,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 31,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 32,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 33,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 34,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 35,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 36,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 37,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 38,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 39,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 40,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 41,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 42,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 43,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 44,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 45,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 46,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 47,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 48,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 49,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 50,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 51,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 52,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 53,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 54,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 55,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 56,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 57,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 58,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "greedy",
+    "seed": 59,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 0,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 1,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 2,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 3,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 4,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 5,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 6,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 7,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 8,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 9,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 10,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 11,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 12,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 13,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 14,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 15,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 16,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 17,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 18,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 19,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 20,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 21,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 22,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 23,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 24,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 25,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 26,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 27,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 28,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 29,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 30,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 31,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 32,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 33,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 34,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 35,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 36,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 37,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 38,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 39,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 40,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 41,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 42,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 43,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 44,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 45,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 46,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 47,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 48,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 49,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 50,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 51,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 52,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 53,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 54,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 55,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 56,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 57,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 58,
+    "fields": [
+     "p0_03"
+    ]
+   },
+   {
+    "policy": "survival",
+    "seed": 59,
+    "fields": [
+     "p0_03"
+    ]
+   }
+  ]
+ },
+ "ok": true,
+ "reason": "키 180개 전부 outcome·turns 일치",
+ "baseline_dir": "captures/sim_v13",
+ "input_dir": "captures/sim_p0_03/raw"
+}

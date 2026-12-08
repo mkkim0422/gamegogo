@@ -6,7 +6,8 @@
     "golem_break": false,
     "fusion_roles": false,
     "growth_relics": false,
-    "growth_rewards": false
+    "growth_rewards": false,
+    "card_roles": false
   },
   "resonance": {
     "quad": {
@@ -74,6 +75,14 @@
       "value": 44,
       "attack_reduce": 8,
       "attack_reduce_boss": 6
+    }
+  },
+  "card_roles": {
+    "_doc": "P0-03 감사 후보 (docs/BALANCE_AUDIT.md). 침식: 노출 6 유지 + 수 피해 12 추가. 기본 꺼짐, 채택된 규칙이 아니다.",
+    "erosion": {
+      "effect": "expose_damage",
+      "value": 12,
+      "expose": 6
     }
   },
   "growth_relics": {

@@ -1,0 +1,3 @@
+groups=9 turn_cmp=9 csv_rows=891 blocks=19 checks_ok=True
+check-doc: 문서 AUTO 구간 19개, 다시 만든 표 19개, 불일치 없음, 문서에만 있는 구간 없음
+exit=0

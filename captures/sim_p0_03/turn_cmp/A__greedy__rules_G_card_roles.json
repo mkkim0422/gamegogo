@@ -1,0 +1,2528 @@
+{
+ "actual_illegal": 0,
+ "cards": {
+  "blade": {
+   "guard_by_cond": {
+    "armor<=expose": {
+     "dominated": 65,
+     "dominates": 0,
+     "equal": 3,
+     "tradeoff": 104
+    },
+    "armor>expose": {
+     "dominated": 18,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 90
+    }
+   },
+   "guard_instead": {
+    "dominated": 83,
+    "dominates": 0,
+    "equal": 4,
+    "tradeoff": 194
+   },
+   "picked_individual": 281,
+   "sub": {
+    "dominated": 16,
+    "dominates": 1,
+    "equal": 24,
+    "tradeoff": 28
+   },
+   "sub_by_cond": {
+    "armor<=expose,x_not_weak": {
+     "dominated": 8,
+     "dominates": 1,
+     "equal": 13,
+     "tradeoff": 7
+    },
+    "armor<=expose,x_weak": {
+     "dominated": 1,
+     "dominates": 0,
+     "equal": 5,
+     "tradeoff": 7
+    },
+    "armor>expose,x_not_weak": {
+     "dominated": 3,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 1
+    },
+    "armor>expose,x_weak": {
+     "dominated": 4,
+     "dominates": 0,
+     "equal": 2,
+     "tradeoff": 13
+    }
+   },
+   "sub_by_enemy": {
+    "abyss_wraith|normal": {
+     "dominated": 3,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 0
+    },
+    "flame_beast|elite": {
+     "dominated": 2,
+     "dominates": 0,
+     "equal": 2,
+     "tradeoff": 1
+    },
+    "flame_beast|normal": {
+     "dominated": 4,
+     "dominates": 1,
+     "equal": 7,
+     "tradeoff": 6
+    },
+    "lava_golem|boss": {
+     "dominated": 5,
+     "dominates": 0,
+     "equal": 7,
+     "tradeoff": 20
+    },
+    "undead_knight|elite": {
+     "dominated": 1,
+     "dominates": 0,
+     "equal": 2,
+     "tradeoff": 0
+    },
+    "undead_knight|normal": {
+     "dominated": 1,
+     "dominates": 0,
+     "equal": 5,
+     "tradeoff": 1
+    }
+   },
+   "sub_pairs": 69,
+   "sub_turn_best": {
+    "dominated": 4,
+    "dominates": 1,
+    "equal": 14,
+    "tradeoff": 16
+   },
+   "sub_vs": {
+    "(guard)": {
+     "dominated": 3,
+     "dominates": 1,
+     "equal": 0,
+     "tradeoff": 13
+    },
+    "bolt": {
+     "dominated": 5,
+     "dominates": 0,
+     "equal": 2,
+     "tradeoff": 0
+    },
+    "erosion": {
+     "dominated": 0,
+     "dominates": 0,
+     "equal": 5,
+     "tradeoff": 0
+    },
+    "fireball": {
+     "dominated": 0,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 0
+    },
+    "flare": {
+     "dominated": 2,
+     "dominates": 0,
+     "equal": 2,
+     "tradeoff": 0
+    },
+    "gust": {
+     "dominated": 0,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 0
+    },
+    "heal": {
+     "dominated": 4,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 2
+    },
+    "mark": {
+     "dominated": 0,
+     "dominates": 0,
+     "equal": 2,
+     "tradeoff": 0
+    },
+    "purify": {
+     "dominated": 0,
+     "dominates": 0,
+     "equal": 2,
+     "tradeoff": 0
+    },
+    "rock": {
+     "dominated": 0,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 3
+    },
+    "wall": {
+     "dominated": 2,
+     "dominates": 0,
+     "equal": 5,
+     "tradeoff": 9
+    },
+    "wave": {
+     "dominated": 0,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 1
+    }
+   },
+   "unpicked_in_hand": 39
+  },
+  "bolt": {
+   "guard_by_cond": {
+    "armor<=expose": {
+     "dominated": 73,
+     "dominates": 0,
+     "equal": 16,
+     "tradeoff": 94
+    },
+    "armor>expose": {
+     "dominated": 14,
+     "dominates": 0,
+     "equal": 3,
+     "tradeoff": 54
+    }
+   },
+   "guard_instead": {
+    "dominated": 87,
+    "dominates": 0,
+    "equal": 19,
+    "tradeoff": 148
+   },
+   "picked_individual": 254,
+   "sub": {
+    "dominated": 46,
+    "dominates": 0,
+    "equal": 33,
+    "tradeoff": 58
+   },
+   "sub_by_cond": {
+    "armor<=expose,x_not_weak": {
+     "dominated": 33,
+     "dominates": 0,
+     "equal": 27,
+     "tradeoff": 20
+    },
+    "armor>expose,x_not_weak": {
+     "dominated": 13,
+     "dominates": 0,
+     "equal": 6,
+     "tradeoff": 38
+    }
+   },
+   "sub_by_enemy": {
+    "abyss_wraith|elite": {
+     "dominated": 3,
+     "dominates": 0,
+     "equal": 3,
+     "tradeoff": 0
+    },
+    "abyss_wraith|normal": {
+     "dominated": 7,
+     "dominates": 0,
+     "equal": 6,
+     "tradeoff": 2
+    },
+    "flame_beast|elite": {
+     "dominated": 0,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 4
+    },
+    "flame_beast|normal": {
+     "dominated": 15,
+     "dominates": 0,
+     "equal": 8,
+     "tradeoff": 4
+    },
+    "lava_golem|boss": {
+     "dominated": 14,
+     "dominates": 0,
+     "equal": 9,
+     "tradeoff": 42
+    },
+    "undead_knight|elite": {
+     "dominated": 3,
+     "dominates": 0,
+     "equal": 2,
+     "tradeoff": 6
+    },
+    "undead_knight|normal": {
+     "dominated": 4,
+     "dominates": 0,
+     "equal": 5,
+     "tradeoff": 0
+    }
+   },
+   "sub_pairs": 137,
+   "sub_turn_best": {
+    "dominated": 14,
+    "dominates": 0,
+    "equal": 22,
+    "tradeoff": 25
+   },
+   "sub_vs": {
+    "(guard)": {
+     "dominated": 14,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 25
+    },
+    "blade": {
+     "dominated": 8,
+     "dominates": 0,
+     "equal": 8,
+     "tradeoff": 4
+    },
+    "erosion": {
+     "dominated": 0,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 0
+    },
+    "fireball": {
+     "dominated": 0,
+     "dominates": 0,
+     "equal": 3,
+     "tradeoff": 0
+    },
+    "flare": {
+     "dominated": 1,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 2
+    },
+    "gust": {
+     "dominated": 2,
+     "dominates": 0,
+     "equal": 3,
+     "tradeoff": 0
+    },
+    "heal": {
+     "dominated": 15,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 1
+    },
+    "mark": {
+     "dominated": 2,
+     "dominates": 0,
+     "equal": 3,
+     "tradeoff": 0
+    },
+    "rock": {
+     "dominated": 2,
+     "dominates": 0,
+     "equal": 3,
+     "tradeoff": 15
+    },
+    "wall": {
+     "dominated": 2,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 11
+    },
+    "wave": {
+     "dominated": 0,
+     "dominates": 0,
+     "equal": 6,
+     "tradeoff": 0
+    }
+   },
+   "unpicked_in_hand": 71
+  },
+  "erosion": {
+   "guard_by_cond": {
+    "armor<=expose": {
+     "dominated": 1,
+     "dominates": 0,
+     "equal": 12,
+     "tradeoff": 0
+    },
+    "armor>expose": {
+     "dominated": 2,
+     "dominates": 0,
+     "equal": 6,
+     "tradeoff": 1
+    }
+   },
+   "guard_instead": {
+    "dominated": 3,
+    "dominates": 0,
+    "equal": 18,
+    "tradeoff": 1
+   },
+   "picked_individual": 22,
+   "sub": {
+    "dominated": 469,
+    "dominates": 40,
+    "equal": 78,
+    "tradeoff": 249
+   },
+   "sub_by_cond": {
+    "armor<=expose,x_not_weak": {
+     "dominated": 292,
+     "dominates": 5,
+     "equal": 43,
+     "tradeoff": 77
+    },
+    "armor<=expose,x_weak": {
+     "dominated": 124,
+     "dominates": 12,
+     "equal": 20,
+     "tradeoff": 24
+    },
+    "armor>expose,x_not_weak": {
+     "dominated": 52,
+     "dominates": 19,
+     "equal": 14,
+     "tradeoff": 136
+    },
+    "armor>expose,x_weak": {
+     "dominated": 1,
+     "dominates": 4,
+     "equal": 1,
+     "tradeoff": 12
+    }
+   },
+   "sub_by_enemy": {
+    "abyss_wraith|elite": {
+     "dominated": 7,
+     "dominates": 5,
+     "equal": 4,
+     "tradeoff": 39
+    },
+    "abyss_wraith|normal": {
+     "dominated": 92,
+     "dominates": 2,
+     "equal": 17,
+     "tradeoff": 22
+    },
+    "flame_beast|elite": {
+     "dominated": 1,
+     "dominates": 4,
+     "equal": 1,
+     "tradeoff": 12
+    },
+    "flame_beast|normal": {
+     "dominated": 124,
+     "dominates": 12,
+     "equal": 20,
+     "tradeoff": 24
+    },
+    "lava_golem|boss": {
+     "dominated": 150,
+     "dominates": 9,
+     "equal": 12,
+     "tradeoff": 110
+    },
+    "undead_knight|elite": {
+     "dominated": 4,
+     "dominates": 7,
+     "equal": 7,
+     "tradeoff": 20
+    },
+    "undead_knight|normal": {
+     "dominated": 91,
+     "dominates": 1,
+     "equal": 17,
+     "tradeoff": 22
+    }
+   },
+   "sub_pairs": 836,
+   "sub_turn_best": {
+    "dominated": 97,
+    "dominates": 34,
+    "equal": 51,
+    "tradeoff": 120
+   },
+   "sub_vs": {
+    "(guard)": {
+     "dominated": 21,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 99
+    },
+    "blade": {
+     "dominated": 72,
+     "dominates": 2,
+     "equal": 3,
+     "tradeoff": 25
+    },
+    "bolt": {
+     "dominated": 55,
+     "dominates": 4,
+     "equal": 18,
+     "tradeoff": 21
+    },
+    "fireball": {
+     "dominated": 14,
+     "dominates": 0,
+     "equal": 2,
+     "tradeoff": 1
+    },
+    "flare": {
+     "dominated": 26,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 1
+    },
+    "gust": {
+     "dominated": 45,
+     "dominates": 8,
+     "equal": 6,
+     "tradeoff": 10
+    },
+    "heal": {
+     "dominated": 18,
+     "dominates": 2,
+     "equal": 0,
+     "tradeoff": 4
+    },
+    "mark": {
+     "dominated": 4,
+     "dominates": 2,
+     "equal": 8,
+     "tradeoff": 10
+    },
+    "purify": {
+     "dominated": 43,
+     "dominates": 14,
+     "equal": 6,
+     "tradeoff": 1
+    },
+    "rock": {
+     "dominated": 90,
+     "dominates": 0,
+     "equal": 6,
+     "tradeoff": 15
+    },
+    "wall": {
+     "dominated": 21,
+     "dominates": 0,
+     "equal": 2,
+     "tradeoff": 54
+    },
+    "wave": {
+     "dominated": 60,
+     "dominates": 8,
+     "equal": 23,
+     "tradeoff": 8
+    }
+   },
+   "unpicked_in_hand": 321
+  },
+  "fireball": {
+   "guard_by_cond": {
+    "armor<=expose": {
+     "dominated": 10,
+     "dominates": 0,
+     "equal": 8,
+     "tradeoff": 7
+    },
+    "armor>expose": {
+     "dominated": 4,
+     "dominates": 0,
+     "equal": 2,
+     "tradeoff": 4
+    }
+   },
+   "guard_instead": {
+    "dominated": 14,
+    "dominates": 0,
+    "equal": 10,
+    "tradeoff": 11
+   },
+   "picked_individual": 35,
+   "sub": {
+    "dominated": 64,
+    "dominates": 2,
+    "equal": 25,
+    "tradeoff": 37
+   },
+   "sub_by_cond": {
+    "armor<=expose,x_not_weak": {
+     "dominated": 32,
+     "dominates": 2,
+     "equal": 17,
+     "tradeoff": 18
+    },
+    "armor>expose,x_not_weak": {
+     "dominated": 32,
+     "dominates": 0,
+     "equal": 8,
+     "tradeoff": 19
+    }
+   },
+   "sub_by_enemy": {
+    "flame_beast|elite": {
+     "dominated": 3,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 0
+    },
+    "flame_beast|normal": {
+     "dominated": 11,
+     "dominates": 0,
+     "equal": 7,
+     "tradeoff": 0
+    },
+    "lava_golem|boss": {
+     "dominated": 46,
+     "dominates": 1,
+     "equal": 13,
+     "tradeoff": 34
+    },
+    "undead_knight|elite": {
+     "dominated": 4,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 0
+    },
+    "undead_knight|normal": {
+     "dominated": 0,
+     "dominates": 1,
+     "equal": 0,
+     "tradeoff": 3
+    }
+   },
+   "sub_pairs": 128,
+   "sub_turn_best": {
+    "dominated": 10,
+    "dominates": 2,
+    "equal": 15,
+    "tradeoff": 13
+   },
+   "sub_vs": {
+    "(guard)": {
+     "dominated": 5,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 24
+    },
+    "blade": {
+     "dominated": 13,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 3
+    },
+    "bolt": {
+     "dominated": 5,
+     "dominates": 0,
+     "equal": 7,
+     "tradeoff": 0
+    },
+    "flare": {
+     "dominated": 4,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 0
+    },
+    "gust": {
+     "dominated": 6,
+     "dominates": 1,
+     "equal": 2,
+     "tradeoff": 1
+    },
+    "heal": {
+     "dominated": 9,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 2
+    },
+    "mark": {
+     "dominated": 2,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 0
+    },
+    "purify": {
+     "dominated": 0,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 0
+    },
+    "rock": {
+     "dominated": 12,
+     "dominates": 1,
+     "equal": 2,
+     "tradeoff": 2
+    },
+    "wall": {
+     "dominated": 8,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 5
+    },
+    "wave": {
+     "dominated": 0,
+     "dominates": 0,
+     "equal": 3,
+     "tradeoff": 0
+    }
+   },
+   "unpicked_in_hand": 44
+  },
+  "flare": {
+   "guard_by_cond": {
+    "armor<=expose": {
+     "dominated": 36,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 23
+    },
+    "armor>expose": {
+     "dominated": 10,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 6
+    }
+   },
+   "guard_instead": {
+    "dominated": 46,
+    "dominates": 0,
+    "equal": 1,
+    "tradeoff": 29
+   },
+   "picked_individual": 76,
+   "sub": {
+    "dominated": 29,
+    "dominates": 1,
+    "equal": 18,
+    "tradeoff": 47
+   },
+   "sub_by_cond": {
+    "armor<=expose,x_not_weak": {
+     "dominated": 21,
+     "dominates": 1,
+     "equal": 10,
+     "tradeoff": 36
+    },
+    "armor<=expose,x_weak": {
+     "dominated": 1,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 0
+    },
+    "armor>expose,x_not_weak": {
+     "dominated": 4,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 11
+    },
+    "armor>expose,x_weak": {
+     "dominated": 3,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 0
+    }
+   },
+   "sub_by_enemy": {
+    "abyss_wraith|elite": {
+     "dominated": 3,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 0
+    },
+    "abyss_wraith|normal": {
+     "dominated": 1,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 0
+    },
+    "flame_beast|elite": {
+     "dominated": 1,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 0
+    },
+    "flame_beast|normal": {
+     "dominated": 2,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 0
+    },
+    "lava_golem|boss": {
+     "dominated": 20,
+     "dominates": 0,
+     "equal": 9,
+     "tradeoff": 38
+    },
+    "undead_knight|elite": {
+     "dominated": 1,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 2
+    },
+    "undead_knight|normal": {
+     "dominated": 1,
+     "dominates": 1,
+     "equal": 3,
+     "tradeoff": 7
+    }
+   },
+   "sub_pairs": 95,
+   "sub_turn_best": {
+    "dominated": 5,
+    "dominates": 1,
+    "equal": 10,
+    "tradeoff": 16
+   },
+   "sub_vs": {
+    "(guard)": {
+     "dominated": 6,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 25
+    },
+    "blade": {
+     "dominated": 6,
+     "dominates": 0,
+     "equal": 3,
+     "tradeoff": 6
+    },
+    "bolt": {
+     "dominated": 0,
+     "dominates": 1,
+     "equal": 3,
+     "tradeoff": 0
+    },
+    "fireball": {
+     "dominated": 0,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 0
+    },
+    "gust": {
+     "dominated": 2,
+     "dominates": 0,
+     "equal": 3,
+     "tradeoff": 1
+    },
+    "heal": {
+     "dominated": 10,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 2
+    },
+    "mark": {
+     "dominated": 0,
+     "dominates": 0,
+     "equal": 2,
+     "tradeoff": 0
+    },
+    "purify": {
+     "dominated": 0,
+     "dominates": 0,
+     "equal": 2,
+     "tradeoff": 0
+    },
+    "rock": {
+     "dominated": 4,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 10
+    },
+    "wall": {
+     "dominated": 1,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 3
+    }
+   },
+   "unpicked_in_hand": 35
+  },
+  "gust": {
+   "guard_by_cond": {
+    "armor<=expose": {
+     "dominated": 35,
+     "dominates": 0,
+     "equal": 8,
+     "tradeoff": 56
+    },
+    "armor>expose": {
+     "dominated": 12,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 46
+    }
+   },
+   "guard_instead": {
+    "dominated": 47,
+    "dominates": 0,
+    "equal": 12,
+    "tradeoff": 102
+   },
+   "picked_individual": 161,
+   "sub": {
+    "dominated": 188,
+    "dominates": 0,
+    "equal": 62,
+    "tradeoff": 75
+   },
+   "sub_by_cond": {
+    "armor<=expose,x_not_weak": {
+     "dominated": 89,
+     "dominates": 0,
+     "equal": 46,
+     "tradeoff": 18
+    },
+    "armor<=expose,x_weak": {
+     "dominated": 43,
+     "dominates": 0,
+     "equal": 11,
+     "tradeoff": 25
+    },
+    "armor>expose,x_not_weak": {
+     "dominated": 26,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 5
+    },
+    "armor>expose,x_weak": {
+     "dominated": 30,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 27
+    }
+   },
+   "sub_by_enemy": {
+    "abyss_wraith|elite": {
+     "dominated": 5,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 0
+    },
+    "abyss_wraith|normal": {
+     "dominated": 19,
+     "dominates": 0,
+     "equal": 3,
+     "tradeoff": 1
+    },
+    "flame_beast|elite": {
+     "dominated": 8,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 3
+    },
+    "flame_beast|normal": {
+     "dominated": 33,
+     "dominates": 0,
+     "equal": 22,
+     "tradeoff": 15
+    },
+    "lava_golem|boss": {
+     "dominated": 73,
+     "dominates": 0,
+     "equal": 12,
+     "tradeoff": 52
+    },
+    "undead_knight|elite": {
+     "dominated": 13,
+     "dominates": 0,
+     "equal": 6,
+     "tradeoff": 2
+    },
+    "undead_knight|normal": {
+     "dominated": 37,
+     "dominates": 0,
+     "equal": 15,
+     "tradeoff": 2
+    }
+   },
+   "sub_pairs": 325,
+   "sub_turn_best": {
+    "dominated": 52,
+    "dominates": 0,
+    "equal": 31,
+    "tradeoff": 43
+   },
+   "sub_vs": {
+    "(guard)": {
+     "dominated": 15,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 26
+    },
+    "blade": {
+     "dominated": 58,
+     "dominates": 0,
+     "equal": 6,
+     "tradeoff": 0
+    },
+    "bolt": {
+     "dominated": 25,
+     "dominates": 0,
+     "equal": 12,
+     "tradeoff": 12
+    },
+    "erosion": {
+     "dominated": 0,
+     "dominates": 0,
+     "equal": 5,
+     "tradeoff": 0
+    },
+    "fireball": {
+     "dominated": 2,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 0
+    },
+    "flare": {
+     "dominated": 5,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 2
+    },
+    "heal": {
+     "dominated": 13,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 4
+    },
+    "mark": {
+     "dominated": 4,
+     "dominates": 0,
+     "equal": 7,
+     "tradeoff": 0
+    },
+    "purify": {
+     "dominated": 3,
+     "dominates": 0,
+     "equal": 6,
+     "tradeoff": 0
+    },
+    "rock": {
+     "dominated": 43,
+     "dominates": 0,
+     "equal": 9,
+     "tradeoff": 0
+    },
+    "wall": {
+     "dominated": 10,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 26
+    },
+    "wave": {
+     "dominated": 10,
+     "dominates": 0,
+     "equal": 8,
+     "tradeoff": 5
+    }
+   },
+   "unpicked_in_hand": 136
+  },
+  "heal": {
+   "guard_by_cond": {
+    "armor<=expose": {
+     "dominated": 65,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 0
+    },
+    "armor>expose": {
+     "dominated": 22,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 0
+    }
+   },
+   "guard_instead": {
+    "dominated": 87,
+    "dominates": 0,
+    "equal": 4,
+    "tradeoff": 0
+   },
+   "picked_individual": 91,
+   "sub": {
+    "dominated": 175,
+    "dominates": 65,
+    "equal": 8,
+    "tradeoff": 462
+   },
+   "sub_by_cond": {
+    "armor<=expose,x_not_weak": {
+     "dominated": 99,
+     "dominates": 32,
+     "equal": 4,
+     "tradeoff": 208
+    },
+    "armor<=expose,x_weak": {
+     "dominated": 33,
+     "dominates": 5,
+     "equal": 1,
+     "tradeoff": 79
+    },
+    "armor>expose,x_not_weak": {
+     "dominated": 38,
+     "dominates": 26,
+     "equal": 3,
+     "tradeoff": 149
+    },
+    "armor>expose,x_weak": {
+     "dominated": 5,
+     "dominates": 2,
+     "equal": 0,
+     "tradeoff": 26
+    }
+   },
+   "sub_by_enemy": {
+    "abyss_wraith|elite": {
+     "dominated": 14,
+     "dominates": 6,
+     "equal": 2,
+     "tradeoff": 24
+    },
+    "abyss_wraith|normal": {
+     "dominated": 54,
+     "dominates": 11,
+     "equal": 3,
+     "tradeoff": 77
+    },
+    "flame_beast|elite": {
+     "dominated": 2,
+     "dominates": 2,
+     "equal": 1,
+     "tradeoff": 9
+    },
+    "flame_beast|normal": {
+     "dominated": 31,
+     "dominates": 10,
+     "equal": 0,
+     "tradeoff": 75
+    },
+    "lava_golem|boss": {
+     "dominated": 36,
+     "dominates": 29,
+     "equal": 1,
+     "tradeoff": 172
+    },
+    "undead_knight|elite": {
+     "dominated": 5,
+     "dominates": 2,
+     "equal": 0,
+     "tradeoff": 26
+    },
+    "undead_knight|normal": {
+     "dominated": 33,
+     "dominates": 5,
+     "equal": 1,
+     "tradeoff": 79
+    }
+   },
+   "sub_pairs": 710,
+   "sub_turn_best": {
+    "dominated": 31,
+    "dominates": 51,
+    "equal": 7,
+    "tradeoff": 163
+   },
+   "sub_vs": {
+    "(guard)": {
+     "dominated": 15,
+     "dominates": 63,
+     "equal": 1,
+     "tradeoff": 0
+    },
+    "blade": {
+     "dominated": 19,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 95
+    },
+    "bolt": {
+     "dominated": 16,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 72
+    },
+    "erosion": {
+     "dominated": 1,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 2
+    },
+    "fireball": {
+     "dominated": 0,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 16
+    },
+    "flare": {
+     "dominated": 1,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 15
+    },
+    "gust": {
+     "dominated": 7,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 66
+    },
+    "mark": {
+     "dominated": 7,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 14
+    },
+    "purify": {
+     "dominated": 13,
+     "dominates": 0,
+     "equal": 3,
+     "tradeoff": 47
+    },
+    "rock": {
+     "dominated": 23,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 75
+    },
+    "wall": {
+     "dominated": 65,
+     "dominates": 2,
+     "equal": 1,
+     "tradeoff": 0
+    },
+    "wave": {
+     "dominated": 8,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 60
+    }
+   },
+   "unpicked_in_hand": 271
+  },
+  "mark": {
+   "guard_by_cond": {
+    "armor<=expose": {
+     "dominated": 7,
+     "dominates": 0,
+     "equal": 14,
+     "tradeoff": 0
+    },
+    "armor>expose": {
+     "dominated": 1,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 29
+    }
+   },
+   "guard_instead": {
+    "dominated": 8,
+    "dominates": 0,
+    "equal": 18,
+    "tradeoff": 29
+   },
+   "picked_individual": 55,
+   "sub": {
+    "dominated": 357,
+    "dominates": 1,
+    "equal": 42,
+    "tradeoff": 235
+   },
+   "sub_by_cond": {
+    "armor<=expose,x_not_weak": {
+     "dominated": 307,
+     "dominates": 0,
+     "equal": 30,
+     "tradeoff": 139
+    },
+    "armor>expose,x_not_weak": {
+     "dominated": 50,
+     "dominates": 1,
+     "equal": 12,
+     "tradeoff": 96
+    }
+   },
+   "sub_by_enemy": {
+    "abyss_wraith|elite": {
+     "dominated": 12,
+     "dominates": 1,
+     "equal": 4,
+     "tradeoff": 27
+    },
+    "abyss_wraith|normal": {
+     "dominated": 65,
+     "dominates": 0,
+     "equal": 9,
+     "tradeoff": 46
+    },
+    "flame_beast|elite": {
+     "dominated": 5,
+     "dominates": 0,
+     "equal": 2,
+     "tradeoff": 14
+    },
+    "flame_beast|normal": {
+     "dominated": 58,
+     "dominates": 0,
+     "equal": 8,
+     "tradeoff": 27
+    },
+    "lava_golem|boss": {
+     "dominated": 123,
+     "dominates": 0,
+     "equal": 9,
+     "tradeoff": 78
+    },
+    "undead_knight|elite": {
+     "dominated": 8,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 18
+    },
+    "undead_knight|normal": {
+     "dominated": 86,
+     "dominates": 0,
+     "equal": 9,
+     "tradeoff": 25
+    }
+   },
+   "sub_pairs": 635,
+   "sub_turn_best": {
+    "dominated": 63,
+    "dominates": 1,
+    "equal": 28,
+    "tradeoff": 124
+   },
+   "sub_vs": {
+    "(guard)": {
+     "dominated": 58,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 31
+    },
+    "blade": {
+     "dominated": 44,
+     "dominates": 0,
+     "equal": 2,
+     "tradeoff": 35
+    },
+    "bolt": {
+     "dominated": 59,
+     "dominates": 0,
+     "equal": 6,
+     "tradeoff": 21
+    },
+    "erosion": {
+     "dominated": 0,
+     "dominates": 0,
+     "equal": 6,
+     "tradeoff": 0
+    },
+    "fireball": {
+     "dominated": 1,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 0
+    },
+    "flare": {
+     "dominated": 10,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 8
+    },
+    "gust": {
+     "dominated": 38,
+     "dominates": 1,
+     "equal": 3,
+     "tradeoff": 22
+    },
+    "heal": {
+     "dominated": 25,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 10
+    },
+    "purify": {
+     "dominated": 20,
+     "dominates": 0,
+     "equal": 8,
+     "tradeoff": 16
+    },
+    "rock": {
+     "dominated": 51,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 19
+    },
+    "wall": {
+     "dominated": 25,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 44
+    },
+    "wave": {
+     "dominated": 26,
+     "dominates": 0,
+     "equal": 11,
+     "tradeoff": 29
+    }
+   },
+   "unpicked_in_hand": 228
+  },
+  "purify": {
+   "guard_by_cond": {
+    "armor<=expose": {
+     "dominated": 33,
+     "dominates": 0,
+     "equal": 6,
+     "tradeoff": 52
+    },
+    "armor>expose": {
+     "dominated": 4,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 5
+    }
+   },
+   "guard_instead": {
+    "dominated": 37,
+    "dominates": 0,
+    "equal": 10,
+    "tradeoff": 57
+   },
+   "picked_individual": 104,
+   "sub": {
+    "dominated": 361,
+    "dominates": 0,
+    "equal": 59,
+    "tradeoff": 103
+   },
+   "sub_by_cond": {
+    "armor<=expose,x_not_weak": {
+     "dominated": 189,
+     "dominates": 0,
+     "equal": 33,
+     "tradeoff": 32
+    },
+    "armor<=expose,x_weak": {
+     "dominated": 51,
+     "dominates": 0,
+     "equal": 18,
+     "tradeoff": 3
+    },
+    "armor>expose,x_not_weak": {
+     "dominated": 108,
+     "dominates": 0,
+     "equal": 3,
+     "tradeoff": 61
+    },
+    "armor>expose,x_weak": {
+     "dominated": 13,
+     "dominates": 0,
+     "equal": 5,
+     "tradeoff": 7
+    }
+   },
+   "sub_by_enemy": {
+    "abyss_wraith|elite": {
+     "dominated": 15,
+     "dominates": 0,
+     "equal": 2,
+     "tradeoff": 3
+    },
+    "abyss_wraith|normal": {
+     "dominated": 65,
+     "dominates": 0,
+     "equal": 11,
+     "tradeoff": 8
+    },
+    "flame_beast|elite": {
+     "dominated": 14,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 1
+    },
+    "flame_beast|normal": {
+     "dominated": 74,
+     "dominates": 0,
+     "equal": 10,
+     "tradeoff": 10
+    },
+    "lava_golem|boss": {
+     "dominated": 129,
+     "dominates": 0,
+     "equal": 12,
+     "tradeoff": 71
+    },
+    "undead_knight|elite": {
+     "dominated": 13,
+     "dominates": 0,
+     "equal": 5,
+     "tradeoff": 7
+    },
+    "undead_knight|normal": {
+     "dominated": 51,
+     "dominates": 0,
+     "equal": 18,
+     "tradeoff": 3
+    }
+   },
+   "sub_pairs": 523,
+   "sub_turn_best": {
+    "dominated": 92,
+    "dominates": 0,
+    "equal": 37,
+    "tradeoff": 78
+   },
+   "sub_vs": {
+    "(guard)": {
+     "dominated": 22,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 51
+    },
+    "blade": {
+     "dominated": 71,
+     "dominates": 0,
+     "equal": 3,
+     "tradeoff": 0
+    },
+    "bolt": {
+     "dominated": 53,
+     "dominates": 0,
+     "equal": 16,
+     "tradeoff": 0
+    },
+    "erosion": {
+     "dominated": 2,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 0
+    },
+    "fireball": {
+     "dominated": 5,
+     "dominates": 0,
+     "equal": 3,
+     "tradeoff": 0
+    },
+    "flare": {
+     "dominated": 28,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 0
+    },
+    "gust": {
+     "dominated": 30,
+     "dominates": 0,
+     "equal": 3,
+     "tradeoff": 1
+    },
+    "heal": {
+     "dominated": 18,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 4
+    },
+    "mark": {
+     "dominated": 8,
+     "dominates": 0,
+     "equal": 3,
+     "tradeoff": 0
+    },
+    "rock": {
+     "dominated": 64,
+     "dominates": 0,
+     "equal": 5,
+     "tradeoff": 0
+    },
+    "wall": {
+     "dominated": 10,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 47
+    },
+    "wave": {
+     "dominated": 50,
+     "dominates": 0,
+     "equal": 14,
+     "tradeoff": 0
+    }
+   },
+   "unpicked_in_hand": 222
+  },
+  "rock": {
+   "guard_by_cond": {
+    "armor<=expose": {
+     "dominated": 75,
+     "dominates": 0,
+     "equal": 6,
+     "tradeoff": 116
+    },
+    "armor>expose": {
+     "dominated": 14,
+     "dominates": 0,
+     "equal": 3,
+     "tradeoff": 61
+    }
+   },
+   "guard_instead": {
+    "dominated": 89,
+    "dominates": 0,
+    "equal": 9,
+    "tradeoff": 177
+   },
+   "picked_individual": 275,
+   "sub": {
+    "dominated": 48,
+    "dominates": 0,
+    "equal": 39,
+    "tradeoff": 26
+   },
+   "sub_by_cond": {
+    "armor<=expose,x_not_weak": {
+     "dominated": 38,
+     "dominates": 0,
+     "equal": 32,
+     "tradeoff": 9
+    },
+    "armor>expose,x_not_weak": {
+     "dominated": 10,
+     "dominates": 0,
+     "equal": 7,
+     "tradeoff": 17
+    }
+   },
+   "sub_by_enemy": {
+    "abyss_wraith|elite": {
+     "dominated": 2,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 2
+    },
+    "abyss_wraith|normal": {
+     "dominated": 17,
+     "dominates": 0,
+     "equal": 5,
+     "tradeoff": 1
+    },
+    "flame_beast|elite": {
+     "dominated": 2,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 0
+    },
+    "flame_beast|normal": {
+     "dominated": 6,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 2
+    },
+    "lava_golem|boss": {
+     "dominated": 14,
+     "dominates": 0,
+     "equal": 15,
+     "tradeoff": 18
+    },
+    "undead_knight|elite": {
+     "dominated": 2,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 2
+    },
+    "undead_knight|normal": {
+     "dominated": 5,
+     "dominates": 0,
+     "equal": 10,
+     "tradeoff": 1
+    }
+   },
+   "sub_pairs": 113,
+   "sub_turn_best": {
+    "dominated": 11,
+    "dominates": 0,
+    "equal": 23,
+    "tradeoff": 17
+   },
+   "sub_vs": {
+    "(guard)": {
+     "dominated": 12,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 4
+    },
+    "blade": {
+     "dominated": 9,
+     "dominates": 0,
+     "equal": 7,
+     "tradeoff": 8
+    },
+    "bolt": {
+     "dominated": 4,
+     "dominates": 0,
+     "equal": 13,
+     "tradeoff": 3
+    },
+    "erosion": {
+     "dominated": 0,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 0
+    },
+    "fireball": {
+     "dominated": 1,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 0
+    },
+    "flare": {
+     "dominated": 3,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 0
+    },
+    "gust": {
+     "dominated": 0,
+     "dominates": 0,
+     "equal": 3,
+     "tradeoff": 0
+    },
+    "heal": {
+     "dominated": 8,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 0
+    },
+    "mark": {
+     "dominated": 0,
+     "dominates": 0,
+     "equal": 2,
+     "tradeoff": 0
+    },
+    "wall": {
+     "dominated": 11,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 11
+    },
+    "wave": {
+     "dominated": 0,
+     "dominates": 0,
+     "equal": 3,
+     "tradeoff": 0
+    }
+   },
+   "unpicked_in_hand": 57
+  },
+  "wall": {
+   "guard_by_cond": {
+    "armor<=expose": {
+     "dominated": 141,
+     "dominates": 0,
+     "equal": 9,
+     "tradeoff": 1
+    },
+    "armor>expose": {
+     "dominated": 80,
+     "dominates": 0,
+     "equal": 2,
+     "tradeoff": 0
+    }
+   },
+   "guard_instead": {
+    "dominated": 221,
+    "dominates": 0,
+    "equal": 11,
+    "tradeoff": 1
+   },
+   "picked_individual": 233,
+   "sub": {
+    "dominated": 75,
+    "dominates": 0,
+    "equal": 1,
+    "tradeoff": 59
+   },
+   "sub_by_cond": {
+    "armor<=expose,x_not_weak": {
+     "dominated": 61,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 37
+    },
+    "armor>expose,x_not_weak": {
+     "dominated": 14,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 22
+    }
+   },
+   "sub_by_enemy": {
+    "abyss_wraith|elite": {
+     "dominated": 2,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 3
+    },
+    "abyss_wraith|normal": {
+     "dominated": 20,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 6
+    },
+    "flame_beast|elite": {
+     "dominated": 7,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 1
+    },
+    "flame_beast|normal": {
+     "dominated": 15,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 6
+    },
+    "lava_golem|boss": {
+     "dominated": 14,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 19
+    },
+    "undead_knight|elite": {
+     "dominated": 1,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 5
+    },
+    "undead_knight|normal": {
+     "dominated": 16,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 19
+    }
+   },
+   "sub_pairs": 135,
+   "sub_turn_best": {
+    "dominated": 29,
+    "dominates": 0,
+    "equal": 1,
+    "tradeoff": 36
+   },
+   "sub_vs": {
+    "blade": {
+     "dominated": 12,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 14
+    },
+    "bolt": {
+     "dominated": 8,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 11
+    },
+    "erosion": {
+     "dominated": 1,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 0
+    },
+    "fireball": {
+     "dominated": 2,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 3
+    },
+    "flare": {
+     "dominated": 7,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 0
+    },
+    "gust": {
+     "dominated": 3,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 6
+    },
+    "heal": {
+     "dominated": 10,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 0
+    },
+    "mark": {
+     "dominated": 2,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 0
+    },
+    "purify": {
+     "dominated": 4,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 6
+    },
+    "rock": {
+     "dominated": 13,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 17
+    },
+    "wave": {
+     "dominated": 13,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 2
+    }
+   },
+   "unpicked_in_hand": 77
+  },
+  "wave": {
+   "guard_by_cond": {
+    "armor<=expose": {
+     "dominated": 58,
+     "dominates": 0,
+     "equal": 14,
+     "tradeoff": 62
+    },
+    "armor>expose": {
+     "dominated": 10,
+     "dominates": 0,
+     "equal": 5,
+     "tradeoff": 26
+    }
+   },
+   "guard_instead": {
+    "dominated": 68,
+    "dominates": 0,
+    "equal": 19,
+    "tradeoff": 88
+   },
+   "picked_individual": 175,
+   "sub": {
+    "dominated": 253,
+    "dominates": 0,
+    "equal": 69,
+    "tradeoff": 87
+   },
+   "sub_by_cond": {
+    "armor<=expose,x_not_weak": {
+     "dominated": 127,
+     "dominates": 0,
+     "equal": 58,
+     "tradeoff": 36
+    },
+    "armor<=expose,x_weak": {
+     "dominated": 37,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 11
+    },
+    "armor>expose,x_not_weak": {
+     "dominated": 86,
+     "dominates": 0,
+     "equal": 6,
+     "tradeoff": 38
+    },
+    "armor>expose,x_weak": {
+     "dominated": 3,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 2
+    }
+   },
+   "sub_by_enemy": {
+    "abyss_wraith|elite": {
+     "dominated": 12,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 5
+    },
+    "abyss_wraith|normal": {
+     "dominated": 25,
+     "dominates": 0,
+     "equal": 10,
+     "tradeoff": 3
+    },
+    "flame_beast|elite": {
+     "dominated": 3,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 2
+    },
+    "flame_beast|normal": {
+     "dominated": 37,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 11
+    },
+    "lava_golem|boss": {
+     "dominated": 140,
+     "dominates": 0,
+     "equal": 32,
+     "tradeoff": 60
+    },
+    "undead_knight|elite": {
+     "dominated": 13,
+     "dominates": 0,
+     "equal": 2,
+     "tradeoff": 2
+    },
+    "undead_knight|normal": {
+     "dominated": 23,
+     "dominates": 0,
+     "equal": 20,
+     "tradeoff": 4
+    }
+   },
+   "sub_pairs": 409,
+   "sub_turn_best": {
+    "dominated": 58,
+    "dominates": 0,
+    "equal": 42,
+    "tradeoff": 62
+   },
+   "sub_vs": {
+    "(guard)": {
+     "dominated": 18,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 41
+    },
+    "blade": {
+     "dominated": 50,
+     "dominates": 0,
+     "equal": 11,
+     "tradeoff": 0
+    },
+    "bolt": {
+     "dominated": 47,
+     "dominates": 0,
+     "equal": 21,
+     "tradeoff": 0
+    },
+    "erosion": {
+     "dominated": 0,
+     "dominates": 0,
+     "equal": 2,
+     "tradeoff": 0
+    },
+    "fireball": {
+     "dominated": 1,
+     "dominates": 0,
+     "equal": 5,
+     "tradeoff": 0
+    },
+    "flare": {
+     "dominated": 18,
+     "dominates": 0,
+     "equal": 6,
+     "tradeoff": 0
+    },
+    "gust": {
+     "dominated": 28,
+     "dominates": 0,
+     "equal": 8,
+     "tradeoff": 4
+    },
+    "heal": {
+     "dominated": 21,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 4
+    },
+    "mark": {
+     "dominated": 8,
+     "dominates": 0,
+     "equal": 2,
+     "tradeoff": 0
+    },
+    "purify": {
+     "dominated": 1,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 0
+    },
+    "rock": {
+     "dominated": 49,
+     "dominates": 0,
+     "equal": 9,
+     "tradeoff": 5
+    },
+    "wall": {
+     "dominated": 12,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 33
+    }
+   },
+   "unpicked_in_hand": 181
+  }
+ },
+ "copy_scope": {
+  "container_values": "손패·유물은 문자열 배열, relic_used/upgrades/flags 는 값이 bool·정수인 1단 사전 → 얕은 duplicate() 로 독립",
+  "copy_equals_original": true,
+  "ok": true,
+  "original_unchanged_after_mutating_copy": true,
+  "script_vars": [
+   "burn",
+   "curse",
+   "enemy_armor",
+   "enemy_attack_bonus",
+   "enemy_element",
+   "enemy_hp",
+   "enemy_id",
+   "enemy_max_hp",
+   "enemy_tier",
+   "expose",
+   "flags",
+   "guard",
+   "hand",
+   "outcome",
+   "player_hp",
+   "player_max_hp",
+   "redeals_left",
+   "relic_used",
+   "relics",
+   "turn",
+   "upgrades"
+  ],
+  "to_dict_keys": [
+   "burn",
+   "curse",
+   "enemy_armor",
+   "enemy_attack_bonus",
+   "enemy_element",
+   "enemy_hp",
+   "enemy_id",
+   "enemy_max_hp",
+   "enemy_tier",
+   "expose",
+   "flags",
+   "guard",
+   "hand",
+   "outcome",
+   "player_hp",
+   "player_max_hp",
+   "redeals_left",
+   "relic_used",
+   "relics",
+   "turn",
+   "upgrades"
+  ],
+  "vars_missing_from_copy": []
+ },
+ "dims": [
+  "victory",
+  "not_defeat",
+  "enemy_hp_loss",
+  "player_hp",
+  "expose_eff",
+  "burn",
+  "curse"
+ ],
+ "examples_logged": 719,
+ "experiments": {
+  "card_roles": true,
+  "fusion_roles": false,
+  "golem_break": false,
+  "growth_relics": false,
+  "growth_rewards": false,
+  "recipe": "",
+  "resonance": false
+ },
+ "fusions": {
+  "dark_fire": {
+   "force_best": {
+    "dominated": 24,
+    "dominates": 0,
+    "equal": 48,
+    "tradeoff": 92
+   },
+   "force_by_enemy": {
+    "abyss_wraith|elite": {
+     "dominated": 2,
+     "dominates": 0,
+     "equal": 3,
+     "tradeoff": 7
+    },
+    "abyss_wraith|normal": {
+     "dominated": 9,
+     "dominates": 0,
+     "equal": 6,
+     "tradeoff": 16
+    },
+    "flame_beast|elite": {
+     "dominated": 1,
+     "dominates": 0,
+     "equal": 2,
+     "tradeoff": 3
+    },
+    "flame_beast|normal": {
+     "dominated": 2,
+     "dominates": 0,
+     "equal": 13,
+     "tradeoff": 12
+    },
+    "lava_golem|boss": {
+     "dominated": 3,
+     "dominates": 0,
+     "equal": 13,
+     "tradeoff": 43
+    },
+    "undead_knight|elite": {
+     "dominated": 3,
+     "dominates": 0,
+     "equal": 3,
+     "tradeoff": 3
+    },
+    "undead_knight|normal": {
+     "dominated": 4,
+     "dominates": 0,
+     "equal": 8,
+     "tradeoff": 8
+    }
+   },
+   "force_candidates": 693,
+   "in_plan": 133,
+   "opp_not_in_plan": 164,
+   "unfuse_instead": {
+    "dominated": 75,
+    "dominates": 4,
+    "equal": 7,
+    "tradeoff": 47
+   }
+  },
+  "earth_light": {
+   "force_best": {
+    "dominated": 35,
+    "dominates": 1,
+    "equal": 3,
+    "tradeoff": 185
+   },
+   "force_by_enemy": {
+    "abyss_wraith|elite": {
+     "dominated": 2,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 10
+    },
+    "abyss_wraith|normal": {
+     "dominated": 12,
+     "dominates": 0,
+     "equal": 2,
+     "tradeoff": 32
+    },
+    "flame_beast|elite": {
+     "dominated": 1,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 5
+    },
+    "flame_beast|normal": {
+     "dominated": 10,
+     "dominates": 1,
+     "equal": 0,
+     "tradeoff": 32
+    },
+    "lava_golem|boss": {
+     "dominated": 7,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 51
+    },
+    "undead_knight|elite": {
+     "dominated": 0,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 14
+    },
+    "undead_knight|normal": {
+     "dominated": 3,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 41
+    }
+   },
+   "force_candidates": 960,
+   "in_plan": 86,
+   "opp_not_in_plan": 224,
+   "unfuse_instead": {
+    "dominated": 26,
+    "dominates": 1,
+    "equal": 0,
+    "tradeoff": 59
+   }
+  },
+  "fire_fire": {
+   "force_best": {
+    "dominated": 16,
+    "dominates": 0,
+    "equal": 8,
+    "tradeoff": 28
+   },
+   "force_by_enemy": {
+    "abyss_wraith|elite": {
+     "dominated": 1,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 1
+    },
+    "abyss_wraith|normal": {
+     "dominated": 1,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 3
+    },
+    "flame_beast|elite": {
+     "dominated": 0,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 1
+    },
+    "flame_beast|normal": {
+     "dominated": 5,
+     "dominates": 0,
+     "equal": 2,
+     "tradeoff": 3
+    },
+    "lava_golem|boss": {
+     "dominated": 5,
+     "dominates": 0,
+     "equal": 3,
+     "tradeoff": 15
+    },
+    "undead_knight|elite": {
+     "dominated": 1,
+     "dominates": 0,
+     "equal": 2,
+     "tradeoff": 3
+    },
+    "undead_knight|normal": {
+     "dominated": 3,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 2
+    }
+   },
+   "force_candidates": 258,
+   "in_plan": 143,
+   "opp_not_in_plan": 52,
+   "unfuse_instead": {
+    "dominated": 29,
+    "dominates": 0,
+    "equal": 26,
+    "tradeoff": 88
+   }
+  },
+  "fire_wind": {
+   "force_best": {
+    "dominated": 122,
+    "dominates": 1,
+    "equal": 58,
+    "tradeoff": 134
+   },
+   "force_by_enemy": {
+    "abyss_wraith|elite": {
+     "dominated": 3,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 5
+    },
+    "abyss_wraith|normal": {
+     "dominated": 17,
+     "dominates": 0,
+     "equal": 15,
+     "tradeoff": 5
+    },
+    "flame_beast|elite": {
+     "dominated": 7,
+     "dominates": 0,
+     "equal": 2,
+     "tradeoff": 5
+    },
+    "flame_beast|normal": {
+     "dominated": 23,
+     "dominates": 0,
+     "equal": 13,
+     "tradeoff": 18
+    },
+    "lava_golem|boss": {
+     "dominated": 42,
+     "dominates": 0,
+     "equal": 9,
+     "tradeoff": 77
+    },
+    "undead_knight|elite": {
+     "dominated": 6,
+     "dominates": 0,
+     "equal": 5,
+     "tradeoff": 10
+    },
+    "undead_knight|normal": {
+     "dominated": 24,
+     "dominates": 1,
+     "equal": 10,
+     "tradeoff": 14
+    }
+   },
+   "force_candidates": 1314,
+   "in_plan": 0,
+   "opp_not_in_plan": 315,
+   "unfuse_instead": {
+    "dominated": 0,
+    "dominates": 0,
+    "equal": 0,
+    "tradeoff": 0
+   }
+  },
+  "water_earth": {
+   "force_best": {
+    "dominated": 90,
+    "dominates": 0,
+    "equal": 25,
+    "tradeoff": 153
+   },
+   "force_by_enemy": {
+    "abyss_wraith|elite": {
+     "dominated": 2,
+     "dominates": 0,
+     "equal": 0,
+     "tradeoff": 12
+    },
+    "abyss_wraith|normal": {
+     "dominated": 20,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 18
+    },
+    "flame_beast|elite": {
+     "dominated": 0,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 3
+    },
+    "flame_beast|normal": {
+     "dominated": 15,
+     "dominates": 0,
+     "equal": 7,
+     "tradeoff": 34
+    },
+    "lava_golem|boss": {
+     "dominated": 27,
+     "dominates": 0,
+     "equal": 6,
+     "tradeoff": 66
+    },
+    "undead_knight|elite": {
+     "dominated": 1,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 8
+    },
+    "undead_knight|normal": {
+     "dominated": 25,
+     "dominates": 0,
+     "equal": 6,
+     "tradeoff": 12
+    }
+   },
+   "force_candidates": 1155,
+   "in_plan": 52,
+   "opp_not_in_plan": 268,
+   "unfuse_instead": {
+    "dominated": 19,
+    "dominates": 5,
+    "equal": 8,
+    "tradeoff": 20
+   }
+  },
+  "wind_fire": {
+   "force_best": {
+    "dominated": 40,
+    "dominates": 1,
+    "equal": 32,
+    "tradeoff": 99
+   },
+   "force_by_enemy": {
+    "abyss_wraith|elite": {
+     "dominated": 0,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 2
+    },
+    "abyss_wraith|normal": {
+     "dominated": 4,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 1
+    },
+    "flame_beast|elite": {
+     "dominated": 0,
+     "dominates": 0,
+     "equal": 1,
+     "tradeoff": 3
+    },
+    "flame_beast|normal": {
+     "dominated": 5,
+     "dominates": 0,
+     "equal": 7,
+     "tradeoff": 13
+    },
+    "lava_golem|boss": {
+     "dominated": 21,
+     "dominates": 0,
+     "equal": 8,
+     "tradeoff": 64
+    },
+    "undead_knight|elite": {
+     "dominated": 2,
+     "dominates": 0,
+     "equal": 4,
+     "tradeoff": 7
+    },
+    "undead_knight|normal": {
+     "dominated": 8,
+     "dominates": 1,
+     "equal": 7,
+     "tradeoff": 9
+    }
+   },
+   "force_candidates": 765,
+   "in_plan": 144,
+   "opp_not_in_plan": 172,
+   "unfuse_instead": {
+    "dominated": 70,
+    "dominates": 0,
+    "equal": 19,
+    "tradeoff": 55
+   }
+  }
+ },
+ "input": "captures/sim_p0_03/raw/A__greedy__0_60.turns.jsonl",
+ "note": "대체 계획 vs 실제 제출 계획. 자동 정책이 고른 계획이 기준이므로 선택 편향이 있다 (탐색 정책은 가중합 점수 최대 계획을 냈다).",
+ "pairs_evaluated": 11724,
+ "pairs_illegal_skipped": 0,
+ "policy": "greedy",
+ "replay": {
+  "applies": false,
+  "checked": 0,
+  "match": 0,
+  "mismatch": 0
+ },
+ "reverse": {
+  "wind_fire>fire_wind": {
+   "dominated": 112,
+   "dominates": 0,
+   "equal": 32,
+   "tradeoff": 0
+  }
+ },
+ "rules": "G_card_roles",
+ "src_variant": "A",
+ "state_changed_by_evaluation": 0,
+ "task": "P0-03",
+ "turns": 760,
+ "turns_without_state": 0
+}
