@@ -36,6 +36,34 @@ class StopRun(Exception):
     pass
 
 
+class LimitHit(Exception):
+    pass
+
+
+EXHAUSTED = set()   # 이번 실행에서 사용량 제한에 걸린 에이전트
+USAGE = {}          # 에이전트별 호출 수·소요 시간
+CHAINS = {          # 역할별 우선순위 (앞이 막히면 뒤가 대행)
+    "director": ["codex", "gemini", "claude"],   # 지시서·중요 판단: GPT/Codex
+    "review": ["gemini", "claude", "codex"],      # 반복 검수: Gemini (막히면 파일을 읽을 수 있는 Claude 별도 세션)
+    "final": ["codex", "gemini", "claude"],       # 마지막 시도의 최종 판정: GPT/Codex
+}
+
+
+def keep_awake(on):
+    """실행 중 PC 자동 절전 방지 (시스템 설정은 바꾸지 않는다. 프로세스가 끝나면 풀린다)."""
+    try:
+        import ctypes
+        ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | (0x00000001 if on else 0))
+    except Exception:
+        pass
+
+
+def used(backend, t0):
+    u = USAGE.setdefault(backend, {"calls": 0, "seconds": 0})
+    u["calls"] += 1
+    u["seconds"] += int(time.time() - t0)
+
+
 def now():
     return datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
@@ -148,13 +176,18 @@ def agy_path():
     return str(p) if p.exists() else which("agy")
 
 
-def reviewer_backend():
-    pref = CFG.get("reviewer", "auto")
-    if pref in ("auto", "codex") and codex_ready():
-        return "codex"
-    if pref in ("auto", "agy", "codex") and agy_path():
-        return "agy"
-    return ""
+def available(backend):
+    if backend in EXHAUSTED or backend in CFG.get("disabled", []):
+        return False
+    if backend == "codex":
+        return codex_ready()
+    if backend == "gemini":
+        return bool(agy_path())
+    return bool(which("claude"))
+
+
+def chain(role):
+    return [b for b in CHAINS[role] if available(b)]
 
 
 def ensure_worktree(base_ref):
@@ -182,7 +215,8 @@ def rollback(ref):
 def run_tests(run_dir, deadline=None):
     """Godot 테스트 4종. 통과 수가 기준선보다 줄거나 SCRIPT ERROR 가 있으면 실패."""
     res = {}
-    for t in TESTS:
+    extra = sorted(p.stem for p in (WORKTREE / "tests").glob("test_*.gd") if p.stem not in TESTS)
+    for t in TESTS + extra:
         if not (WORKTREE / "tests" / (t + ".gd")).exists():
             res[t] = {"ok": False, "why": "테스트 파일 없음"}
             continue
@@ -206,37 +240,81 @@ def gate_ok(res, baseline):
 
 # ------------------------------------------------------------------ 에이전트 호출
 
-def call_reviewer(backend, prompt_file, out_dir, tag, deadline):
-    """검수자(읽기 전용 역할). 응답 텍스트를 돌려준다."""
-    short = "파일 %s 을 읽고 그 안의 지시를 그대로 수행하라. 프로젝트 파일은 읽기만 하고 어떤 파일도 수정·삭제·생성하지 마라. 답은 그 파일이 요구한 형식으로만 출력하라." % str(prompt_file)
+def _call_one(backend, prompt_file, out_dir, tag, deadline, attach=()):
+    short = "파일 %s 을 읽고 그 안의 지시를 그대로 수행하라. 프로젝트 파일은 읽기만 하고 어떤 파일도 수정·삭제·생성하지 마라. 셸 명령(터미널)을 실행하지 마라 — 무인 모드에서는 권한이 없어 응답 전체가 무효가 된다. 파일 읽기·검색 도구만 써라. 테스트는 관리자가 이미 돌려 로그 파일로 남겼다. 답은 그 파일이 요구한 형식으로만 출력하라." % str(prompt_file)
+    raw = out_dir / ("%s_%s_raw.txt" % (tag, backend))
+    t0 = time.time()
     if backend == "codex":
-        last = out_dir / (tag + "_last.txt")
-        code, text, why = run_proc([which("codex"), "exec", "-s", "read-only", "-C", str(WORKTREE), "--skip-git-repo-check", "-o", str(last), short], WORKTREE, out_dir / (tag + "_raw.txt"), timeout=1500, deadline=deadline)
-        resp = last.read_text(encoding="utf-8", errors="replace") if last.exists() else text
-    else:
-        code, text, why = run_proc([agy_path(), "--print-timeout", "1200s", "--output-format", "json", "--add-dir", str(AUTO), "-p=" + short], WORKTREE, out_dir / (tag + "_raw.txt"), timeout=1500, deadline=deadline)
-        resp = text
+        last = out_dir / (tag + "_codex_last.txt")
+        last.unlink(missing_ok=True)
+        # 이 PC 의 읽기 전용 샌드박스에서는 Codex 가 파일을 읽지 못한다(명령 승인 거부, 2026-12-09 확인).
+        # 승인 우회 옵션은 쓰지 않고 필요한 자료를 요청문에 붙여 보낸다.
+        body = prompt_file.read_text(encoding="utf-8") + "\n\n너는 파일을 읽을 수 없다. 아래 첨부 자료만 근거로 삼고, 첨부에 없어 확인하지 못한 항목(이미지 등)은 criteria 에서 ok 를 null 로 두고 needs_human 에 적어라. 확인 불가만을 이유로 fail 하지 마라. 첨부에서 실제 문제를 찾았을 때만 fail 이다.\n"
+        for ap in attach:
+            ap = Path(ap)
+            if ap.exists():
+                body += "\n===== 첨부: %s =====\n%s\n" % (ap.name, ap.read_text(encoding="utf-8", errors="replace")[:150000])
+        code, text, why = run_proc([which("codex"), "exec", "-s", "read-only", "-C", str(WORKTREE), "--skip-git-repo-check", "-o", str(last), "-"], WORKTREE, raw, stdin_text=body, timeout=1500, deadline=deadline)
+        resp = last.read_text(encoding="utf-8", errors="replace") if last.exists() else ""
+        if not resp.strip():
+            code = code or 1
+    elif backend == "gemini":
+        code, text, why = run_proc([agy_path(), "--print-timeout", "1200s", "--output-format", "json", "--add-dir", str(AUTO), "-p=" + short], WORKTREE, raw, timeout=1500, deadline=deadline)
+        resp = ""
         try:
             j = json.loads(text[text.index("{"):text.rindex("}") + 1])
-            resp = j.get("response", text)
+            resp = j.get("response", "")
             if j.get("status") not in (None, "SUCCESS"):
                 code = code or 1
         except Exception:
-            pass
+            code = code or 1
+    else:  # claude 자체 검수 (다른 세션, 읽기 도구만) — 독립성은 가장 약하다
+        code, text, why = run_proc([which("claude"), "-p", "--output-format", "json", "--add-dir", str(AUTO), "--allowedTools", "Read", "Glob", "Grep", "--max-turns", "60"],
+                                   WORKTREE, raw, stdin_text=prompt_file.read_text(encoding="utf-8"), timeout=1500, deadline=deadline)
+        resp = ""
+        try:
+            j = json.loads(text[text.index("{"):text.rindex("}") + 1])
+            resp = str(j.get("result", ""))
+            if j.get("is_error"):
+                code = code or 1
+        except Exception:
+            code = code or 1
+    used(backend, t0)
     if code != 0 and LIMIT_PAT.search(text):
-        raise StopRun("검수자(%s) 사용량 제한 도달" % backend)
-    # 검수자가 파일을 건드렸으면 되돌린다
-    if git(["status", "--porcelain"]):
-        log("경고: 검수 단계에서 worktree 변경 감지 → 되돌림")
-        git(["stash", "push", "-u", "-m", "reviewer-touched-" + tag], check=False)
-    (out_dir / (tag + ".md")).write_text(resp, encoding="utf-8")
+        raise LimitHit(backend)
     return code, resp, why
+
+
+def call_reviewer(role, prompt_file, out_dir, tag, deadline, attach=()):
+    """역할에 맞는 에이전트에게 묻는다. 사용량 제한·실패 시 다음 순위가 대행한다. 반환 (code, 응답, 사유, 실제 에이전트)."""
+    last = (1, "", "에이전트 없음", "")
+    for backend in chain(role):
+        try:
+            code, resp, why = _call_one(backend, prompt_file, out_dir, tag, deadline, attach)
+        except LimitHit:
+            EXHAUSTED.add(backend)
+            log("%s 사용량 제한 → 이번 실행에서 제외, 다음 순위가 대행" % backend)
+            if backend == "claude":
+                raise StopRun("Claude 사용량 제한 도달")
+            continue
+        if git(["diff", "--stat"]) or git(["ls-files", "--others", "--exclude-standard"]):
+            log("경고: %s 단계 뒤 스테이징되지 않은 변경 감지 → 되돌림 (검수자는 읽기 전용)" % backend)
+            git(["checkout", "--", "."], check=False)
+            git(["clean", "-fd", "-e", ".godot"], check=False)
+        last = (code, resp, why, backend)
+        if code == 0 and resp.strip():
+            (out_dir / (tag + ".md")).write_text(resp, encoding="utf-8")
+            return last
+        log("%s 응답 실패(code %s %s) → 다음 순위 시도" % (backend, code, why))
+    return last
 
 
 def call_dev(prompt, out_dir, deadline):
     cmd = [which("claude"), "-p", "--output-format", "json", "--permission-mode", "acceptEdits",
-           "--add-dir", str(out_dir), "--allowedTools", "Bash", "Read", "Edit", "Write", "Glob", "Grep", "--max-turns", str(CFG.get("dev_max_turns", 200))]
+           "--add-dir", str(out_dir), "--allowedTools", "Bash", "Read", "Edit", "Write", "Glob", "Grep", "WebSearch", "WebFetch", "--max-turns", str(CFG.get("dev_max_turns", 200))]
+    t0 = time.time()
     code, text, why = run_proc(cmd, WORKTREE, out_dir / "dev_raw.json", stdin_text=prompt, timeout=CFG.get("dev_timeout_min", 75) * 60, deadline=deadline)
+    used("claude(개발)", t0)
     resp = text
     try:
         j = json.loads(text[text.index("{"):text.rindex("}") + 1])
@@ -275,6 +353,35 @@ def parse_verdict(resp):
         best["verdict"] = "fail"
         best.setdefault("fixes", []).append("관리자: 근거(확인한 파일·수치) 2개 미만인 합격 판정은 인정하지 않음")
     return best
+
+
+def test_digest(rdir):
+    out = rdir / "test_digest.txt"
+    L = []
+    for p in sorted(rdir.glob("test_*.txt")):
+        if p.name == "test_digest.txt":
+            continue
+        lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
+        L += ["## " + p.name + " (관리자가 직접 실행한 원문의 끝 25줄)"] + lines[-25:]
+    out.write_text(chr(10).join(L), encoding="utf-8")
+    return out
+
+
+def code_map():
+    """파일을 못 읽는 에이전트용 코드 지도: 파일 목록, 함수 서명, 실험 데이터, 최신 보고서 앞부분."""
+    out = RUNS / "_codemap.txt"
+    L = []
+    for sub in ("scripts", "tests"):
+        for p in sorted((WORKTREE / sub).rglob("*.gd")):
+            txt = p.read_text(encoding="utf-8", errors="replace")
+            L.append("## %s (%d줄)" % (p.relative_to(WORKTREE).as_posix(), txt.count("\n")))
+            L += ["  " + ln.strip()[:150] for ln in txt.splitlines() if ln.startswith(("func ", "static func ", "const ", "var ", "class "))][:120]
+    L.append("## data/experiments.json\n" + (WORKTREE / "data" / "experiments.json").read_text(encoding="utf-8", errors="replace")[:9000])
+    rp = WORKTREE / "docs" / "DEV_REPORT.md"
+    if rp.exists():
+        L.append("## docs/DEV_REPORT.md (앞부분)\n" + rp.read_text(encoding="utf-8", errors="replace")[:9000])
+    out.write_text("\n".join(L)[:140000], encoding="utf-8")
+    return out
 
 
 # ------------------------------------------------------------------ 프롬프트
@@ -360,7 +467,9 @@ def write_report(state, queue, reason=""):
     L = ["# ELEMENTAL 무인 개발 아침 보고서", "", "작성: %s" % now(), ""]
     r = state.get("last_run", {})
     L += ["## 실행", "- 시작 %s / 종료 %s" % (r.get("started", "-"), r.get("ended", "-")), "- 중단 사유: %s" % (reason or r.get("stop_reason", "-")),
-          "- 검수자: %s / 개발: claude -p" % r.get("reviewer", "-"), "- 브랜치: %s (worktree %s) — main·v13 에 병합하지 않았다" % (BRANCH, WORKTREE),
+          "- 에이전트 순서: %s / 개발: claude -p" % r.get("reviewer", "-"),
+          "- AI 사용: %s" % (", ".join("%s %d회 %d분" % (k, v["calls"], v["seconds"] // 60) for k, v in r.get("usage", {}).items()) or "-"),
+          "- 사용량 제한에 걸린 에이전트: %s" % (", ".join(r.get("exhausted", [])) or "없음"), "- 브랜치: %s (worktree %s) — main·v13 에 병합하지 않았다" % (BRANCH, WORKTREE),
           "- 디스크 여유: %.1fGB" % free_gb(), ""]
     L += ["## 빌드", "- 최신 빌드: %s" % state.get("build_latest", "없음 (이번 실행에서 합격한 작업이 없거나 내보내기 실패)"), "- 이전 정상 빌드: %s" % state.get("build_prev", "-"), ""]
     L += ["## 작업 현황", "| ID | 우선 | 제목 | 상태 | 시도 | 커밋 | 비고 |", "|---|---|---|---|---|---|---|"]
@@ -374,7 +483,7 @@ def write_report(state, queue, reason=""):
             continue
         L += ["", "### %s %s — %s" % (t["id"], t["title"], s.get("status"))]
         for h in s["history"]:
-            L.append("- %d회차: 게이트 %s / 검수 %s" % (h["attempt"], "통과" if not h.get("gate_problems") else "실패", h.get("verdict", "-")))
+            L.append("- %d회차: 게이트 %s / 검수(%s) %s" % (h["attempt"], "통과" if not h.get("gate_problems") else "실패", h.get("reviewer", "-"), h.get("verdict", "-")))
             for g in h.get("gate_problems", []):
                 L.append("  - 게이트: %s" % g)
             for e in h.get("evidence", [])[:6]:
@@ -417,17 +526,20 @@ def export_build(state):
         log("빌드 내보내기 실패 — 이전 빌드 유지")
 
 
-def do_task(task, state, backend, ctx, deadline):
+def do_task(task, state, ctx, deadline):
     ts = state["tasks"].setdefault(task["id"], {"status": S_NEW, "attempts": 0, "history": []})
     tdir = RUNS / task["id"]
     tdir.mkdir(parents=True, exist_ok=True)
+    if ts.get("status") != S_FIX and git(["status", "--porcelain"]):
+        rollback("HEAD")    # 다른 작업의 잔여물 제거 (수정 필요 상태면 이전 시도의 작업물을 이어 쓴다)
     checkpoint = git(["rev-parse", "HEAD"])
     ts["checkpoint"] = checkpoint
     dfile = tdir / "DIRECTIVE.md"
     if not dfile.exists() or len(dfile.read_text(encoding="utf-8", errors="replace")) < 200:
         pf = tdir / "directive_prompt.md"
         pf.write_text(directive_prompt(task, ctx), encoding="utf-8")
-        code, resp, why = call_reviewer(backend, pf, tdir, "directive", deadline)
+        code, resp, why, who = call_reviewer("director", pf, tdir, "directive", deadline, [code_map()])
+        ts["director"] = who
         if code != 0 or "합격 기준" not in resp:
             ts["status"], ts["note"] = S_HOLD, "지시서 생성 실패 (%s)" % (why or "응답 형식 불일치")
             save_json(STATE_F, state)
@@ -470,17 +582,18 @@ def do_task(task, state, backend, ctx, deadline):
         else:
             pf = rdir / "review_prompt.md"
             pf.write_text(review_prompt(task, directive, rdir, gate, diff_stat), encoding="utf-8")
-            code, resp, why = call_reviewer(backend, pf, rdir, "review", deadline)
-            git(["add", "-A"])
+            role = "final" if n >= CFG["max_attempts"] else "review"
+            code, resp, why, who = call_reviewer(role, pf, rdir, "review", deadline, [rdir / "diff.patch", rdir / "RESULT.json", test_digest(rdir)])
             verdict = parse_verdict(resp)
-            log("%s %d회차 검수: %s" % (task["id"], n, verdict["verdict"]))
+            h["reviewer"] = who
+            log("%s %d회차 검수(%s): %s" % (task["id"], n, who, verdict["verdict"]))
         h["verdict"], h["evidence"], h["fixes"] = verdict["verdict"], verdict.get("evidence", []), verdict.get("fixes", [])
         ts["needs_human"] = verdict.get("needs_human", ts.get("needs_human", []))
         if verdict["verdict"] == "pass":
             git(["commit", "-q", "-m", "[night] %s %s (검수 통과, %d회차)\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>" % (task["id"], task["title"], n)])
             ts["commit"] = git(["rev-parse", "HEAD"])
             git(["tag", "-f", "night-ok-" + task["id"]])
-            ts["status"], ts["note"] = S_PASS, "검수자 %s" % backend
+            ts["status"], ts["note"] = S_PASS, "검수자 %s%s" % (h.get("reviewer", "-"), " (Claude 자체 검수 — 독립 검수 아님)" if h.get("reviewer") == "claude" else "")
             for t, r in gate.items():
                 state.setdefault("baseline", {})[t] = max(state.get("baseline", {}).get(t, 0), r["passed"])
             state["passed_this_run"] = state.get("passed_this_run", 0) + 1
@@ -524,11 +637,11 @@ def cmd_run(a):
     try:
         if git(["status", "--porcelain"], cwd=PROJECT):
             log("주의: 본 프로젝트에 커밋되지 않은 변경이 있음 (건드리지 않고 worktree 에서만 작업)")
-        backend = reviewer_backend()
-        if not backend:
-            raise StopRun("검수 에이전트 없음 (codex 미로그인, agy 없음)")
         if not which("claude"):
             raise StopRun("claude CLI 없음")
+        keep_awake(True)
+        backend = "지시 %s / 검수 %s / 최종 %s" % (">".join(chain("director")), ">".join(chain("review")), ">".join(chain("final")))
+        log("에이전트: " + backend)
         ensure_worktree(CFG["base_ref"])
         state["last_run"] = {"started": now(), "reviewer": backend, "pid": os.getpid()}
         state["passed_this_run"] = 0
@@ -543,8 +656,6 @@ def cmd_run(a):
                         ts["history"][-1]["verdict"] = "중단됨(복구)"
                 ts["status"] = S_FIX if ts.get("attempts") else S_NEW
                 log("복구: %s 를 마지막 정상 상태로 되돌림" % tid)
-        if git(["status", "--porcelain"]):
-            rollback("HEAD")
         if not state.get("build_prev"):
             src = PROJECT / "build" / "windows"
             dst = BUILDS / "prev_good"
@@ -585,7 +696,7 @@ def cmd_run(a):
             task = cand[0]
             log("작업 선택: %s %s" % (task["id"], task["title"]))
             try:
-                do_task(task, state, backend, ctx, deadline)
+                do_task(task, state, ctx, deadline)
             except StopRun:
                 raise
             except Exception as e:
@@ -622,7 +733,10 @@ def cmd_run(a):
                 export_build(state)
         except Exception as e:
             log("빌드 단계 오류: %r" % (e,))
+        keep_awake(False)
         state.setdefault("last_run", {})["ended"] = now()
+        state["last_run"]["usage"] = USAGE
+        state["last_run"]["exhausted"] = sorted(EXHAUSTED)
         state["last_run"]["stop_reason"] = reason
         save_json(STATE_F, state)
         write_report(state, queue, reason)
@@ -643,7 +757,8 @@ def cmd_doctor(a):
     print("claude:", which("claude"))
     print("codex:", which("codex"), "| 로그인:", codex_ready())
     print("agy:", agy_path())
-    print("검수자 선택:", reviewer_backend() or "없음")
+    for role in CHAINS:
+        print("역할 %s:" % role, " > ".join(chain(role)) or "없음")
     print("godot:", GODOT, os.path.exists(GODOT))
     print("worktree:", WORKTREE, (WORKTREE / ".git").exists())
     print("여유: %.1fGB (하한 %dGB)" % (free_gb(), CFG["min_free_gb"]))

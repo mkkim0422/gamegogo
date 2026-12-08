@@ -1,0 +1,49 @@
+{
+  "task": "P0-01",
+  "summary": "1) scripts/ui/battle_screen.gd: 간단 모드(detailed_preview=false) 행동 칸의 card/fusion 분기가 새 보조 함수 _simple_slot_text()를 쓰도록 바꿔, 적 약점 원소의 공격(damage/expose_damage) 칸에만 기본 수치 뒤에 ' · 약점'(칸 폭을 넘으면 ' 약점')을 붙이고 글자색을 C_GOLD_HI로 강조했다. effect_text()/event_text()/detailed_preview 기본값/전투 판정/데이터는 건드리지 않았다. 2) tests/test_slot_weak.gd 신규: 실제 BattleScreen을 SceneTree에 올려 slot_nodes[i]['val'].text를 검사(112개 검사). 3) scripts/dev/slice_capture.gd에 약점 표시 캡처(_weak, --mode=weak, ui 모드 끝에도 실행)를 추가해 720p/1080p 간단·상세 화면을 찍고 눈으로 확인했다.",
+  "files_changed": [
+    "scripts/ui/battle_screen.gd",
+    "scripts/dev/slice_capture.gd",
+    "tests/test_slot_weak.gd",
+    "tests/test_slot_weak.gd.uid",
+    "captures/p0_01_720p/_slice_ui.txt",
+    "captures/p0_01_1080p/_slice_ui.txt",
+    "captures/p0_01_720p/*.png (10장, .gitignore 대상)",
+    "captures/p0_01_1080p/*.png (10장, .gitignore 대상)",
+    "captures/p0_01_crops/*.png (행동 칸 확대 4장, .gitignore 대상)"
+  ],
+  "tests_run": [
+    {"cmd": "C:/tools/godot/Godot_v4.7.2-stable_win64_console.exe --headless --path . --script res://tests/test_slot_weak.gd", "result": "exit 0, RESULT: 112 passed, 0 failed, ERROR/Parse Error/WARNING 0건 (최종 코드로 5회 연속 같은 결과)"},
+    {"cmd": "C:/tools/godot/Godot_v4.7.2-stable_win64_console.exe --headless --path . --script res://tests/test_runner.gd", "result": "exit 0, RESULT: 1110 checks passed, 0 failed, ERROR 0건"},
+    {"cmd": "C:/tools/godot/Godot_v4.7.2-stable_win64_console.exe --headless --path . --script res://tests/test_v1.gd", "result": "exit 0, RESULT: 7063 checks passed, 0 failed, ERROR 0건"},
+    {"cmd": "C:/tools/godot/Godot_v4.7.2-stable_win64_console.exe --headless --path . --script res://tests/test_exp.gd", "result": "exit 0, RESULT: 2386 checks passed, 0 failed, ERROR 0건"},
+    {"cmd": "C:/tools/godot/Godot_v4.7.2-stable_win64_console.exe --headless --path . --script res://tests/test_v13.gd", "result": "exit 0, RESULT: 1020 passed, 0 failed, ERROR 0건 (test_v13.gd 는 수정하지 않음)"},
+    {"cmd": "C:/tools/godot/Godot_v4.7.2-stable_win64_console.exe --path . --resolution 1280x720 res://scenes/slice.tscn -- --mode=ui --out=captures/p0_01_720p", "result": "exit 0, ERROR 0건, PNG 10장 저장 (ui 6장 + weak 4장)"},
+    {"cmd": "C:/tools/godot/Godot_v4.7.2-stable_win64_console.exe --path . --resolution 1920x1080 res://scenes/slice.tscn -- --mode=ui --out=captures/p0_01_1080p", "result": "exit 0, ERROR 0건, PNG 10장 저장"},
+    {"cmd": "C:/tools/godot/Godot_v4.7.2-stable_win64_console.exe --headless --path . --import", "result": "worktree 안에 .godot 임포트 캐시 생성(58MB, .gitignore 대상). 이 캐시가 없으면 UI 테스트·캡처에서 텍스처/글꼴 로드 ERROR 가 난다"}
+  ],
+  "evidence": [
+    "간단 모드 칸 문구(테스트로 확인): undead_knight 상대 정화 = '피해 14 · 약점', 화염구 = '피해 20', 빛의 회복 = '회복 16', 기본 방어 = '방어 10', 빈 칸 = '대기'; flame_beast 상대 물의 파동 = '피해 18 · 약점', 침식 = '노출 6', 융합 첫 칸 = '융합 대기 ▶', 침식 붕괴 = '노출 8 후 피해 32 약점'; lava_golem(보스) 상대 폭풍 칼날 칸에 '약점' 포함.",
+    "손패 카드(이름·효과·보조·꼬리표·배지·툴팁) 어디에도 '약점' 이 없음을 3개 전투·상세 모드 포함해 검사했고, effect_text(정화)는 그대로 '피해 14'.",
+    "_toggle_preview() 로 상세 모드 전환 시 칸 문구가 event_text(pe) 와 일치하고 기존 형식('피해 N 약점', ' · 약점' 구분자 없음)·기본 글자색 그대로임을 검사. 다시 간단 모드로 돌리면 약점 표시가 돌아옴.",
+    "처치 후 미실행 칸(pe 비어 있음)은 약점 공격이어도 글자색 C_DIM 유지(테스트로 확인).",
+    "폭 측정(실제 NotoSansKR 21px, 칸 라벨 폭 206px): '피해 46 · 방해 8 · 약점' 200px, '노출 8 후 피해 32 약점' 201px. '노출 8 후 피해 32 · 약점' 은 206px 를 넘어 자동으로 ' 약점' 축약형이 쓰인다.",
+    "캡처를 직접 열어 확인: 720p·1080p 간단 모드에서 '피해 18 · 약점', '피해 23 · 약점'(용암 골렘 보스전 폭풍 칼날), '노출 8 후 피해 32 약점' 이 금색으로 칸 안에 끝까지 보이고 옆 융합/해제 버튼·예상 결과 패널과 겹치지 않음. 상세 모드 캡처는 '피해 22 약점', '노출 8 · 피해 40 약점', '피해 20 약점' 으로 기존 형식.",
+    "git status: 변경은 scripts/ui/battle_screen.gd, scripts/dev/slice_capture.gd 2개와 신규 테스트·캡처뿐. git diff -- scripts/core data 는 비어 있음. battle_screen.gd diff 에 event_text 본문과 'var detailed_preview := false' 변경 없음."
+  ],
+  "not_verified": [
+    "UI 테스트(test_slot_weak.gd)는 .godot 임포트 캐시가 있어야 ERROR 없이 돈다. 캐시가 없던 이 worktree 첫 실행에서는 리소스 로드 ERROR 약 400줄이 나왔고(검사 자체는 진행), '--headless --import' 후 0건이 됐다. 다른 체크아웃에서 캐시 없이 돌렸을 때의 결과는 확인하지 않았다.",
+    "임포트 캐시가 없을 때는 OS 글꼴로 대체되어 글자 폭이 달라진다(그때 '노출 8 후 피해 32 약점' 이 218px 로 측정되어 폭 검사 2건 실패). 실제 게임 글꼴(NotoSansKR) 기준으로만 잘림 없음을 확인했다.",
+    "--import 실행이 추적 중인 .import 216개를 줄바꿈만 바뀐 상태로 표시해서 git restore 로 되돌렸다(내용 차이 없음 확인). 그 뒤 테스트 5종은 다시 통과했지만 캡처는 되돌리기 전에 찍은 것이다.",
+    "방해 수치가 붙는 약점 피해 문구('피해 46 · 방해 8 · 약점')는 기본 데이터에 해당 카드가 없어(실험 데이터에만 attack_reduce 존재) 화면 캡처가 아니라 가상 src 의 폭 측정으로만 확인했다.",
+    "실험(experiments.json)을 켠 상태, 유물 보유 상태, 1280x720/1920x1080 외 해상도에서의 화면은 확인하지 않았다.",
+    "기존 ui 모드 캡처 6장(ui_01~05)은 저장만 확인했고 이번 변경과 관련 있는 weak_01~04 만 열어 봤다."
+  ],
+  "needs_human": [
+    "간단 모드 칸의 '약점' 표시가 실제로 턴 계획 계산 피로를 줄이는지, 상세 모드 없이도 충분히 직관적인지.",
+    "'약점' 글자의 금색·위치·시인성이 전투 화면 전체에서 눈에 잘 들어오고 거슬리지 않는지 (캡처: captures/p0_01_720p/weak_01_simple_flame_beast.png, weak_03_simple_lava_golem.png).",
+    "같은 화면에서 구분자가 '피해 18 · 약점' 과 '노출 8 후 피해 32 약점' 으로 다르게 보이는 것(긴 문구만 축약)이 괜찮은지, 아니면 전부 ' 약점' 으로 통일할지.",
+    "ui 모드 캡처 끝에 weak 4장이 추가로 찍히도록 slice_capture.gd 를 바꾼 것(기존 ui 5장 흐름은 그대로)을 유지할지.",
+    "UI 테스트를 무인 검사에 넣을 때 사전 '--headless --import' 단계를 관리자 스크립트에 추가할지."
+  ]
+}
