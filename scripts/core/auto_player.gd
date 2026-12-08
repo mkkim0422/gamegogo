@@ -9,7 +9,7 @@ const BattleEngine = preload("res://scripts/core/battle_engine.gd")
 const FUSION_SETS := [[], [0], [1], [2], [0, 2]]
 
 
-static func best_plan(data, state, slot_count := 4):
+static func best_plan(data, state, slot_count := 4, w_taken := 1.3, w_healed := 0.8):
 	var best = null
 	var best_score := -INF
 	var seen := {}
@@ -52,7 +52,7 @@ static func best_plan(data, state, slot_count := 4):
 				continue
 			var r := BattleEngine.resolve_turn(data, state, p)
 			var sm: Dictionary = r["summary"]
-			var score := float(sm["dealt"]) - 1.3 * float(sm["taken"]) + 0.8 * float(sm["healed"])
+			var score := float(sm["dealt"]) - w_taken * float(sm["taken"]) + w_healed * float(sm["healed"])
 			if sm["outcome"] == "victory":
 				score += 10000.0 + sm["player_hp_after"] * 10.0
 			elif sm["outcome"] == "defeat":

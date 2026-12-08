@@ -29,12 +29,52 @@ static func enemy_actions(data, enemy_id: String, turn: int) -> Array:
 static func enemy_row_for(data, state) -> Array:
 	var row: Array = enemy_actions(data, state.enemy_id, state.turn)
 	var bonus: int = state.enemy_attack_bonus + enrage_bonus(data, state.turn)
-	if bonus == 0:
+	var boost_turn := int(state.flags.get("break_turn", -1))
+	if bonus == 0 and boost_turn != state.turn:
 		return row
 	var out: Array = []
 	for v in row:
 		out.append(int(v) + bonus if int(v) > 0 else 0)
+	if boost_turn == state.turn:
+		# 실험 E(골렘 갑옷 균열): 균열 다음 턴에 한해 가장 큰 공격 +N (동률이면 앞 칸)
+		var bi := -1
+		for i in out.size():
+			if int(out[i]) > 0 and (bi < 0 or int(out[i]) > int(out[bi])):
+				bi = i
+		if bi >= 0:
+			out[bi] = int(out[bi]) + int(data.exp_def["golem_break"].get("attack_bonus", 0))
 	return out
+
+
+## 실험 B(공명): 고른 카드 4장의 원소 구성. 융합 전 실제 카드 기준, 기본 방어·빈칸 제외.
+## {} = 공명 없음. {"type": quad|triple|pairs|diverse, "element": 원소(quad/triple), "bonus": n, "ko": 이름}
+static func resonance_of(data, plan, hand: Array) -> Dictionary:
+	if not data.exp_on("resonance"):
+		return {}
+	var cnt := {}
+	var n := 0
+	for sl in plan.slots:
+		if sl["kind"] == TurnPlan.CARD:
+			var el: String = data.card_by_id[hand[sl["hand"]]]["element"]
+			cnt[el] = int(cnt.get(el, 0)) + 1
+			n += 1
+	var top := ""
+	for el in cnt.keys():
+		if top == "" or int(cnt[el]) > int(cnt[top]):
+			top = el
+	var kind := ""
+	if top != "" and int(cnt[top]) >= 4:
+		kind = "quad"
+	elif top != "" and int(cnt[top]) == 3:
+		kind = "triple"
+	elif n == 4 and cnt.size() == 2:
+		kind = "pairs"
+	elif n == 4 and cnt.size() == 4:
+		kind = "diverse"
+	if kind == "":
+		return {}
+	var c: Dictionary = data.exp_def["resonance"][kind]
+	return {"type": kind, "element": top if kind in ["quad", "triple"] else "", "bonus": int(c["bonus"]), "ko": c.get("ko", kind)}
 
 
 ## 격노: 장기전 방지 (rules.enrage 가 있을 때만). turn 은 0부터.
@@ -141,6 +181,9 @@ static func resolve_turn(data, state, plan) -> Dictionary:
 	var disrupt_pending := 0
 	var disrupt_count := 0
 	var last_slot := 0
+	var reso: Dictionary = resonance_of(data, plan, s.hand)   # 실험 B. 턴당 1회, 처음 해당하는 행동에만
+	var reso_used := false
+	var end_heal_pending := 0                                  # 실험 C(생명의 샘): 같은 턴 종료 시 회복
 	var row: Array = enemy_row_for(data, s)
 	for i in plan.slot_count:
 		if s.outcome != "ongoing":
@@ -170,6 +213,35 @@ static func resolve_turn(data, state, plan) -> Dictionary:
 			var ctx := {"individual": is_card, "fusion": is_fusion, "fallback": kind == "guard",
 				"element": el, "recipe": recipe_key, "card": src.get("id", "")}
 			var trig: Array = ev["relics"]
+			var rb_dmg := 0
+			var rb_guard := 0
+			var rb_heal := 0
+			if not reso.is_empty() and not reso_used and kind != "guard":
+				var rt: String = reso["type"]
+				var hitres: bool = (rt in ["quad", "triple"] and el == reso["element"]) or (rt == "pairs" and is_fusion) or rt == "diverse"
+				if hitres:
+					reso_used = true
+					var rb: int = reso["bonus"]
+					var as_ := "guard"
+					if rt == "diverse":
+						rb_guard = rb
+					elif eff == "damage" or eff == "expose_damage":
+						rb_dmg = rb
+						as_ = "damage"
+					elif eff == "guard" or eff == "guard_heal":
+						rb_guard = rb
+					elif eff == "heal":
+						rb_heal = rb
+						as_ = "heal"
+					else:
+						rb_guard = rb      # 피해·방어·회복이 없는 보조 카드는 방어로 받는다
+					ev["resonance"] = {"type": rt, "bonus": rb, "as": as_, "ko": reso["ko"]}
+					if rt == "diverse" or not (eff in ["guard", "guard_heal"]):
+						if rb_guard > 0:
+							s.guard += rb_guard
+							guard_gained += rb_guard
+							ev["guard_gain"] = rb_guard
+							rb_guard = 0
 			if eff == "expose" or eff == "expose_damage":
 				var ex: int = val if eff == "expose" else int(src["expose"])
 				ex += int(_relic_sum(data, s, turn_used, "expose_bonus", ctx, trig))
@@ -184,7 +256,7 @@ static func resolve_turn(data, state, plan) -> Dictionary:
 				ctx["nth_individual_damage"] = ind_damage_n if is_card else 0
 				ctx["nth_fusion_damage"] = fusion_damage_n if is_fusion else 0
 				ctx["after_individual_wind"] = prev_ind_wind and is_card
-				var base := val + int(_relic_sum(data, s, turn_used, "damage_bonus", ctx, trig))
+				var base := val + rb_dmg + int(_relic_sum(data, s, turn_used, "damage_bonus", ctx, trig))
 				if s.curse > 0 and st.has("curse"):
 					var cb := int(st["curse"].get("bonus_damage", 0))
 					base += cb
@@ -203,17 +275,24 @@ static func resolve_turn(data, state, plan) -> Dictionary:
 				dealt += dmg
 				this_ind_wind = is_card and el == "wind"
 			if eff == "guard" or eff == "guard_heal":
-				val += int(_relic_sum(data, s, turn_used, "guard_bonus", ctx, trig))
+				val += rb_guard + int(_relic_sum(data, s, turn_used, "guard_bonus", ctx, trig))
 				s.guard += val
-				ev["guard_gain"] = val
+				ev["guard_gain"] = int(ev["guard_gain"]) + val
 				guard_gained += val
 			if eff == "heal" or eff == "guard_heal":
 				var amount: int = val if eff == "heal" else int(src["heal"])
-				amount += int(_relic_sum(data, s, turn_used, "heal_bonus", ctx, trig))
+				amount += rb_heal + int(_relic_sum(data, s, turn_used, "heal_bonus", ctx, trig))
 				var gain := mini(amount, s.player_max_hp - s.player_hp)
 				s.player_hp += gain
 				ev["heal"] = gain
 				healed += gain
+			if is_fusion and src.has("end_heal"):
+				end_heal_pending += int(src["end_heal"])
+				ev["end_heal"] = int(src["end_heal"])
+			if is_fusion and src.has("attack_reduce") and s.enemy_hp > 0:
+				var ar := int(src.get("attack_reduce_boss", src["attack_reduce"]) if s.enemy_tier == "boss" else src["attack_reduce"])
+				disrupt_pending += ar
+				ev["attack_reduce"] = ar
 			if eff == "cleanse":
 				ev["no_effect"] = true  # v0.2: 디버프 없음
 			if src.get("cleanse", false):
@@ -296,6 +375,19 @@ static func resolve_turn(data, state, plan) -> Dictionary:
 			events.append({"type": "burn", "slot": last_slot, "damage": bd, "enemy_hp": s.enemy_hp, "burn": s.burn})
 			if s.enemy_hp <= 0:
 				s.outcome = "victory"
+	if s.outcome != "defeat" and end_heal_pending > 0:
+		var g_eh := mini(end_heal_pending, s.player_max_hp - s.player_hp)
+		s.player_hp += g_eh
+		healed += g_eh
+		events.append({"type": "turn_heal", "slot": last_slot, "heal": g_eh, "player_hp": s.player_hp, "relics": [], "source": "recipe"})
+	if s.outcome == "ongoing" and data.exp_on("golem_break") and not s.flags.has("break_turn"):
+		var gb: Dictionary = data.exp_def["golem_break"]
+		if s.enemy_id == gb.get("enemy", "") and float(s.enemy_hp) <= float(s.enemy_max_hp) * float(gb.get("hp_ratio", 0.5)):
+			# 실험 E: 처음 HP 절반 이하로 살아남은 턴의 끝. 이번 턴에는 아무것도 바뀌지 않고 다음 턴부터 적용.
+			var before: int = s.enemy_armor
+			s.enemy_armor = maxi(0, s.enemy_armor - int(gb.get("armor_loss", 0)))
+			s.flags["break_turn"] = s.turn + 1
+			events.append({"type": "armor_break", "slot": last_slot, "armor_before": before, "armor_after": s.enemy_armor, "attack_bonus": int(gb.get("attack_bonus", 0)), "name": gb.get("ko", "")})
 	if s.outcome != "defeat":
 		var trig2: Array = []
 		var th2 := int(_relic_sum(data, s, turn_used, "end_turn_heal", {"card_and_fusion": did_card and did_fusion}, trig2))

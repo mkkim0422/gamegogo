@@ -1,0 +1,1 @@
+comp Nb100: 39장, 주인공 키 470 적 키 430, 손 (751.71, 189.1429), 동작 { "idle": "fallback", "cast": "fallback", "guard": "fallback", "hit": "fallback", "attack": "fallback", "die": "fallback", "defeat": "fallback" } / { "idle": "fallback", "cast": "fallback", "guard": "fallback", "hit": "fallback", "attack": "fallback", "die": "fallback", "defeat": "fallback" }

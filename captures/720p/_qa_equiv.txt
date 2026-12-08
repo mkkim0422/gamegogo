@@ -18,5 +18,5 @@ PASS  2x + 매 턴 중간 스킵: 최종 HP·승패 동일
 PASS  2x + 매 턴 중간 스킵: 턴 종료 시 화면 HP 표시 동일
 
 QA RESULT (equiv, 창 (1280, 720)): 17 passed, 0 failed
-오디오 마스터 버스 최대 피크: -7.5 dB (0 dB 이상이면 클리핑)
+오디오 마스터 버스 최대 피크: -5.7 dB (0 dB 이상이면 클리핑)
 재생 요청된 소리 19종: { "bgm:battle": 1, "card_select": 21, "card_fuse": 9, "card_deal": 84, "mark": 6, "enemy_attack": 14, "impact": 35, "reward": 12, "bolt": 4, "wall": 2, "guard": 2, "blade": 12, "gust": 2, "wind_fire": 2, "fireball": 2, "wave": 2, "weakness": 2, "erosion": 2, "defeat": 2 }

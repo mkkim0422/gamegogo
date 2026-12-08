@@ -1,0 +1,15 @@
+{
+  "_doc": "연출 리소스 목록. 규칙 데이터가 아니며 판정에 쓰이지 않는다. 새 모션·VFX 원본은 여기에 폴더만 적으면 교체된다. 형식: docs/PRESENTATION_SPEC.md",
+  "actor_scale": {"player": 0.75, "normal": 0.80, "elite": 0.85, "boss": 0.85},
+  "vfx_power": {"basic": 1.15, "fusion": 1.10},
+  "vfx": {
+    "fireball": {"dir": "res://assets/renewal/fx/fireball", "mode": "bespoke", "status": "candidate"}
+  },
+  "actors": {
+    "player": {"clips": {}},
+    "undead_knight": {"clips": {}},
+    "abyss_wraith": {"clips": {}},
+    "flame_beast": {"clips": {}},
+    "lava_golem": {"clips": {}}
+  }
+}

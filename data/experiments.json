@@ -1,0 +1,16 @@
+{
+ "_doc": "게임성 실험 후보 (ELEMENTAL_director_consolidated 기준). 전부 기본 비활성 — default 가 모두 꺼져 있으면 v1.0 과 완전히 같은 결과다. 수치는 실험용이며 채택된 규칙이 아니다.",
+ "default": {"resonance": false, "recipe": "", "golem_break": false},
+ "resonance": {
+  "quad": {"bonus": 10, "ko": "4장 공명"},
+  "triple": {"bonus": 5, "ko": "3장 공명"},
+  "pairs": {"bonus": 5, "ko": "쌍 공명"},
+  "diverse": {"bonus": 6, "ko": "조화"}
+ },
+ "recipes": [
+  {"id": "water_light", "a": "water", "b": "light", "ko": "생명의 샘", "en": "Spring of Life", "element": "water", "effect": "heal", "value": 18, "end_heal": 6},
+  {"id": "dark_water", "a": "dark", "b": "water", "ko": "심연의 늪", "en": "Abyssal Mire", "element": "dark", "effect": "expose_damage", "value": 24, "expose": 6},
+  {"id": "wind_dark", "a": "wind", "b": "dark", "ko": "그림자 질풍", "en": "Shadow Gale", "element": "dark", "effect": "damage", "value": 34, "attack_reduce": 4, "attack_reduce_boss": 2}
+ ],
+ "golem_break": {"enemy": "lava_golem", "hp_ratio": 0.5, "armor_loss": 4, "attack_bonus": 4, "ko": "갑옷 균열"}
+}

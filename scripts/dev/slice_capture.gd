@@ -15,6 +15,12 @@ var out := "captures/slice"
 var mode := "ui"
 var spell := "fireball"
 var speed := 0
+var enemy_id := "lava_golem"
+var tier := "boss"
+var scales := {}
+var pres := {}
+var tag := ""
+var exp_cfg := {}
 var data
 var run
 var bt
@@ -31,6 +37,21 @@ func _ready() -> void:
 			spell = a.substr(8)
 		elif a.begins_with("--speed="):
 			speed = int(a.substr(8))
+		elif a.begins_with("--enemy="):
+			enemy_id = a.substr(8)
+			tier = "boss" if enemy_id == "lava_golem" else "normal"
+		elif a.begins_with("--scale="):      # 주인공,일반,보스  예: --scale=0.75,0.8,0.85
+			var v := a.substr(8).split(",")
+			scales = {"player": float(v[0]), "normal": float(v[1]), "elite": float(v[1]), "boss": float(v[2])}
+		elif a.begins_with("--power="):      # 기본,융합 이펙트 배율
+			var v2 := a.substr(8).split(",")
+			pres["vfx_power"] = {"basic": float(v2[0]), "fusion": float(v2[1])}
+		elif a.begins_with("--tag="):
+			tag = a.substr(6)
+		elif a.begins_with("--pres="):       # 개발용: 연출 목록 덮어쓰기 JSON 파일
+			var raw = JSON.parse_string(FileAccess.get_file_as_string(a.substr(7)))
+			if raw is Dictionary:
+				pres.merge(raw, true)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://" + out))
 	_go.call_deferred()
 
@@ -55,13 +76,14 @@ func _new_battle(settings := {}, enemy_hp := -1) -> void:
 		await get_tree().process_frame
 	data = GameData.new()
 	data.load_all("res://")
-	run = RunState.new(data, 11, {"encounters": [{"id": "lava_golem", "tier": "boss"}]})
+	data.set_experiments(exp_cfg)
+	run = RunState.new(data, 11, {"encounters": [{"id": enemy_id, "tier": tier}]})
 	if enemy_hp > 0:
 		run.state.enemy_hp = enemy_hp
 	var st := {"quality": 2, "shake": true, "flash": true, "speed": speed}
 	st.merge(settings, true)
 	bt = Battle.new()
-	bt.setup(data, run, "dungeon", {"no_auto_quality": true, "settings": st, "label": "7층 보스전", "gold": 92})
+	bt.setup(data, run, "dungeon", {"no_auto_quality": true, "settings": st, "label": "7층 보스전" if tier == "boss" else "3층 전투", "gold": 92, "actor_scale": scales, "presentation": pres})
 	add_child(bt)
 	await wait(1.4)
 
@@ -91,6 +113,8 @@ func _go() -> void:
 		"spell": await _spell()
 		"battle": await _battle()
 		"bench": await _bench()
+		"comp": await _comp()
+		"exp": await _exp()
 	var f := FileAccess.open("res://%s/_slice_%s.txt" % [out, mode], FileAccess.WRITE)
 	if f != null:
 		f.store_string("\n".join(lines))
@@ -219,3 +243,57 @@ func _stat(a: Array) -> String:
 	b.sort()
 	var p99: float = b[mini(b.size() - 1, int(b.size() * 0.99))]
 	return "평균 %.2fms / 99%% %.1fms / 최악 %.1fms / 25ms 초과 %d프레임 (총 %d)" % [s / a.size(), p99, worst, over, a.size()]
+
+
+## 구도 비교: 같은 장면(대기 → 화염 폭풍 융합 → 대지 방벽 → 화염구 → 적 공격)을 0.25초 간격으로 저장
+func _comp() -> void:
+	await _new_battle()
+	_set_hand(["fireball", "gust", "wall", "fireball", "rock", "mark"])
+	for i in [0, 1, 2, 3]:
+		bt.on_card_pressed(i)
+	bt.on_fuse(0)
+	await wait(1.5)
+	await shot("%s_00_idle" % tag)
+	bt.on_execute()
+	var k := 1
+	while bt.busy and k < 60:
+		await wait(0.22)
+		await shot("%s_%02d" % [tag, k])
+		k += 1
+	note("comp %s: %d장, 주인공 키 %.0f 적 키 %.0f, 손 %s, 동작 %s / %s" % [tag, k, bt.player.height_px, bt.enemy.height_px, str(bt.player.hand()), str(bt.player.motion_status()), str(bt.enemy.motion_status())])
+
+
+## 게임성 실험 화면 확인: 공명 표시, 신규 융합(임시 연출), 골렘 갑옷 균열 예고·발동·다음 턴 공격표
+func _exp() -> void:
+	exp_cfg = {"resonance": true, "recipe": "water_light", "golem_break": true}
+	await _new_battle({}, 160)
+	run.state.player_hp = 80
+	_set_hand(["flare", "fireball", "fireball", "flare", "wave", "heal"])
+	for i in [0, 1, 2, 3]:
+		bt.on_card_pressed(i)
+	await wait(0.6)
+	await shot("exp_01_resonance_quad_break_preview")
+	bt.on_execute()
+	await wait(1.5)
+	await shot("exp_02_resonance_hit")
+	while bt.busy:
+		await get_tree().process_frame
+		if run.state.flags.has("break_turn") and not has_meta("b"):
+			set_meta("b", true)
+			await wait(0.25)
+			await shot("exp_03_armor_break")
+	await wait(0.8)
+	_set_hand(["wave", "heal", "fireball", "gust", "rock", "bolt"])
+	bt.on_card_pressed(0)
+	bt.on_card_pressed(1)
+	bt.on_fuse(0)
+	await wait(1.6)
+	await shot("exp_04_next_turn_boosted_attack_new_fusion")
+	bt.on_execute()
+	await wait(1.6)
+	await shot("exp_05_new_fusion_cast")
+	while bt.busy:
+		await get_tree().process_frame
+	await wait(0.5)
+	await shot("exp_06_after")
+	note("exp: 방어 %d, flags %s, 내 HP %d" % [run.state.enemy_armor, str(run.state.flags), run.state.player_hp])

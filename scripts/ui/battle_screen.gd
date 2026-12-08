@@ -20,13 +20,18 @@ const WORLD_H := 640.0          # 전장 높이 (1080 중 약 60%)
 const GROUND_Y := 592.0
 const PLAYER_X := 500.0
 const ENEMY_X := 1330.0
-const PLAYER_H := 470.0
+const PLAYER_H := 470.0         # 기준(100%) 키. 실제 키는 actor_scale 을 곱한다.
+const ENEMY_H := {"boss": 480.0, "elite": 450.0, "normal": 430.0}
+## 전투 구도: 캐릭터 크기 배율 (기준 대비). 마법 이펙트 크기와는 독립이다.
+const ACTOR_SCALE_DEFAULT := {"player": 1.0, "normal": 1.0, "elite": 1.0, "boss": 1.0}
 const SLOT_X0 := 336.0
 const SLOT_STEP := 318.0
 const SLOT_W := 272.0
 const CAM_HOME := Vector2(960, 330)
 const C := UiKit
 
+var presentation: Dictionary = {}
+var actor_scale: Dictionary = ACTOR_SCALE_DEFAULT.duplicate()
 var data
 var run
 var mode := "gauntlet"         # gauntlet(개발용 4연전) / dungeon(단일 전투)
@@ -132,6 +137,41 @@ func setup(game_data, session, mode_ := "gauntlet", ctx_ := {}) -> void:
 	shake_on = bool(st.get("shake", true))
 	flash_on = bool(st.get("flash", true))
 	speed_mode = int(st.get("speed", 0))
+	_load_presentation()
+	if ctx.get("actor_scale") is Dictionary:
+		actor_scale.merge(ctx["actor_scale"], true)
+	if ctx.get("presentation") is Dictionary:      # 개발·검수용 덮어쓰기 (예: 후보 모션 시험)
+		for k in ctx["presentation"].keys():
+			if presentation.get(k) is Dictionary and ctx["presentation"][k] is Dictionary:
+				presentation[k].merge(ctx["presentation"][k], true)
+			else:
+				presentation[k] = ctx["presentation"][k]
+
+
+## 연출 리소스 목록(크기 배율·VFX 폴더·모션 클립). 규칙 데이터가 아니다 — 판정에 쓰이지 않는다.
+func _load_presentation() -> void:
+	var raw = JSON.parse_string(FileAccess.get_file_as_string("res://assets/renewal/presentation.json"))
+	presentation = raw if raw is Dictionary else {}
+	if presentation.get("actor_scale") is Dictionary:
+		actor_scale.merge(presentation["actor_scale"], true)
+
+
+## presentation.json 의 actors.<id>.clips 를 캐릭터에 등록한다.
+## clip: {"dir": 폴더, "count": 프레임 수, "fps": 12, "content_h": 원본에서 캐릭터 키(px), "foot": [x, y], "cue_frame": 7, "loop": false, "hand": [x, y]}
+func _apply_clips(actor: ActorView, actor_id: String, target_h: float) -> void:
+	actor.clips.clear()
+	var spec: Dictionary = presentation.get("actors", {}).get(actor_id, {})
+	var clips: Dictionary = spec.get("clips", {})
+	for cname in clips.keys():
+		var c: Dictionary = clips[cname]
+		var frames: Array = []
+		for i in int(c.get("count", 0)):
+			frames.append(fx._load_tex("%s/%02d.png" % [String(c["dir"]).trim_suffix("/"), i]))
+		var ft: Array = c.get("foot", [0, 0])
+		var sc := target_h / maxf(1.0, float(c.get("content_h", target_h)))
+		actor.add_clip(cname, frames, float(c.get("fps", 12)), Vector2(float(ft[0]), float(ft[1])), sc, int(c.get("cue_frame", -1)), bool(c.get("loop", false)))
+		if cname == "cast" and c.get("hand") is Array and actor.has_clip("cast"):
+			actor.hand_offset = (Vector2(float(c["hand"][0]), float(c["hand"][1])) - Vector2(float(ft[0]), float(ft[1]))) * sc
 
 
 func _ready() -> void:
@@ -185,7 +225,7 @@ func _build() -> void:
 		sh.texture = _shadow_tex()
 		sh.modulate = Color(0, 0, 0, 0.62)
 		sh.position = Vector2(x, GROUND_Y - 2)
-		sh.scale = Vector2(3.4, 0.5)
+		sh.scale = Vector2(3.4, 0.5) * (float(actor_scale["player"]) if x == PLAYER_X else 1.0)
 		world.add_child(sh)
 		shadows.append(sh)
 
@@ -193,17 +233,18 @@ func _build() -> void:
 	player = ActorView.new()
 	player.name = "Player"
 	player.facing = 1.0
-	player.height_px = PLAYER_H
+	var p_h := PLAYER_H * float(actor_scale["player"])
+	player.height_px = p_h
 	player.position = Vector2(PLAYER_X, GROUND_Y)
 	world.add_child(player)
 	var a_idle: Dictionary = _anchors.get("player_idle", {})
-	var pose_scale := PLAYER_H / (float(a_idle.get("bottom", 466)) - float(a_idle.get("top", 4)))
+	var pose_scale := p_h / (float(a_idle.get("bottom", 466)) - float(a_idle.get("top", 4)))
 	player.add_pose("idle", C.tex("assets/v11/actors/player_idle.png"), a_idle, pose_scale)
 	for pn in ["cast", "guard", "hit", "victory", "defeat"]:
 		player.add_pose(pn, C.tex("assets/v11/actors/player_%s.png" % pn), _anchors.get("player_" + pn, {}), pose_scale, 0.0)
 
 	var a_cast: Dictionary = _anchors.get("player_cast", {})
-	player.hand_offset = Vector2((446.0 - float(a_cast.get("mass_x", 220.2))) * pose_scale + 22.0, (68.0 - float(a_cast.get("bottom", 464))) * pose_scale)
+	player.hand_offset = Vector2((446.0 - float(a_cast.get("mass_x", 220.2))) * pose_scale + 22.0 * float(actor_scale["player"]), (68.0 - float(a_cast.get("bottom", 464))) * pose_scale)
 
 	enemy = ActorView.new()
 	enemy.name = "Enemy"
@@ -215,6 +256,14 @@ func _build() -> void:
 	fx.name = "SpellFx"
 	fx.profiles = data.fx_profiles
 	fx.ground_y = GROUND_Y
+	var pw: Dictionary = presentation.get("vfx_power", {})
+	fx.power_basic = float(pw.get("basic", 1.0))
+	fx.power_fusion = float(pw.get("fusion", 1.0))
+	var vx: Dictionary = presentation.get("vfx", {})
+	for k in vx.keys():
+		fx.vfx_dirs[k] = String(vx[k].get("dir", ""))
+		fx.vfx_mode[k] = String(vx[k].get("mode", "generic"))
+	_apply_clips(player, "player", p_h)
 	world.add_child(fx)
 	fx.shake.connect(_shake)
 	fx.flash.connect(_flash)
@@ -522,13 +571,17 @@ func _start_battle_visuals() -> void:
 	var a: Dictionary = _anchors.get(e["id"], {})
 	var tex: Texture2D = C.tex(e["art"])
 	var tier: String = run.state.enemy_tier
-	var target_h := 480.0 if tier == "boss" else (450.0 if tier == "elite" else 430.0)
+	var tkey := tier if ENEMY_H.has(tier) else "normal"
+	var target_h: float = ENEMY_H[tkey] * float(actor_scale.get(tkey, 1.0))
+	fx.hit_dx = -70.0 * float(actor_scale.get(tkey, 1.0))
+	fx.wall_dx = 250.0 * lerpf(1.0, float(actor_scale["player"]), 0.7)
 	var content_h := float(a.get("bottom", tex.get_height())) - float(a.get("top", 0))
 	enemy.poses.clear()
 	enemy.pose = ""
 	enemy.height_px = target_h
 	enemy.floaty = e["id"] == "abyss_wraith"
 	enemy.add_pose("idle", tex, a, target_h / content_h)
+	_apply_clips(enemy, e["id"], target_h)
 	if shadows.size() > 1:
 		var ew := (float(a.get("right", tex.get_width())) - float(a.get("left", 0))) * target_h / content_h
 		shadows[1].scale = Vector2(ew / 128.0 * 1.15, 0.62)
@@ -660,10 +713,27 @@ func refresh() -> void:
 				t += "[color=#B58AF0]대상 카드를 클릭하세요[/color]"
 			elif filled == 0:
 				t += "[color=#9A9082]카드를 고르면 즉시 계산[/color]"
+			elif _exp_line(pv) != "":
+				t += _exp_line(pv)
 			else:
 				t += "[color=#9A9082]방어는 턴 종료 시 소멸[/color]"
 	_summary_text = t
 	summary_lbl.text = t
+
+
+## 실험 규칙(공명·갑옷 균열)이 이번 계획에서 실제로 일으키는 일을 한 줄로. 꺼져 있으면 항상 "".
+func _exp_line(pv: Dictionary) -> String:
+	for ev in pv["events"]:
+		if ev["type"] == "armor_break":
+			return "[color=#FF9A5A]균열: 다음 턴 방어 %d→%d, 공격 +%d[/color]" % [ev["armor_before"], ev["armor_after"], ev["attack_bonus"]]
+	for ev in pv["events"]:
+		if ev["type"] == "player" and ev.has("resonance"):
+			var r: Dictionary = ev["resonance"]
+			return "[color=#B58AF0]%s: %d번 칸 %s +%d[/color]" % [r["ko"], int(ev["slot"]) + 1, {"damage": "피해", "guard": "방어", "heal": "회복"}[r["as"]], r["bonus"]]
+	var rs: Dictionary = BattleEngine.resonance_of(data, run.plan, run.state.hand)
+	if not rs.is_empty():
+		return "[color=#9A9082]%s: %s[/color]" % [rs["ko"], "융합하면 +%d" % rs["bonus"] if rs["type"] == "pairs" else "해당 행동 없음"]
+	return ""
 
 
 func _set_armor_text(expose: int) -> void:
@@ -835,6 +905,8 @@ func event_text(ev: Dictionary) -> String:
 		parts.append("노출 %d" % ev["expose_set"])
 	if ev["effect"] == "damage" or ev["effect"] == "expose_damage":
 		parts.append("피해 %d%s" % [ev["damage"], " 약점" if ev["weak"] else ""])
+	if ev.has("resonance"):
+		parts.append("%s +%d" % [ev["resonance"]["ko"], ev["resonance"]["bonus"]])
 	var gg: int = int(ev["guard_gain"]) + int(ev.get("fortify", 0))
 	if gg > 0:
 		parts.append("방어 +%d" % gg)
@@ -1130,6 +1202,14 @@ func _animate(result: Dictionary) -> void:
 				set_enemy_bar(ev["enemy_hp"])
 				_set_status_icons(ev["burn"], run.state.curse, run.state.expose)
 				await _w(0.45)
+			"armor_break":
+				C.sfx("impact")
+				enemy.stagger(1.2, Color(1.0, 0.6, 0.3))
+				fx._sparks(enemy.center(), Color(1.0, 0.6, 0.3), 1.2, false, 40)
+				_shake(5.0)
+				float_text("%s — 방어 %d → %d" % [ev["name"], ev["armor_before"], ev["armor_after"]], enemy.center() + Vector2(0, -170), Color(1.0, 0.7, 0.4), 36)
+				toast("%s! 다음 턴 가장 큰 공격 +%d" % [ev["name"], ev["attack_bonus"]], 2.2)
+				await _w(0.7)
 			"turn_heal":
 				_relic_fx(ev["relics"], player.head())
 				float_text("회복 +%d" % ev["heal"], player.center() + Vector2(0, -200), C.C_GREEN, 36)
@@ -1205,6 +1285,8 @@ func _anim_player(ev: Dictionary) -> void:
 		player.cast_release()
 		C.sfx(key)
 	var origin := player.hand()
+	fx.fallback_self = self_target
+	fx.fallback_col = col
 	await fx.play(key if quality > 0 or not (key in SpellFx.STAGED) else key, origin, enemy.center(), player.center(), impact)
 	if _skip:
 		return
@@ -1222,7 +1304,7 @@ func _on_fx_cue(cue_name: String) -> void:
 			C.sfx("card_select")
 		"release":
 			C.sfx(_cue_key)
-			if player.pose == "cast":
+			if player.pose == "cast" or player.is_clip("cast"):
 				player.cast_release()
 
 
@@ -1258,6 +1340,10 @@ func _apply_player_impact(ev: Dictionary, col: Color) -> void:
 		float_text(String(cfg.get("ko", sname)), ec + Vector2(-150, y), GameData.ELEMENT_COLOR.get(cfg.get("element", ""), C.C_TEXT).lightened(0.3), 30)
 		y += 40.0
 	_set_status_icons(int(ev.get("burn", 0)), int(ev.get("curse", 0)), int(ev.get("expose", 0)))
+	if ev.has("resonance"):
+		float_text("%s +%d" % [ev["resonance"]["ko"], ev["resonance"]["bonus"]], pc + Vector2(-190, -250), C.C_PURPLE, 30)
+	if int(ev.get("attack_reduce", 0)) > 0:
+		float_text("다음 공격 -%d" % ev["attack_reduce"], ec + Vector2(150, -40), C.C_PURPLE, 28)
 	var gg: int = int(ev["guard_gain"]) + int(ev.get("fortify", 0))
 	if gg > 0:
 		C.sfx("guard")

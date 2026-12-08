@@ -32,6 +32,9 @@ var enemies: Array = []
 var enemy_by_id: Dictionary = {}
 var rules: Dictionary = {}
 var load_errors: Array = []
+## 게임성 실험 (data/experiments.json). exp 가 비어 있거나 전부 꺼져 있으면 v1.0 과 같은 결과.
+var exp_def: Dictionary = {}
+var exp: Dictionary = {"resonance": false, "recipe": "", "golem_break": false}
 
 
 func load_all(root_path := "res://", data_path := "data/") -> bool:
@@ -55,6 +58,11 @@ func load_all(root_path := "res://", data_path := "data/") -> bool:
 		card_by_id[c["id"]] = c
 		if not (c["effect"] in DEAL_EXCLUDED_EFFECTS):
 			deal_pool.append(c["id"])
+	exp_def = _read_json(data_dir + "experiments.json", {}, true)
+	for r in exp_def.get("recipes", []):
+		for k in ["value", "expose", "heal", "end_heal", "attack_reduce", "attack_reduce_boss"]:
+			if r.has(k):
+				r[k] = int(r[k])
 	fusion_by_pair.clear()
 	for f in fusions:
 		f["value"] = int(f.get("value", 0))
@@ -79,6 +87,26 @@ func load_all(root_path := "res://", data_path := "data/") -> bool:
 		if rules.has(k):
 			rules[k] = int(rules[k])
 	return load_errors.is_empty()
+
+
+## 실험 켜기/끄기. cfg: {"resonance": bool, "recipe": "water_light" 또는 "", "golem_break": bool}
+## 신규 융합은 한 번에 최대 1종만 활성 (기존 6종은 항상 유지).
+func set_experiments(cfg: Dictionary) -> void:
+	exp = {"resonance": bool(cfg.get("resonance", false)), "recipe": String(cfg.get("recipe", "")), "golem_break": bool(cfg.get("golem_break", false))}
+	fusion_by_pair.clear()
+	for f in fusions:
+		fusion_by_pair[pair_key(f["a"], f["b"])] = f
+	var found := false
+	for r in exp_def.get("recipes", []):
+		if r["id"] == exp["recipe"] and not fusion_by_pair.has(pair_key(r["a"], r["b"])):
+			fusion_by_pair[pair_key(r["a"], r["b"])] = r
+			found = true
+	if not found:
+		exp["recipe"] = ""
+
+
+func exp_on(key: String) -> bool:
+	return bool(exp.get(key, false)) and exp_def.has(key)
 
 
 static func pair_key(a: String, b: String) -> String:

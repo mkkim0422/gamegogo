@@ -22,6 +22,18 @@ var quality := 2          # 2 높음 / 1 낮음 / 0 끔(도형·아틀라스 최
 var profiles: Dictionary = {}
 var ground_y := 560.0
 var _cancel := false
+## 마법 이펙트 크기 배율. 캐릭터 크기(actor_scale)와 독립이다.
+var power_basic := 1.0
+var power_fusion := 1.0
+var _pw := 1.0
+var hit_dx := -70.0           # 명중점: 적 중심에서 앞쪽으로 (적 크기에 맞춰 전투 화면이 넣는다)
+var fallback_self := false   # 전용 연출이 없는 마법의 임시 연출 위치·색
+var fallback_col := Color(1.0, 0.9, 0.7)
+var wall_dx := 250.0          # 방벽이 솟는 위치: 시전자 앞
+## 교체 가능한 VFX 세트: 마법 id -> 폴더(00.png.. + profile.json). presentation.json 이 채운다.
+var vfx_dirs: Dictionary = {"fireball": "res://assets/renewal/fx/fireball"}
+var vfx_mode: Dictionary = {"fireball": "bespoke"}
+var _sets: Dictionary = {}
 var _add: CanvasItemMaterial
 var _atlas_cache := {}
 var _dot: GradientTexture2D
@@ -71,9 +83,14 @@ func _tw() -> Tween:
 func play(key: String, origin: Vector2, target: Vector2, self_pos: Vector2, on_impact: Callable) -> void:
 	_cancel = false
 	release_hold()
+	_pw = 1.0 if key == "guard" else (power_fusion if key.contains("_") else power_basic)
 	var hit := func():
 		if not _cancel and on_impact.is_valid():
 			on_impact.call()
+	# 전용 프레임 세트가 등록된 마법은 그 프로파일대로 재생한다 (새 VFX 원본을 코드 수정 없이 끼우는 길)
+	if String(vfx_mode.get(key, "")) == "generic" and quality > 0 and not _load_set(key).is_empty():
+		await _staged_generic(key, origin, target, self_pos, hit)
+		return
 	match key:
 		"fireball": await _fireball_v11(origin, target, hit)
 		"flare": await _flare(key, origin, target, hit)
@@ -95,13 +112,30 @@ func play(key: String, origin: Vector2, target: Vector2, self_pos: Vector2, on_i
 		"earth_light": await _sanctuary(key, self_pos, hit)
 		"guard": await _basic_guard(self_pos, hit)
 		_:
+			# 전용 연출이 없는 마법(실험 중인 신규 융합 등): 임시 공통 연출
+			var at := self_pos if fallback_self else target + Vector2(hit_dx, -16)
+			cue.emit("charge")
+			_gather(origin, fallback_col.lightened(0.2), 0.26, 18, 120.0)
+			actor_light.emit("player", fallback_col.lightened(0.2), 0.8, 0.2)
+			await _w(0.28)
+			if _cancel:
+				return
+			cue.emit("release")
 			hit.call()
-			await _w(0.2)
+			_glow_burst(at, fallback_col, 460.0, 0.5, 0.45)
+			_ring(at, fallback_col.lightened(0.4), 180.0, 0.3, 7.0)
+			_sparks(at, fallback_col.lightened(0.2), 1.0, fallback_self, 26)
+			if not fallback_self:
+				shake.emit(5.0)
+				hitstop.emit(0.05)
+			actor_light.emit("player", fallback_col, 0.0, 0.3)
+			await _w(0.3)
 
 
 # ================================================================ 기본 도형
 
 func _atlas(key: String, pos: Vector2, scl: float, from := 0, to := 15, dur := 0.5, rot := 0.0) -> Sprite2D:
+	scl *= _pw
 	var p: Dictionary = profiles.get(key, {})
 	var s := Sprite2D.new()
 	if not p.is_empty():
@@ -140,6 +174,7 @@ class Ring extends Node2D:
 func _ring(pos: Vector2, col: Color, r_to: float, dur := 0.35, width := 10.0, squash := 1.0) -> void:
 	if quality == 0:
 		return
+	r_to *= _pw
 	var r := Ring.new()
 	r.position = pos
 	r.col = col
@@ -749,12 +784,9 @@ func _beam_tex() -> Texture2D:
 func _load_staged() -> void:
 	if not _fb.is_empty():
 		return
-	for i in 12:
-		var path := "%s%02d.png" % [FB_DIR, i]
-		_fb.append(load(path) if ResourceLoader.exists(path) else null)
-	var raw = JSON.parse_string(FileAccess.get_file_as_string(FB_DIR + "profile.json"))
-	if raw is Dictionary:
-		_fb_profile = raw
+	var st := _load_set("fireball")
+	_fb = st.get("frames", [])
+	_fb_profile = st.get("profile", {})
 	var rp := "res://assets/renewal/fx/wall/rock_wall_temp.png"
 	_rock_tex = load(rp) if ResourceLoader.exists(rp) else null
 
@@ -827,12 +859,14 @@ func _book(frames: Array, pivot: Vector2, pos: Vector2, scl: float, additive_glo
 	fb.set_pivot(pivot, FB_SIZE)
 	fb.position = pos
 	fb.scale = Vector2(scl, scl)
+	fb.a.scale = Vector2(_pw, _pw)
+	fb.b.scale = Vector2(_pw, _pw)
 	add_child(fb)
 	if additive_glow and quality > 0:
 		var g := Sprite2D.new()
 		g.material = _add
 		g.modulate = Color(1.0, 0.75, 0.45, 0.4)
-		g.scale = Vector2(1.06, 1.06)
+		g.scale = Vector2(1.06, 1.06) * _pw
 		fb.add_child(g)
 		fb.glow = g
 	return fb
@@ -853,6 +887,7 @@ func _glow(pos: Vector2, col: Color, radius: float, alpha: float, squash := 1.0)
 func _glow_burst(pos: Vector2, col: Color, radius: float, alpha: float, dur: float, squash := 1.0) -> void:
 	if quality == 0:
 		return
+	radius *= _pw
 	var s := _glow(pos, col, radius * 0.5, alpha, squash)
 	var t := _tw()
 	t.tween_property(s, "scale", Vector2(radius / 64.0, radius / 64.0 * squash), dur * 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -923,7 +958,7 @@ func _fireball_v11(o: Vector2, tg: Vector2, hit: Callable) -> void:
 	var ph_i := _fb_phase("impact")
 	var dur_c := 0.38
 	var dur_t := 0.2
-	var hp := tg + Vector2(-70, -16)                       # 명중점: 몸통 앞쪽
+	var hp := tg + Vector2(hit_dx, -16)                       # 명중점: 몸통 앞쪽
 	var gp := Vector2(hp.x + 30.0, ground_y - 26.0)        # 명중 뒤 바닥으로 내려앉는 지점
 
 	# 1) 응축: 화면이 살짝 어두워지고 손끝의 불빛이 시전자를 비춘다
@@ -1156,7 +1191,7 @@ func _blade_v11(o: Vector2, tg: Vector2, hit: Callable) -> void:
 func _wall_v11(sp: Vector2, hit: Callable) -> void:
 	_load_staged()
 	var earth: Color = COL.earth
-	var gp := Vector2(sp.x + 250.0, ground_y + 10.0)
+	var gp := Vector2(sp.x + wall_dx, ground_y + 10.0)
 	camera.emit(1.03, Vector2(sp.x + 190.0, ground_y - 170.0), 0.26)
 	actor_light.emit("player", earth.lightened(0.2), 0.6, 0.2)
 	cue.emit("charge")
@@ -1498,3 +1533,136 @@ func release_hold() -> void:
 		t.tween_property(n, "modulate:a", 0.0, 0.12)
 		t.tween_callback(n.queue_free)
 	_hold_node = null
+
+
+# ================================================================ 교체 가능한 VFX 세트 (v1.2)
+# 폴더 규격: 00.png, 01.png ... + profile.json
+#   {"frame_size":[w,h], "element":"wind", "scale":1.0, "damage_event_ms":650,
+#    "phases":[{"name":"charge","frames":[0,1,2],"start_ms":0,"end_ms":400,"anchor":"caster_hand","pivot":[x,y]}, ...]}
+# anchor: caster_hand / interpolate_hand_to_target / target_hit / target_hit_then_ground / target_ground /
+#         caster_ground / caster_center / caster_front_ground
+# 판정에는 관여하지 않는다. damage_event_ms 시점에 확정된 이벤트를 화면에 반영(hit)할 뿐이다.
+
+func _load_tex(path: String) -> Texture2D:
+	if ResourceLoader.exists(path):
+		return load(path)
+	if FileAccess.file_exists(path):
+		var img := Image.load_from_file(path)
+		if img != null:
+			return ImageTexture.create_from_image(img)
+	return null
+
+
+func _load_set(key: String) -> Dictionary:
+	if _sets.has(key):
+		return _sets[key]
+	var out := {}
+	var d := String(vfx_dirs.get(key, "")).trim_suffix("/")
+	if d != "" and FileAccess.file_exists(d + "/profile.json"):
+		var raw = JSON.parse_string(FileAccess.get_file_as_string(d + "/profile.json"))
+		if raw is Dictionary and raw.get("phases") is Array:
+			var n := 0
+			for ph in raw["phases"]:
+				for i in ph.get("frames", []):
+					n = maxi(n, int(i) + 1)
+			var frames: Array = []
+			for i in n:
+				frames.append(_load_tex("%s/%02d.png" % [d, i]))
+			out = {"frames": frames, "profile": raw}
+	_sets[key] = out
+	return out
+
+
+func _anchor_pos(anchor: String, o: Vector2, tg: Vector2, sp: Vector2) -> Vector2:
+	match anchor:
+		"caster_hand", "interpolate_hand_to_target": return o
+		"target_ground": return Vector2(tg.x, ground_y)
+		"caster_ground": return Vector2(sp.x, ground_y)
+		"caster_center": return sp
+		"caster_front_ground": return Vector2(sp.x + wall_dx, ground_y)
+	return tg + Vector2(hit_dx, -16)
+
+
+func _staged_generic(key: String, o: Vector2, tg: Vector2, sp: Vector2, hit: Callable) -> void:
+	var st := _load_set(key)
+	var prof: Dictionary = st["profile"]
+	var all: Array = st["frames"]
+	var fs: Array = prof.get("frame_size", [448, 448])
+	var base := float(prof.get("scale", 1.0))
+	var col: Color = COL.get(String(prof.get("element", "")), Color(1.0, 0.9, 0.7))
+	var dmg_ms := float(prof.get("damage_event_ms", -1))
+	var fusion := key.contains("_")
+	var self_cast := true
+	for ph in prof["phases"]:
+		if not String(ph.get("anchor", "")).begins_with("caster"):
+			self_cast = false
+	var done := [false, false]   # [hit, release]
+	var do_hit := func(at: Vector2):
+		if done[0]:
+			return
+		done[0] = true
+		if not done[1]:
+			done[1] = true
+			cue.emit("release")
+		hit.call()
+		if not self_cast:
+			_glow_burst(at, col, 520.0, 0.5, 0.4)
+			_ring(at, col.lightened(0.5), 200.0, 0.26, 7.0)
+			_sparks(at, col.lightened(0.2), 1.2, false, 30)
+			shake.emit(8.0 if fusion else 4.0)
+			flash.emit(col, 0.1)
+			hitstop.emit(0.07 if fusion else 0.05)
+			actor_light.emit("enemy", col.lightened(0.3), 0.9, 0.0)
+			actor_light.emit("enemy", col, 0.0, 0.5)
+		else:
+			_glow_burst(at, col.lightened(0.3), 420.0, 0.45, 0.5)
+	cue.emit("charge")
+	tint.emit(Color(0.02, 0.0, 0.06), 0.3, float(prof.get("duration_ms", 900)) / 1000.0)
+	actor_light.emit("player", col.lightened(0.2), 0.9, 0.25)
+	camera.emit(1.06 if fusion else 1.03, (o if self_cast else o.lerp(tg, 0.4)) + Vector2(0, 40), 0.3)
+	var book: FlipBook
+	for ph in prof["phases"]:
+		var dur := maxf(0.05, (float(ph["end_ms"]) - float(ph["start_ms"])) / 1000.0)
+		var anchor := String(ph.get("anchor", "target_hit"))
+		var pos := _anchor_pos(anchor, o, tg, sp)
+		var frames: Array = []
+		for i in ph["frames"]:
+			frames.append(all[int(i)])
+		var pv: Array = ph.get("pivot", [float(fs[0]) * 0.5, float(fs[1]) * 0.5])
+		if book != null and is_instance_valid(book):
+			book.queue_free()
+		book = _book(frames, Vector2(float(pv[0]), float(pv[1])), pos, base * float(ph.get("scale", 1.0)), bool(prof.get("additive_glow", true)))
+		book.set_pivot(Vector2(float(pv[0]), float(pv[1])), float(fs[0]))
+		if dmg_ms >= 0.0 and float(ph["start_ms"]) >= dmg_ms:
+			do_hit.call(pos)
+		var t := _tw()
+		t.tween_property(book, "t", 1.0, dur)
+		if anchor == "interpolate_hand_to_target":
+			if not done[1]:
+				done[1] = true
+				cue.emit("release")
+			var hp := tg + Vector2(hit_dx, -16)
+			book.rotation = (hp - o).angle()
+			t.parallel().tween_property(book, "position", hp, dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+			actor_light.emit("player", col, 0.0, dur)
+			actor_light.emit("enemy", col.lightened(0.2), 0.8, dur)
+		elif anchor == "target_hit_then_ground":
+			t.parallel().tween_property(book, "position", Vector2(pos.x + 30.0, ground_y - 26.0), dur).set_delay(dur * 0.4)
+		if dmg_ms > float(ph["start_ms"]) and dmg_ms < float(ph["end_ms"]):
+			await _w((dmg_ms - float(ph["start_ms"])) / 1000.0)
+			if _cancel:
+				return
+			do_hit.call(pos)
+			await _w((float(ph["end_ms"]) - dmg_ms) / 1000.0)
+		else:
+			await _w(dur)
+		if _cancel:
+			return
+	do_hit.call(tg + Vector2(hit_dx, -16))
+	if book != null and is_instance_valid(book):
+		var tf := _tw()
+		tf.tween_property(book, "modulate:a", 0.0, 0.12)
+		tf.tween_callback(book.queue_free)
+	actor_light.emit("player", col, 0.0, 0.3)
+	_cam_home(0.3)
+	await _w(0.14)

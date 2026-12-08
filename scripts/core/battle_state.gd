@@ -22,6 +22,7 @@ var curse := 0                 # 저주 중첩 (적)
 var relics: Array = []         # 보유 유물 id (획득 순)
 var relic_used: Dictionary = {}  # 전투당 1회 유물 사용 기록
 var upgrades: Dictionary = {}  # 카드 id -> 강화 수치
+var flags: Dictionary = {}     # 실험 기믹 상태 (예: 골렘 갑옷 균열). 실험이 꺼져 있으면 항상 비어 있다.
 
 
 func copy():
@@ -40,5 +41,5 @@ func to_dict() -> Dictionary:
 		"turn": turn, "redeals_left": redeals_left, "hand": hand.duplicate(), "outcome": outcome,
 		"enemy_tier": enemy_tier, "enemy_attack_bonus": enemy_attack_bonus,
 		"burn": burn, "curse": curse, "relics": relics.duplicate(),
-		"relic_used": relic_used.duplicate(), "upgrades": upgrades.duplicate(),
+		"relic_used": relic_used.duplicate(), "upgrades": upgrades.duplicate(), "flags": flags.duplicate(),
 	}

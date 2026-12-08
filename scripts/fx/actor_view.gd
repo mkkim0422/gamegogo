@@ -55,6 +55,14 @@ var dead := false
 var hand_offset := Vector2.ZERO   # 시전 자세의 실제 손끝 (발 기준). 0이면 추정값
 var _light_tw: Tween
 var _light := 0.0
+## 연속 프레임 모션(클립). 등록돼 있으면 "한 장 그림을 밀고 기울이는" 임시 모션 대신 재생한다.
+## 새 원화가 오면 presentation.json 에 폴더만 적으면 된다 (코드 수정 없음).
+signal clip_cue(clip_name: String)
+var clips: Dictionary = {}   # 이름 -> {frames, fps, foot, scale, cue, loop}
+var _clip := ""
+var _clip_t := 0.0
+var _clip_hold := false
+var _clip_cued := false
 
 
 func _init() -> void:
@@ -85,7 +93,97 @@ func add_pose(name_: String, tex: Texture2D, a: Dictionary, px_scale: float, x_a
 		set_pose(name_, true)
 
 
+func add_clip(name_: String, frames: Array, fps: float, foot: Vector2, px_scale: float, cue_frame := -1, loop := false) -> void:
+	var fr: Array = frames.filter(func(t): return t != null)
+	if fr.is_empty():
+		return
+	clips[name_] = {"frames": fr, "fps": maxf(1.0, fps), "foot": foot, "scale": px_scale, "cue": cue_frame, "loop": loop}
+
+
+func has_clip(name_: String) -> bool:
+	return clips.has(name_)
+
+
+func is_clip(name_: String) -> bool:
+	return _clip == name_
+
+
+## hold_at_cue: 발동 프레임 직전에서 멈춰 기다린다 → clip_release() 가 불리면 이어서 재생 (마법·타격 시점과 정확히 맞추기 위함)
+func clip_begin(name_: String, hold_at_cue := true) -> void:
+	if not clips.has(name_):
+		return
+	if _motion != null and _motion.is_valid():
+		_motion.kill()
+	sprite.position = Vector2.ZERO
+	sprite.rotation = 0.0
+	sprite.skew = 0.0
+	_clip = name_
+	_clip_t = 0.0
+	_clip_cued = false
+	_clip_hold = hold_at_cue and int(clips[name_]["cue"]) > 0
+	_clip_apply(0)
+
+
+func clip_release() -> void:
+	_clip_hold = false
+
+
+func _clip_apply(f: int) -> void:
+	var c: Dictionary = clips[_clip]
+	sprite.texture = c["frames"][clampi(f, 0, c["frames"].size() - 1)]
+	sprite.offset = -c["foot"]
+	sprite.scale = Vector2(c["scale"], c["scale"])
+
+
+func _clip_step(delta: float) -> void:
+	var c: Dictionary = clips[_clip]
+	var n: int = c["frames"].size()
+	var cue: int = c["cue"]
+	_clip_t += delta * speed
+	var f := int(_clip_t * c["fps"])
+	if _clip_hold and f >= cue:
+		f = cue - 1
+		_clip_t = (float(cue) - 0.01) / c["fps"]
+	elif cue >= 0 and f >= cue and not _clip_cued:
+		_clip_cued = true
+		clip_cue.emit(_clip)
+	if f >= n:
+		if c["loop"]:
+			_clip_t = 0.0
+			f = 0
+		elif dead:
+			_clip_apply(n - 1)
+			_clip = ""
+			return
+		else:
+			var was := _clip
+			_clip = ""
+			pose = ""
+			if was == "cast" or was == "guard" or was == "attack":
+				clear_glow(0.2)
+			set_pose("idle", true)
+			return
+	_clip_apply(f)
+
+
+func _ps() -> float:
+	return float(poses.get(pose, poses.get("idle", {"scale": 1.0}))["scale"])
+
+
+## 어떤 동작이 연속 프레임이고 어떤 동작이 임시(한 장 그림 이동)인지. 보고·검수용.
+func motion_status() -> Dictionary:
+	var out := {}
+	for a in ["idle", "cast", "guard", "hit", "attack", "die", "defeat"]:
+		out[a] = "clip" if clips.has(a) else "fallback"
+	return out
+
+
 func set_pose(name_: String, instant := false) -> void:
+	if name_ == "idle" and clips.has("idle"):
+		pose = "idle" if poses.has("idle") else pose
+		clip_begin("idle", false)
+		return
+	_clip = ""
 	if not poses.has(name_) or name_ == pose:
 		return
 	var p: Dictionary = poses[name_]
@@ -108,12 +206,15 @@ func set_pose(name_: String, instant := false) -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
+	if _clip != "":
+		_clip_step(delta)
+		return
 	if dead:
 		return
 	# 대기: 호흡(세로 신축) + 미세 흔들림. 떠 있는 적은 상하 부유.
 	var breathe := sin(_t * 2.1) * 0.012
 	var sway := sin(_t * 1.3 + 1.0) * 0.008
-	var s: float = poses[pose]["scale"] if poses.has(pose) else 1.0
+	var s: float = _ps()
 	if _motion == null or not _motion.is_valid() or not _motion.is_running():
 		sprite.scale = Vector2(s * (1.0 - breathe * 0.4), s * (1.0 + breathe))
 		sprite.skew = sway
@@ -193,6 +294,10 @@ func set_glow(col: Color, amount: float, dur := 0.2) -> void:
 
 ## 시전 준비: 자세 전환 + 뒤로 당김 + 원소빛
 func cast_prepare(col: Color) -> void:
+	if clips.has("cast"):
+		set_glow(col, 0.35, 0.15)
+		clip_begin("cast")
+		return
 	set_pose("cast")
 	set_glow(col, 0.35, 0.15)
 	var m := _new_motion()
@@ -202,6 +307,9 @@ func cast_prepare(col: Color) -> void:
 
 ## 시전: 앞으로 내지르기 → 복귀
 func cast_release() -> void:
+	if _clip == "cast":
+		clip_release()
+		return
 	set_pose("cast")
 	var m := _new_motion()
 	m.tween_property(sprite, "position", Vector2(34 * facing, -6), 0.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -216,6 +324,10 @@ func cast_release() -> void:
 
 
 func guard_pose(col: Color, hold := 0.35) -> void:
+	if clips.has("guard"):
+		set_glow(col, 0.3, 0.1)
+		clip_begin("guard", false)
+		return
 	set_pose("guard")
 	set_glow(col, 0.3, 0.1)
 	var m := _new_motion()
@@ -230,6 +342,10 @@ func guard_pose(col: Color, hold := 0.35) -> void:
 
 ## 피격: 피격 자세 + 뒤로 밀림 + 섬광. blocked 이면 방어 자세로 버팀.
 func hit(blocked: bool) -> void:
+	if clips.has("guard" if blocked else "hit"):
+		flash(Color(0.6, 0.8, 1.0) if blocked else Color(1.0, 0.25, 0.2), 0.55, 0.18)
+		clip_begin("guard" if blocked else "hit", false)
+		return
 	if blocked:
 		set_pose("guard")
 		flash(Color(0.6, 0.8, 1.0), 0.6)
@@ -258,6 +374,9 @@ func victory() -> void:
 
 func defeat() -> void:
 	dead = true
+	if clips.has("defeat"):
+		clip_begin("defeat", false)
+		return
 	set_pose("defeat")
 	flash(Color(1, 0.2, 0.2), 0.7, 0.5)
 	var tw := create_tween()
@@ -270,7 +389,10 @@ func defeat() -> void:
 ## 공격 준비: 몸을 웅크리고 뒤로 당기며 붉게 달아오른다
 func windup(strong := false) -> void:
 	set_glow(Color(1.0, 0.25, 0.1), 0.5 if strong else 0.3, 0.2)
-	var s: float = poses[pose]["scale"]
+	if clips.has("attack"):
+		clip_begin("attack")
+		return
+	var s: float = _ps()
 	var m := _new_motion()
 	m.tween_property(sprite, "position", Vector2(-38 * facing, 8), 0.22 if not strong else 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	m.parallel().tween_property(sprite, "rotation", -0.08 * facing, 0.22 if not strong else 0.4)
@@ -279,7 +401,10 @@ func windup(strong := false) -> void:
 
 ## 공격: 앞으로 돌진 → 복귀
 func strike(strong := false) -> void:
-	var s: float = poses[pose]["scale"]
+	if _clip == "attack":
+		clip_release()
+		return
+	var s: float = _ps()
 	var reach := (190.0 if strong else 130.0) * facing
 	var m := _new_motion()
 	m.tween_property(sprite, "position", Vector2(reach, -10), 0.09).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
@@ -295,6 +420,9 @@ func strike(strong := false) -> void:
 ## 피격·경직: 뒤로 젖혀지며 떨림
 func stagger(power := 1.0, col := Color.WHITE) -> void:
 	flash(col, 0.55, 0.16)
+	if clips.has("hit"):
+		clip_begin("hit", false)
+		return
 	var m := _new_motion()
 	var back := -22.0 * power * facing
 	m.tween_property(sprite, "position", Vector2(back, 0), 0.05)
@@ -308,6 +436,9 @@ func stagger(power := 1.0, col := Color.WHITE) -> void:
 ## 사망: 불씨처럼 흩어지며 가라앉음
 func die() -> void:
 	dead = true
+	if clips.has("die"):
+		clip_begin("die", false)
+		return
 	flash(Color(1, 0.9, 0.7), 1.0, 0.3)
 	var m := _new_motion()
 	m.tween_method(func(v): _mat.set_shader_parameter("dissolve", v), 0.0, 1.05, 0.9)

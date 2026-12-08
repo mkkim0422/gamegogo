@@ -23,6 +23,7 @@ var session
 var overlay: Control          # 일시정지/설정/도움말
 var overlay_name := ""
 var notice := ""              # 다음 화면에 한 번 보여 줄 안내 (저장 복구 등)
+var exp_label := ""
 var fixed_seed := -1
 var _overlay_back := false   # 설정·도움말을 일시정지 메뉴에서 열었는가
 
@@ -45,6 +46,23 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--seed="):
 			fixed_seed = int(a.substr(7))
+		elif a.begins_with("--exp="):
+			# 게임성 실험 (기본 전부 꺼짐). 예: --exp=resonance  /  --exp=recipe:water_light  /  --exp=golem
+			var cfg := {}
+			for tok in a.substr(6).split(","):
+				if tok == "resonance":
+					cfg["resonance"] = true
+				elif tok == "golem":
+					cfg["golem_break"] = true
+				elif tok.begins_with("recipe:"):
+					cfg["recipe"] = tok.substr(7)
+			data.set_experiments(cfg)
+			var on: Array = []
+			if data.exp["resonance"]: on.append("공명")
+			if data.exp["recipe"] != "": on.append("신규 융합 " + data.exp["recipe"])
+			if data.exp["golem_break"]: on.append("골렘 갑옷 균열")
+			exp_label = "실험판: " + (", ".join(on) if not on.is_empty() else "없음")
+			DisplayServer.window_set_title("ELEMENTAL — " + exp_label)
 		elif a == "--dev-battle":
 			start = "dev"
 		elif a.begins_with("--selfcheck="):
@@ -758,6 +776,24 @@ func _selfcheck(dir: String) -> void:
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(dir.path_join("build_battle_exec.png"))
 	lines.append("exec: busy=%s cards=%d relics=%d fonts=%s bgm=%s" % [str(battle.busy), data.cards.size(), data.relics.size(), str(C.font is FontFile), C.audio().current_bgm()])
+	# 연출 리소스가 빌드에 실제로 들어 있는지 (v1.1 빌드에서 profile.json 이 빠져 화염구 그림이 안 나오던 문제의 재발 방지)
+	while battle.busy:
+		await get_tree().process_frame
+	var fset: Dictionary = battle.fx._load_set("fireball")
+	var nfr := 0
+	for t in fset.get("frames", []):
+		if t != null:
+			nfr += 1
+	lines.append("vfx: fireball frames=%d phases=%d presentation=%s actor_scale=%s power=%.2f/%.2f experiments=%s exp_recipes=%d" % [nfr, fset.get("profile", {}).get("phases", []).size(), str(not battle.presentation.is_empty()), str(battle.actor_scale), battle.fx.power_basic, battle.fx.power_fusion, str(data.exp), data.exp_def.get("recipes", []).size()])
+	battle.run.state.hand = ["fireball", "fireball", "wall", "heal", "blade", "bolt"]
+	battle.run.plan.clear()
+	battle.refresh()
+	battle.on_card_pressed(0)
+	battle.on_execute()
+	for k in 3:
+		await get_tree().create_timer(0.27 + 0.2 * k).timeout
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(dir.path_join("build_fireball_%d.png" % k))
 	var f := FileAccess.open(dir.path_join("build_selfcheck.txt"), FileAccess.WRITE)
 	f.store_string("
 ".join(lines))
