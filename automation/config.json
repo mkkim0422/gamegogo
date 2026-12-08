@@ -1,0 +1,13 @@
+{
+ "godot": "C:/tools/godot/Godot_v4.7.2-stable_win64_console.exe",
+ "worktree_dir": "elemental_night",
+ "branch": "night/auto",
+ "base_ref": "v13",
+ "reviewer": "auto",
+ "max_hours": 6,
+ "max_attempts": 3,
+ "min_free_gb": 10,
+ "dev_timeout_min": 75,
+ "dev_max_turns": 200,
+ "min_attempt_min": 25
+}

@@ -1,0 +1,11 @@
+STATE.json
+STATE.json.bak
+STATE.json.tmp
+night.lock
+STOP
+logs/
+builds/
+runs/*/attempt_*/dev_raw.json
+runs/*/attempt_*/*_raw.txt
+runs/*/*_raw.txt
+__pycache__/
