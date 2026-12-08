@@ -218,6 +218,11 @@ func preview() -> Dictionary:
 	return BattleEngine.resolve_turn(data, state, plan)
 
 
+## 최소 1행동 필요 (빈 계획은 실행 불가). 화면·자동 플레이가 실행 전에 확인한다.
+func can_execute() -> bool:
+	return state.outcome == "ongoing" and plan.filled_count() > 0
+
+
 ## 실행: preview 와 같은 함수 결과를 그대로 상태에 반영.
 func execute() -> Dictionary:
 	var result := preview()

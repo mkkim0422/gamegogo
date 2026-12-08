@@ -1,0 +1,30 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS  v01_data
+PASS  v02_cards_and_pool
+SCRIPT ERROR: Invalid access to property or key 'id' on a base object of type 'Dictionary'.
+   at: v03_fusions (res://tests/test_v1.gd:167)
+   GDScript backtrace (most recent call first):
+       [0] v03_fusions (res://tests/test_v1.gd:167)
+       [1] _init (res://tests/test_v1.gd:33)
+PASS  v03_fusions
+PASS  v04_weakness
+PASS  v05_status_burn
+PASS  v06_status_disrupt
+PASS  v07_status_fortify_curse
+PASS  v08_preview_equals_actual
+PASS  v09_block_move
+PASS  v10_relics_all_30
+PASS  v11_relic_limits
+PASS  v12_relic_deal_hooks
+PASS  v13_dungeon_maps
+    (정보) 탐욕 자동 플레이 40회 결과: { "victory": 36, "defeat": 4 }
+PASS  v14_run_flow
+PASS  v15_shop
+PASS  v16_events_rest
+PASS  v17_save_roundtrip
+PASS  v18_save_corruption
+PASS  v19_elite_boss
+PASS  v20_no_softlock
+
+RESULT: 7019 checks passed, 0 failed

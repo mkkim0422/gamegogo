@@ -2,3 +2,4 @@
 captures/**/*.png
 *.tmp
 build/
+captures/video/*.avi

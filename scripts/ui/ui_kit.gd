@@ -113,9 +113,10 @@ static func serif(l: Label) -> Label:
 ## 여러 줄 본문 (자동 줄바꿈)
 static func text(parent: Node, t: String, size: int, r: Rect2, col := C_TEXT, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
 	var l := lbl(parent, t, size, col, r.position, 0.0, align)
-	l.size = r.size
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.clip_text = false
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size = Vector2(r.size.x, 0)
+	l.size = r.size
 	return l
 
 

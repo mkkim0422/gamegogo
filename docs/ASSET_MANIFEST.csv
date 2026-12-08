@@ -49,3 +49,139 @@ assets/icons/interface/fusion.png,213,180,RGBA,판타지_rpg_원소_ui_아이콘
 assets/icons/interface/hp_bar.png,1185,103,RGBA,판타지_rpg_원소_ui_아이콘_세트.png,분리 초안 / 가장자리 육안 검수 필요
 assets/icons/interface/guard_bar.png,1185,82,RGBA,판타지_rpg_원소_ui_아이콘_세트.png,분리 초안 / 가장자리 육안 검수 필요
 assets/icons/interface/enemy_hp_bar.png,1392,165,RGBA,판타지_rpg_원소_ui_아이콘_세트.png,분리 초안 / 가장자리 육안 검수 필요
+assets/backgrounds/shop/dealer_room.png,984,312,RGB,ELEMENTAL_MASTER_v012.zip,"v1.0 적용 (hd=딜러의 방/상점/보상, 기본=사건)"
+assets/backgrounds/shop/dealer_room_hd.png,1672,941,RGB,ELEMENTAL_MASTER_v012.zip,"v1.0 적용 (hd=딜러의 방/상점/보상, 기본=사건)"
+assets/backgrounds/title/moonlit_citadel.png,1672,941,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (타이틀/지도/휴식/결과)
+assets/cards/art/blade.png,512,768,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용·화면 확인 (카드 일러스트)
+assets/cards/art/bolt.png,512,768,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용·화면 확인 (카드 일러스트)
+assets/cards/art/erosion.png,512,768,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용·화면 확인 (카드 일러스트)
+assets/cards/art/fireball.png,512,768,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용·화면 확인 (카드 일러스트)
+assets/cards/art/flare.png,512,768,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용·화면 확인 (카드 일러스트)
+assets/cards/art/gust.png,512,768,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용·화면 확인 (카드 일러스트)
+assets/cards/art/heal.png,512,768,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용·화면 확인 (카드 일러스트)
+assets/cards/art/mark.png,512,768,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용·화면 확인 (카드 일러스트)
+assets/cards/art/purify.png,512,768,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용·화면 확인 (카드 일러스트)
+assets/cards/art/rock.png,512,768,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용·화면 확인 (카드 일러스트)
+assets/cards/art/wall.png,512,768,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용·화면 확인 (카드 일러스트)
+assets/cards/art/wave.png,512,768,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용·화면 확인 (카드 일러스트)
+assets/cards/fusion/dark_fire.png,484,289,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용·화면 확인 (융합 배너/타임라인)
+assets/cards/fusion/earth_light.png,484,289,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용·화면 확인 (융합 배너/타임라인)
+assets/cards/fusion/fire_fire.png,484,289,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용·화면 확인 (융합 배너/타임라인)
+assets/cards/fusion/fire_wind.png,484,289,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용·화면 확인 (융합 배너/타임라인)
+assets/cards/fusion/water_earth.png,484,289,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용·화면 확인 (융합 배너/타임라인)
+assets/cards/fusion/wind_fire.png,484,289,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용·화면 확인 (융합 배너/타임라인)
+assets/characters/dealer/dealer_portrait.png,503,314,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (딜러의 방·상점). _panel 버전은 미사용
+assets/characters/dealer/dealer_portrait_panel.png,505,314,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (딜러의 방·상점). _panel 버전은 미사용
+assets/fonts/NotoSansKR-Bold.otf,,,otf,noto-cjk,"Noto Sans/Serif KR (SIL OFL 1.1, notofonts/noto-cjk 공식 저장소)"
+assets/fonts/NotoSansKR-Regular.otf,,,otf,noto-cjk,"Noto Sans/Serif KR (SIL OFL 1.1, notofonts/noto-cjk 공식 저장소)"
+assets/fonts/NotoSerifKR-Bold.otf,,,otf,noto-cjk,"Noto Sans/Serif KR (SIL OFL 1.1, notofonts/noto-cjk 공식 저장소)"
+assets/fonts/OFL_LICENSE.txt,,,txt,noto-cjk,"Noto Sans/Serif KR (SIL OFL 1.1, notofonts/noto-cjk 공식 저장소)"
+assets/icons/relics/abyss_mirror.png,256,256,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/icons/relics/aether_crystal.png,110,103,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/icons/relics/armillary.png,110,103,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/icons/relics/coral_pendant.png,256,256,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/icons/relics/ember_shard.png,256,256,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/icons/relics/fate_compass.png,256,256,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/icons/relics/fate_ring.png,110,103,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/icons/relics/frozen_heart.png,256,256,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/icons/relics/golden_scales.png,256,256,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/icons/relics/guardian_crest.png,256,256,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/icons/relics/healing_potion.png,110,103,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/icons/relics/hourglass.png,110,103,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/icons/relics/ivory_dice.png,256,256,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/icons/relics/jade_whistle.png,256,256,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/icons/relics/lantern.png,110,103,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/icons/relics/life_chalice.png,256,256,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/icons/relics/linked_rings.png,256,256,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/icons/relics/lucky_clover.png,110,103,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/icons/relics/moon_pendant.png,256,256,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/icons/relics/phoenix_heart.png,110,103,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/icons/relics/ritual_dagger.png,256,256,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/icons/relics/sealed_scroll.png,256,256,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/icons/relics/shadow_cloak.png,110,103,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/icons/relics/shadow_shard.png,256,256,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/icons/relics/spellbook.png,110,103,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/icons/relics/stone_seal.png,256,256,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/icons/relics/storm_crown.png,110,103,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/icons/relics/storm_feather.png,110,103,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/icons/relics/sun_medallion.png,256,256,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/icons/relics/thorn_wreath.png,256,256,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용. 일부 110x103 저해상도·검은 배경 → 교체 권장
+assets/ui/map/battle.svg,,,svg,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (지도 노드). 정예 전용 아이콘 없음 → 전투 아이콘 붉은색 대체
+assets/ui/map/boss.svg,,,svg,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (지도 노드). 정예 전용 아이콘 없음 → 전투 아이콘 붉은색 대체
+assets/ui/map/event.svg,,,svg,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (지도 노드). 정예 전용 아이콘 없음 → 전투 아이콘 붉은색 대체
+assets/ui/map/rest.svg,,,svg,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (지도 노드). 정예 전용 아이콘 없음 → 전투 아이콘 붉은색 대체
+assets/ui/map/shop.svg,,,svg,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (지도 노드). 정예 전용 아이콘 없음 → 전투 아이콘 붉은색 대체
+assets/ui/map/treasure.svg,,,svg,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (지도 노드). 정예 전용 아이콘 없음 → 전투 아이콘 붉은색 대체
+assets/ui/results/defeat_emblem.svg,,,svg,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (보상/승리/패배)
+assets/ui/results/reward_emblem.svg,,,svg,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (보상/승리/패배)
+assets/ui/results/victory_emblem.svg,,,svg,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (보상/승리/패배)
+assets/ui/title/title_crest.svg,,,svg,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (타이틀 문장)
+assets/v09/fx/blade.png,1024,1024,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (가산 합성 아틀라스 + 절차 도형). 단일 형상 페이드 수준 → 전용 VFX 제작 필요
+assets/v09/fx/bolt.png,1024,1024,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (가산 합성 아틀라스 + 절차 도형). 단일 형상 페이드 수준 → 전용 VFX 제작 필요
+assets/v09/fx/dark_fire.png,1024,1024,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (가산 합성 아틀라스 + 절차 도형). 단일 형상 페이드 수준 → 전용 VFX 제작 필요
+assets/v09/fx/earth_light.png,1024,1024,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (가산 합성 아틀라스 + 절차 도형). 단일 형상 페이드 수준 → 전용 VFX 제작 필요
+assets/v09/fx/erosion.png,1024,1024,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (가산 합성 아틀라스 + 절차 도형). 단일 형상 페이드 수준 → 전용 VFX 제작 필요
+assets/v09/fx/fire_fire.png,1024,1024,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (가산 합성 아틀라스 + 절차 도형). 단일 형상 페이드 수준 → 전용 VFX 제작 필요
+assets/v09/fx/fire_wind.png,1024,1024,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (가산 합성 아틀라스 + 절차 도형). 단일 형상 페이드 수준 → 전용 VFX 제작 필요
+assets/v09/fx/fireball.png,1024,1024,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (가산 합성 아틀라스 + 절차 도형). 단일 형상 페이드 수준 → 전용 VFX 제작 필요
+assets/v09/fx/flare.png,1024,1024,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (가산 합성 아틀라스 + 절차 도형). 단일 형상 페이드 수준 → 전용 VFX 제작 필요
+assets/v09/fx/gust.png,1024,1024,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (가산 합성 아틀라스 + 절차 도형). 단일 형상 페이드 수준 → 전용 VFX 제작 필요
+assets/v09/fx/heal.png,1024,1024,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (가산 합성 아틀라스 + 절차 도형). 단일 형상 페이드 수준 → 전용 VFX 제작 필요
+assets/v09/fx/mark.png,1024,1024,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (가산 합성 아틀라스 + 절차 도형). 단일 형상 페이드 수준 → 전용 VFX 제작 필요
+assets/v09/fx/purify.png,1024,1024,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (가산 합성 아틀라스 + 절차 도형). 단일 형상 페이드 수준 → 전용 VFX 제작 필요
+assets/v09/fx/rock.png,1024,1024,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (가산 합성 아틀라스 + 절차 도형). 단일 형상 페이드 수준 → 전용 VFX 제작 필요
+assets/v09/fx/wall.png,1024,1024,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (가산 합성 아틀라스 + 절차 도형). 단일 형상 페이드 수준 → 전용 VFX 제작 필요
+assets/v09/fx/water_earth.png,1024,1024,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (가산 합성 아틀라스 + 절차 도형). 단일 형상 페이드 수준 → 전용 VFX 제작 필요
+assets/v09/fx/wave.png,1024,1024,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (가산 합성 아틀라스 + 절차 도형). 단일 형상 페이드 수준 → 전용 VFX 제작 필요
+assets/v09/fx/wind_fire.png,1024,1024,RGB,ELEMENTAL_MASTER_v012.zip,v1.0 적용 (가산 합성 아틀라스 + 절차 도형). 단일 형상 페이드 수준 → 전용 VFX 제작 필요
+assets/v10/audio/bgm/battle.ogg,,,ogg,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/bgm/boss.ogg,,,ogg,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/bgm/dealer.ogg,,,ogg,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/bgm/rest.ogg,,,ogg,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/bgm/title.ogg,,,ogg,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/bgm/victory.ogg,,,ogg,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/blade.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/bolt.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/card_cancel.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/card_deal.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/card_fuse.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/card_select.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/dark_fire.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/defeat.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/earth_light.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/enemy_attack.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/enemy_death.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/erosion.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/fire_fire.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/fire_wind.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/fireball.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/flare.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/gold.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/guard.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/gust.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/heal.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/impact.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/mark.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/purify.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/redeal.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/reward.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/rock.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/ui_click.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/victory.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/wall.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/warning.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/water_earth.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/wave.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/weakness.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v10/audio/sfx/wind_fire.wav,,,wav,ELEMENTAL_MASTER_v012.zip,v1.0 적용·재생 요청 확인. 합성 음원 → 출시 전 교체
+assets/v11/actors/abyss_wraith.png,608,634,RGBA,ELEMENTAL_MASTER_v012.zip,"v1.0 적용 (주인공 6자세, 적 4종). 관절 애니메이션 아님"
+assets/v11/actors/flame_beast.png,618,560,RGBA,ELEMENTAL_MASTER_v012.zip,"v1.0 적용 (주인공 6자세, 적 4종). 관절 애니메이션 아님"
+assets/v11/actors/lava_golem.png,665,505,RGBA,ELEMENTAL_MASTER_v012.zip,"v1.0 적용 (주인공 6자세, 적 4종). 관절 애니메이션 아님"
+assets/v11/actors/player.png,1124,1293,RGBA,ELEMENTAL_MASTER_v012.zip,"v1.0 적용 (주인공 6자세, 적 4종). 관절 애니메이션 아님"
+assets/v11/actors/player_cast.png,450,469,RGBA,ELEMENTAL_MASTER_v012.zip,"v1.0 적용 (주인공 6자세, 적 4종). 관절 애니메이션 아님"
+assets/v11/actors/player_defeat.png,502,325,RGBA,ELEMENTAL_MASTER_v012.zip,"v1.0 적용 (주인공 6자세, 적 4종). 관절 애니메이션 아님"
+assets/v11/actors/player_guard.png,422,437,RGBA,ELEMENTAL_MASTER_v012.zip,"v1.0 적용 (주인공 6자세, 적 4종). 관절 애니메이션 아님"
+assets/v11/actors/player_hit.png,396,480,RGBA,ELEMENTAL_MASTER_v012.zip,"v1.0 적용 (주인공 6자세, 적 4종). 관절 애니메이션 아님"
+assets/v11/actors/player_idle.png,383,471,RGBA,ELEMENTAL_MASTER_v012.zip,"v1.0 적용 (주인공 6자세, 적 4종). 관절 애니메이션 아님"
+assets/v11/actors/player_victory.png,460,492,RGBA,ELEMENTAL_MASTER_v012.zip,"v1.0 적용 (주인공 6자세, 적 4종). 관절 애니메이션 아님"
+assets/v11/actors/undead_knight.png,594,510,RGBA,ELEMENTAL_MASTER_v012.zip,"v1.0 적용 (주인공 6자세, 적 4종). 관절 애니메이션 아님"

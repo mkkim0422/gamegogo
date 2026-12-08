@@ -442,7 +442,9 @@
   },
   "stackable": false,
   "source": "any",
-  "consumable": false
+  "consumable": false,
+  "available": false,
+  "unavailable_reason": "1지역에 암흑이 약점인 적이 없어 발동 불가. 빛 속성 적이 나오는 지역에서 개방."
  },
  {
   "id": "ritual_dagger",

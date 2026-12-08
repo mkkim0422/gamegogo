@@ -1,0 +1,4 @@
+
+QA RESULT (movie, 창 (1280, 720)): 0 passed, 0 failed
+오디오 마스터 버스 최대 피크: -8.3 dB (0 dB 이상이면 클리핑)
+재생 요청된 소리 20종: { "bgm:boss": 1, "card_deal": 36, "card_select": 12, "card_fuse": 10, "wave": 1, "impact": 9, "enemy_attack": 4, "fire_wind": 1, "rock": 1, "guard": 3, "warning": 2, "fireball": 1, "wall": 1, "dark_fire": 1, "blade": 1, "reward": 2, "weakness": 1, "fire_fire": 1, "enemy_death": 1, "bgm:victory": 1 }

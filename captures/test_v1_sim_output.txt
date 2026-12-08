@@ -1,0 +1,45 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS  v01_data
+PASS  v02_cards_and_pool
+SCRIPT ERROR: Invalid access to property or key 'id' on a base object of type 'Dictionary'.
+   at: v03_fusions (res://tests/test_v1.gd:167)
+   GDScript backtrace (most recent call first):
+       [0] v03_fusions (res://tests/test_v1.gd:167)
+       [1] _init (res://tests/test_v1.gd:33)
+PASS  v03_fusions
+PASS  v04_weakness
+PASS  v05_status_burn
+PASS  v06_status_disrupt
+PASS  v07_status_fortify_curse
+PASS  v08_preview_equals_actual
+PASS  v09_block_move
+FAIL  v10_relics_all_30
+PASS  v11_relic_limits
+PASS  v12_relic_deal_hooks
+PASS  v13_dungeon_maps
+    (정보) 탐욕 자동 플레이 40회 결과: { "victory": 35, "defeat": 5 }
+PASS  v14_run_flow
+PASS  v15_shop
+PASS  v16_events_rest
+PASS  v17_save_roundtrip
+PASS  v18_save_corruption
+PASS  v19_elite_boss
+PASS  v20_no_softlock
+
+RESULT: 7026 checks passed, 2 failed
+  FAIL v10_relics_all_30: 유물 abyss_mirror(damage_extra_mult) 발동 기록 있음
+  FAIL v10_relics_all_30: 유물 abyss_mirror(damage_extra_mult) 발동 시 결과가 달라짐
+
+== 던전 자동 플레이 80회 (정보용. 자동 승률은 사람 난이도를 확정하지 않음) ==
+greedy: 승률 97.5%  평균 총 턴 12.6  승리 시 평균 HP 32.7  평균 유물 3.0
+   패배 위치: { "7층 lava_golem": 2 }
+naive: 승률 1.3%  평균 총 턴 11.6  승리 시 평균 HP 1.0  평균 유물 2.5
+   패배 위치: { "3층 flame_beast": 8, "7층 lava_golem": 50, "5층 abyss_wraith": 5, "5층 flame_beast": 9, "5층 undead_knight": 4, "3층 abyss_wraith": 1, "3층 undead_knight": 1, "2층 flame_beast": 1 }
+  망자의 기사(normal): 탐욕 평균 2.2턴, 승률 100%, 승리 시 평균 피해 18.1, 행동 중 융합 비율 21%
+  망자의 기사(elite): 탐욕 평균 3.2턴, 승률 100%, 승리 시 평균 피해 36.4, 행동 중 융합 비율 24%
+  심연의 망령(normal): 탐욕 평균 2.4턴, 승률 100%, 승리 시 평균 피해 13.1, 행동 중 융합 비율 21%
+  심연의 망령(elite): 탐욕 평균 3.2턴, 승률 100%, 승리 시 평균 피해 33.2, 행동 중 융합 비율 25%
+  화염 포식자(normal): 탐욕 평균 2.8턴, 승률 100%, 승리 시 평균 피해 24.5, 행동 중 융합 비율 23%
+  화염 포식자(elite): 탐욕 평균 3.9턴, 승률 100%, 승리 시 평균 피해 63.8, 행동 중 융합 비율 27%
+  용암 골렘(boss): 탐욕 평균 4.8턴, 승률 100%, 승리 시 평균 피해 73.6, 행동 중 융합 비율 28%

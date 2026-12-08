@@ -74,5 +74,11 @@
    "desc": "적이 받는 다음 피해 +4, 1 소모. 최대 2."
   }
  },
- "random_seed_in_game": true
+ "random_seed_in_game": true,
+ "enrage": {
+  "start_turn": 7,
+  "per_turn": 3,
+  "ko": "격노",
+  "desc": "7턴째부터 적의 모든 공격이 턴마다 +3 (버티기·회복 반복 방지)."
+ }
 }

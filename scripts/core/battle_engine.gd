@@ -28,12 +28,22 @@ static func enemy_actions(data, enemy_id: String, turn: int) -> Array:
 ## 현재 전투 상태 기준 타임라인 (정예 공격 보정 포함). UI 표시와 실행이 같은 함수 사용.
 static func enemy_row_for(data, state) -> Array:
 	var row: Array = enemy_actions(data, state.enemy_id, state.turn)
-	if state.enemy_attack_bonus == 0:
+	var bonus: int = state.enemy_attack_bonus + enrage_bonus(data, state.turn)
+	if bonus == 0:
 		return row
 	var out: Array = []
 	for v in row:
-		out.append(int(v) + state.enemy_attack_bonus if int(v) > 0 else 0)
+		out.append(int(v) + bonus if int(v) > 0 else 0)
 	return out
+
+
+## 격노: 장기전 방지 (rules.enrage 가 있을 때만). turn 은 0부터.
+static func enrage_bonus(data, turn: int) -> int:
+	var en: Dictionary = data.rules.get("enrage", {})
+	if en.is_empty():
+		return 0
+	var over := turn + 1 - int(en.get("start_turn", 99)) + 1
+	return maxi(0, over) * int(en.get("per_turn", 0))
 
 
 static func calc_damage(data, base: int, element: String, enemy_element: String, armor: int, expose: int, mult_override := -1.0) -> Dictionary:

@@ -21,10 +21,3 @@ PASS  t17_enemy_timeline_matches_execution
 PASS  t18_run_outcomes
 
 RESULT: 1110 checks passed, 0 failed
-
-SIM: 탐욕 자동 플레이 50회 (시드 1..50)
-  전투 1 (undead_knight): 승리 50/50, 승리 후 평균 HP 112.4, 평균 턴 1.7
-  전투 2 (abyss_wraith): 승리 50/50, 승리 후 평균 HP 101.7, 평균 턴 1.8
-  전투 3 (flame_beast): 승리 50/50, 승리 후 평균 HP 87.2, 평균 턴 2.1
-  전투 4 (lava_golem): 승리 50/50, 승리 후 평균 HP 44.4, 평균 턴 3.3
-  최종 승리 50/50  (37.1s)

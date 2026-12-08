@@ -1,0 +1,8 @@
+효과 품질 높음: 대기 60.0 fps / 융합 2회 턴 연출 평균 59.9 fps / 최저 순간 20.6 fps
+효과 품질 낮음: 대기 60.0 fps / 융합 2회 턴 연출 평균 60.1 fps / 최저 순간 42.2 fps
+효과 품질 끔: 대기 60.0 fps / 융합 2회 턴 연출 평균 60.1 fps / 최저 순간 43.1 fps
+창 (1280, 720), vsync 1, 화면 주사율 60 Hz
+
+QA RESULT (bench, 창 (1280, 720)): 0 passed, 0 failed
+오디오 마스터 버스 최대 피크: -9.4 dB (0 dB 이상이면 클리핑)
+재생 요청된 소리 10종: { "bgm:boss": 1, "card_deal": 50, "card_select": 9, "card_fuse": 36, "fire_fire": 9, "impact": 36, "enemy_attack": 18, "wind_fire": 9, "warning": 12, "fireball": 9 }
