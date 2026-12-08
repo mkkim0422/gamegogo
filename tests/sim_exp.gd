@@ -18,6 +18,10 @@ extends SceneTree
 ##   max_turn_heal (한 턴 summary.healed 의 최대), relic_triggers / aux_triggers (유물 id 별 기존 효과·보조 효과 발동 횟수).
 ##   meta 에 relic_ids(유물 30종 id), growth_relic_ids(성장 유물 정의 id) 가 추가된다. 기존 필드는 바뀌지 않는다.
 ##   variant D_relics_add = 추가형(growth_relics_add). 알 수 없는 variant·거부된 실험 설정은 종료 코드 1.
+## P0-05: variant F_roles_6_4 = fusion_roles 와 같은 화염 폭풍(fire_wind) 피해 44 에 공격 감소만 6/4(일반·정예/보스).
+##   data/experiments.json 은 바꾸지 않는다. 이 실행의 GameData 인스턴스 하나에서만 exp_def 값을 덮어쓴다(DEF_OVERRIDES, make_data).
+##   덮어쓸 자리가 없거나 적용 뒤 실효 레시피가 기대와 다르면 종료 코드 1. --metrics=1 의 meta 에 "effective_fusions"(실효 레시피 수치),
+##   "def_overrides"(이 변형이 덮어쓴 값. 없으면 {}) 가 추가된다. 회차 행·턴 기록의 필드는 바뀌지 않는다.
 
 const GameData = preload("res://scripts/core/game_data.gd")
 const GameRun = preload("res://scripts/core/game_run.gd")
@@ -35,12 +39,82 @@ const VARIANTS := {
 	"C_wind_dark": {"recipe": "wind_dark"},
 	"E": {"golem_break": true},
 	"F_roles": {"fusion_roles": true},
+	"F_roles_6_4": {"fusion_roles": true},
 	"D_relics": {"growth_relics": true},
 	"D_relics_add": {"growth_relics_add": true},
 	"D_rewards": {"growth_rewards": true},
 	"D_combined": {"fusion_roles": true, "growth_relics": true, "growth_rewards": true},
 	"G_card_roles": {"card_roles": true},
 }
+
+## 변형별 실험 정의 덮어쓰기 (실행용 GameData 인스턴스의 exp_def 에만 적용. JSON 파일은 그대로).
+## {변형: {실험 키: {대상 id: {필드: 값}}}} — 대상과 필드는 exp_def 에 이미 있어야 한다 (새 필드를 만들지 않는다).
+const DEF_OVERRIDES := {
+	"F_roles_6_4": {"fusion_roles": {"fire_wind": {"attack_reduce": 6, "attack_reduce_boss": 4}}},
+}
+static var make_error := ""
+
+
+## 변형 하나를 위한 새 GameData. 항상 새 인스턴스를 만들므로 다른 변형(A, F_roles)에 덮어쓴 값이 남지 않는다.
+## 실패(알 수 없는 변형, 로드 실패, 덮어쓸 자리 없음, 실험 설정 거부, 적용 결과 불일치) 시 null + make_error.
+static func make_data(variant: String):
+	make_error = ""
+	if not VARIANTS.has(variant):
+		make_error = "unknown variant: " + variant
+		return null
+	var d = GameData.new()
+	if not d.load_all("res://"):
+		make_error = "data load failed: " + str(d.load_errors)
+		return null
+	var ov: Dictionary = DEF_OVERRIDES.get(variant, {})
+	for exp_key in ov:
+		if not (d.exp_def.get(exp_key) is Dictionary):
+			make_error = "override target missing: exp_def.%s" % exp_key
+			return null
+		for target in ov[exp_key]:
+			if not (d.exp_def[exp_key].get(target) is Dictionary):
+				make_error = "override target missing: exp_def.%s.%s" % [exp_key, target]
+				return null
+			var def: Dictionary = d.exp_def[exp_key][target]
+			for field in ov[exp_key][target]:
+				if not def.has(field):
+					make_error = "override field missing: exp_def.%s.%s.%s" % [exp_key, target, field]
+					return null
+				# 기존 값과 같은 숫자 형(JSON 에서 읽은 값은 float)으로 넣는다.
+				var v = ov[exp_key][target][field]
+				def[field] = float(v) if def[field] is float else int(v)
+	if not d.set_experiments(VARIANTS[variant]):
+		make_error = "experiment config rejected: " + d.exp_error
+		return null
+	# 적용 확인: 덮어쓴 값이 실효 레시피(fusions)에 그대로 들어갔는가.
+	for exp_key in ov:
+		if exp_key != "fusion_roles":
+			continue
+		for target in ov[exp_key]:
+			var hit := false
+			for f in d.fusions:
+				if Metrics.recipe_id(f) != target:
+					continue
+				hit = true
+				for field in ov[exp_key][target]:
+					if not f.has(field) or int(f[field]) != int(ov[exp_key][target][field]):
+						make_error = "override not effective: %s.%s" % [target, field]
+						return null
+			if not hit:
+				make_error = "override recipe not loaded: " + target
+				return null
+	return d
+
+
+## 실효 레시피 수치 (meta 기록·검사용): {레시피 id: {"ko", "value", "attack_reduce"(없으면 null), "attack_reduce_boss"(없으면 null)}}
+static func effective_fusions(d) -> Dictionary:
+	var out := {}
+	for f in d.fusions:
+		out[Metrics.recipe_id(f)] = {"ko": String(f.get("ko", "")), "value": int(f["value"]),
+			"attack_reduce": int(f["attack_reduce"]) if f.has("attack_reduce") else null,
+			"attack_reduce_boss": int(f["attack_reduce_boss"]) if f.has("attack_reduce_boss") else null}
+	return out
+
 
 var data
 var metrics_on := false
@@ -64,17 +138,12 @@ func _init() -> void:
 		elif a.begins_with("--metrics="): metrics_on = a.substr(10) in ["1", "true", "on"]
 		elif a.begins_with("--audit="): audit_on = a.substr(8) in ["1", "true", "on"]
 	audit_on = audit_on and metrics_on
-	data = GameData.new()
-	data.load_all("res://")
-	var base_fusions: Array = Metrics.base_fusion_ids(data)   # 기본 실험 설정(전부 꺼짐)에서 읽은 기존 융합 id
-	if not VARIANTS.has(variant):
-		print("unknown variant: ", variant)
+	data = make_data(variant)   # 변형마다 새 인스턴스 (덮어쓰기 포함). 실패하면 실행하지 않는다.
+	if data == null:
+		print(make_error)
 		quit(1)
 		return
-	if not data.set_experiments(VARIANTS[variant]):
-		print("experiment config rejected: ", data.exp_error)
-		quit(1)
-		return
+	var base_fusions: Array = Metrics.base_fusion_ids(data)   # 기존 융합 id (a_b 는 실험 설정과 무관하게 같다)
 	cur_variant = variant
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://" + out))
 	var stem := "res://%s/%s__%s__%d_%d" % [out, variant, policy, s0, s1]
@@ -96,6 +165,8 @@ func _init() -> void:
 			relic_ids.append(rl["id"])
 		meta["relic_ids"] = relic_ids
 		meta["growth_relic_ids"] = data.exp_def.get("growth_relics", {}).keys()
+		meta["effective_fusions"] = effective_fusions(data)
+		meta["def_overrides"] = DEF_OVERRIDES.get(variant, {})
 		if audit_on:
 			var card_info := {}
 			for c in data.cards:

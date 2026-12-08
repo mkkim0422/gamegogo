@@ -1,0 +1,398 @@
+{
+ "bad_lines": 0,
+ "checks_ok": true,
+ "focus": "wind_fire",
+ "groups": [
+  {
+   "all": {
+    "both": 0,
+    "focus_only": 485,
+    "focus_planned": 485,
+    "neither": 579,
+    "one_sided": 0,
+    "opp": 1064,
+    "opp_two_pairs": 93,
+    "storm_only": 0,
+    "storm_planned": 0,
+    "turns": 2530
+   },
+   "boss": {
+    "both": 0,
+    "focus_only": 125,
+    "focus_planned": 125,
+    "neither": 304,
+    "one_sided": 0,
+    "opp": 429,
+    "opp_two_pairs": 40,
+    "storm_only": 0,
+    "storm_planned": 0,
+    "turns": 997
+   },
+   "files": [
+    "A__greedy__0_200.turns.jsonl"
+   ],
+   "non_boss": {
+    "both": 0,
+    "focus_only": 360,
+    "focus_planned": 360,
+    "neither": 275,
+    "one_sided": 0,
+    "opp": 635,
+    "opp_two_pairs": 53,
+    "storm_only": 0,
+    "storm_planned": 0,
+    "turns": 1533
+   },
+   "policy": "greedy",
+   "variant": "A"
+  },
+  {
+   "all": {
+    "both": 1,
+    "focus_only": 113,
+    "focus_planned": 114,
+    "neither": 708,
+    "one_sided": 0,
+    "opp": 949,
+    "opp_two_pairs": 77,
+    "storm_only": 127,
+    "storm_planned": 128,
+    "turns": 2273
+   },
+   "boss": {
+    "both": 0,
+    "focus_only": 13,
+    "focus_planned": 13,
+    "neither": 111,
+    "one_sided": 0,
+    "opp": 149,
+    "opp_two_pairs": 12,
+    "storm_only": 25,
+    "storm_planned": 25,
+    "turns": 373
+   },
+   "files": [
+    "A__simple__0_200.turns.jsonl"
+   ],
+   "non_boss": {
+    "both": 1,
+    "focus_only": 100,
+    "focus_planned": 101,
+    "neither": 597,
+    "one_sided": 0,
+    "opp": 800,
+    "opp_two_pairs": 65,
+    "storm_only": 102,
+    "storm_planned": 103,
+    "turns": 1900
+   },
+   "policy": "simple",
+   "variant": "A"
+  },
+  {
+   "all": {
+    "both": 0,
+    "focus_only": 425,
+    "focus_planned": 425,
+    "neither": 1197,
+    "one_sided": 0,
+    "opp": 1622,
+    "opp_two_pairs": 130,
+    "storm_only": 0,
+    "storm_planned": 0,
+    "turns": 3844
+   },
+   "boss": {
+    "both": 0,
+    "focus_only": 115,
+    "focus_planned": 115,
+    "neither": 751,
+    "one_sided": 0,
+    "opp": 866,
+    "opp_two_pairs": 66,
+    "storm_only": 0,
+    "storm_planned": 0,
+    "turns": 2013
+   },
+   "files": [
+    "A__survival__0_200.turns.jsonl"
+   ],
+   "non_boss": {
+    "both": 0,
+    "focus_only": 310,
+    "focus_planned": 310,
+    "neither": 446,
+    "one_sided": 0,
+    "opp": 756,
+    "opp_two_pairs": 64,
+    "storm_only": 0,
+    "storm_planned": 0,
+    "turns": 1831
+   },
+   "policy": "survival",
+   "variant": "A"
+  },
+  {
+   "all": {
+    "both": 5,
+    "focus_only": 357,
+    "focus_planned": 362,
+    "neither": 540,
+    "one_sided": 0,
+    "opp": 1064,
+    "opp_two_pairs": 93,
+    "storm_only": 162,
+    "storm_planned": 167,
+    "turns": 2532
+   },
+   "boss": {
+    "both": 1,
+    "focus_only": 120,
+    "focus_planned": 121,
+    "neither": 294,
+    "one_sided": 0,
+    "opp": 428,
+    "opp_two_pairs": 40,
+    "storm_only": 13,
+    "storm_planned": 14,
+    "turns": 994
+   },
+   "files": [
+    "F_roles_6_4__greedy__0_200.turns.jsonl"
+   ],
+   "non_boss": {
+    "both": 4,
+    "focus_only": 237,
+    "focus_planned": 241,
+    "neither": 246,
+    "one_sided": 0,
+    "opp": 636,
+    "opp_two_pairs": 53,
+    "storm_only": 149,
+    "storm_planned": 153,
+    "turns": 1538
+   },
+   "policy": "greedy",
+   "variant": "F_roles_6_4"
+  },
+  {
+   "all": {
+    "both": 1,
+    "focus_only": 116,
+    "focus_planned": 117,
+    "neither": 711,
+    "one_sided": 0,
+    "opp": 957,
+    "opp_two_pairs": 76,
+    "storm_only": 129,
+    "storm_planned": 130,
+    "turns": 2293
+   },
+   "boss": {
+    "both": 0,
+    "focus_only": 16,
+    "focus_planned": 16,
+    "neither": 112,
+    "one_sided": 0,
+    "opp": 153,
+    "opp_two_pairs": 11,
+    "storm_only": 25,
+    "storm_planned": 25,
+    "turns": 385
+   },
+   "files": [
+    "F_roles_6_4__simple__0_200.turns.jsonl"
+   ],
+   "non_boss": {
+    "both": 1,
+    "focus_only": 100,
+    "focus_planned": 101,
+    "neither": 599,
+    "one_sided": 0,
+    "opp": 804,
+    "opp_two_pairs": 65,
+    "storm_only": 104,
+    "storm_planned": 105,
+    "turns": 1908
+   },
+   "policy": "simple",
+   "variant": "F_roles_6_4"
+  },
+  {
+   "all": {
+    "both": 2,
+    "focus_only": 302,
+    "focus_planned": 304,
+    "neither": 944,
+    "one_sided": 0,
+    "opp": 1609,
+    "opp_two_pairs": 129,
+    "storm_only": 361,
+    "storm_planned": 363,
+    "turns": 3816
+   },
+   "boss": {
+    "both": 1,
+    "focus_only": 61,
+    "focus_planned": 62,
+    "neither": 674,
+    "one_sided": 0,
+    "opp": 867,
+    "opp_two_pairs": 65,
+    "storm_only": 131,
+    "storm_planned": 132,
+    "turns": 2019
+   },
+   "files": [
+    "F_roles_6_4__survival__0_200.turns.jsonl"
+   ],
+   "non_boss": {
+    "both": 1,
+    "focus_only": 241,
+    "focus_planned": 242,
+    "neither": 270,
+    "one_sided": 0,
+    "opp": 742,
+    "opp_two_pairs": 64,
+    "storm_only": 230,
+    "storm_planned": 231,
+    "turns": 1797
+   },
+   "policy": "survival",
+   "variant": "F_roles_6_4"
+  },
+  {
+   "all": {
+    "both": 4,
+    "focus_only": 272,
+    "focus_planned": 276,
+    "neither": 459,
+    "one_sided": 0,
+    "opp": 1066,
+    "opp_two_pairs": 89,
+    "storm_only": 331,
+    "storm_planned": 335,
+    "turns": 2531
+   },
+   "boss": {
+    "both": 2,
+    "focus_only": 50,
+    "focus_planned": 52,
+    "neither": 270,
+    "one_sided": 0,
+    "opp": 427,
+    "opp_two_pairs": 37,
+    "storm_only": 105,
+    "storm_planned": 107,
+    "turns": 985
+   },
+   "files": [
+    "F_roles__greedy__0_200.turns.jsonl"
+   ],
+   "non_boss": {
+    "both": 2,
+    "focus_only": 222,
+    "focus_planned": 224,
+    "neither": 189,
+    "one_sided": 0,
+    "opp": 639,
+    "opp_two_pairs": 52,
+    "storm_only": 226,
+    "storm_planned": 228,
+    "turns": 1546
+   },
+   "policy": "greedy",
+   "variant": "F_roles"
+  },
+  {
+   "all": {
+    "both": 1,
+    "focus_only": 116,
+    "focus_planned": 117,
+    "neither": 711,
+    "one_sided": 0,
+    "opp": 959,
+    "opp_two_pairs": 77,
+    "storm_only": 131,
+    "storm_planned": 132,
+    "turns": 2300
+   },
+   "boss": {
+    "both": 0,
+    "focus_only": 16,
+    "focus_planned": 16,
+    "neither": 112,
+    "one_sided": 0,
+    "opp": 155,
+    "opp_two_pairs": 12,
+    "storm_only": 27,
+    "storm_planned": 27,
+    "turns": 389
+   },
+   "files": [
+    "F_roles__simple__0_200.turns.jsonl"
+   ],
+   "non_boss": {
+    "both": 1,
+    "focus_only": 100,
+    "focus_planned": 101,
+    "neither": 599,
+    "one_sided": 0,
+    "opp": 804,
+    "opp_two_pairs": 65,
+    "storm_only": 104,
+    "storm_planned": 105,
+    "turns": 1911
+   },
+   "policy": "simple",
+   "variant": "F_roles"
+  },
+  {
+   "all": {
+    "both": 2,
+    "focus_only": 281,
+    "focus_planned": 283,
+    "neither": 780,
+    "one_sided": 0,
+    "opp": 1577,
+    "opp_two_pairs": 127,
+    "storm_only": 514,
+    "storm_planned": 516,
+    "turns": 3730
+   },
+   "boss": {
+    "both": 1,
+    "focus_only": 51,
+    "focus_planned": 52,
+    "neither": 592,
+    "one_sided": 0,
+    "opp": 846,
+    "opp_two_pairs": 64,
+    "storm_only": 202,
+    "storm_planned": 203,
+    "turns": 1965
+   },
+   "files": [
+    "F_roles__survival__0_200.turns.jsonl"
+   ],
+   "non_boss": {
+    "both": 1,
+    "focus_only": 230,
+    "focus_planned": 231,
+    "neither": 188,
+    "one_sided": 0,
+    "opp": 731,
+    "opp_two_pairs": 63,
+    "storm_only": 312,
+    "storm_planned": 313,
+    "turns": 1765
+   },
+   "policy": "survival",
+   "variant": "F_roles"
+  }
+ ],
+ "input_dir": "captures/sim_p0_05/raw",
+ "storm": "fire_wind",
+ "task": "P0-05",
+ "unit": "submitted turn (single-turn tally, not a full-run result)"
+}

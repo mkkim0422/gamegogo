@@ -1,0 +1,5 @@
+command: "C:/tools/godot/Godot_v4.7.2-stable_win64_console.exe" --headless --path . --script res://tests/sim_opp_p0_05.gd -- --in=captures/sim_p0_05/raw --out=captures/sim_p0_05/opportunity.json
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+groups=9 bad_lines=0 checks_ok=true
+exit_code: 0

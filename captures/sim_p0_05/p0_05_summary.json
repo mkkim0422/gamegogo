@@ -1,0 +1,995 @@
+{
+ "task": "P0-05",
+ "note": "자동 정책(simple/greedy/survival)의 선택을 센 값이다. 사람의 선택·재미의 근거가 아니다.",
+ "raw_dir": "captures/sim_p0_05/raw",
+ "seeds": [
+  0,
+  199
+ ],
+ "variants": [
+  "A",
+  "F_roles",
+  "F_roles_6_4"
+ ],
+ "policies": [
+  "simple",
+  "greedy",
+  "survival"
+ ],
+ "groups": {
+  "A|simple": {
+   "rows_in_files": 200,
+   "runs": 200,
+   "expected_runs": 200,
+   "duplicate_seeds": [],
+   "missing_seeds": [],
+   "unexpected_seeds": [],
+   "outcomes": {
+    "defeat": 197,
+    "victory": 3
+   },
+   "complete": 200,
+   "timeouts": 0,
+   "timeout_seeds": [],
+   "unfinished_seeds": [],
+   "wins": 3,
+   "win_rate": 0.015,
+   "fusion_total": 752,
+   "fusion_recipes": {
+    "dark_fire": 108,
+    "earth_light": 139,
+    "fire_fire": 118,
+    "fire_wind": 130,
+    "water_earth": 140,
+    "wind_fire": 117
+   },
+   "storm_count": 130,
+   "storm_share": 0.172872,
+   "focus_count": 117,
+   "focus_share": 0.155585,
+   "turns_sum": 2273,
+   "turns_mean": 11.365,
+   "files": [
+    "A__simple__0_200.jsonl"
+   ]
+  },
+  "A|greedy": {
+   "rows_in_files": 200,
+   "runs": 200,
+   "expected_runs": 200,
+   "duplicate_seeds": [],
+   "missing_seeds": [],
+   "unexpected_seeds": [],
+   "outcomes": {
+    "victory": 180,
+    "defeat": 20
+   },
+   "complete": 200,
+   "timeouts": 0,
+   "timeout_seeds": [],
+   "unfinished_seeds": [],
+   "wins": 180,
+   "win_rate": 0.9,
+   "fusion_total": 1908,
+   "fusion_recipes": {
+    "dark_fire": 441,
+    "earth_light": 289,
+    "fire_fire": 508,
+    "water_earth": 180,
+    "wind_fire": 490
+   },
+   "storm_count": 0,
+   "storm_share": 0.0,
+   "focus_count": 490,
+   "focus_share": 0.256813,
+   "turns_sum": 2530,
+   "turns_mean": 12.65,
+   "files": [
+    "A__greedy__0_200.jsonl"
+   ]
+  },
+  "A|survival": {
+   "rows_in_files": 200,
+   "runs": 200,
+   "expected_runs": 200,
+   "duplicate_seeds": [],
+   "missing_seeds": [],
+   "unexpected_seeds": [],
+   "outcomes": {
+    "defeat": 56,
+    "victory": 144
+   },
+   "complete": 200,
+   "timeouts": 0,
+   "timeout_seeds": [],
+   "unfinished_seeds": [],
+   "wins": 144,
+   "win_rate": 0.72,
+   "fusion_total": 2287,
+   "fusion_recipes": {
+    "dark_fire": 284,
+    "earth_light": 824,
+    "fire_fire": 589,
+    "water_earth": 161,
+    "wind_fire": 429
+   },
+   "storm_count": 0,
+   "storm_share": 0.0,
+   "focus_count": 429,
+   "focus_share": 0.187582,
+   "turns_sum": 3844,
+   "turns_mean": 19.22,
+   "files": [
+    "A__survival__0_200.jsonl"
+   ]
+  },
+  "F_roles|simple": {
+   "rows_in_files": 200,
+   "runs": 200,
+   "expected_runs": 200,
+   "duplicate_seeds": [],
+   "missing_seeds": [],
+   "unexpected_seeds": [],
+   "outcomes": {
+    "defeat": 197,
+    "victory": 3
+   },
+   "complete": 200,
+   "timeouts": 0,
+   "timeout_seeds": [],
+   "unfinished_seeds": [],
+   "wins": 3,
+   "win_rate": 0.015,
+   "fusion_total": 764,
+   "fusion_recipes": {
+    "dark_fire": 109,
+    "earth_light": 140,
+    "fire_fire": 119,
+    "fire_wind": 134,
+    "water_earth": 142,
+    "wind_fire": 120
+   },
+   "storm_count": 134,
+   "storm_share": 0.175393,
+   "focus_count": 120,
+   "focus_share": 0.157068,
+   "turns_sum": 2300,
+   "turns_mean": 11.5,
+   "files": [
+    "F_roles__simple__0_200.jsonl"
+   ]
+  },
+  "F_roles|greedy": {
+   "rows_in_files": 200,
+   "runs": 200,
+   "expected_runs": 200,
+   "duplicate_seeds": [],
+   "missing_seeds": [],
+   "unexpected_seeds": [],
+   "outcomes": {
+    "victory": 185,
+    "defeat": 15
+   },
+   "complete": 200,
+   "timeouts": 0,
+   "timeout_seeds": [],
+   "unfinished_seeds": [],
+   "wins": 185,
+   "win_rate": 0.925,
+   "fusion_total": 1980,
+   "fusion_recipes": {
+    "dark_fire": 416,
+    "earth_light": 284,
+    "fire_fire": 475,
+    "fire_wind": 350,
+    "water_earth": 179,
+    "wind_fire": 276
+   },
+   "storm_count": 350,
+   "storm_share": 0.176768,
+   "focus_count": 276,
+   "focus_share": 0.139394,
+   "turns_sum": 2531,
+   "turns_mean": 12.655,
+   "files": [
+    "F_roles__greedy__0_200.jsonl"
+   ]
+  },
+  "F_roles|survival": {
+   "rows_in_files": 200,
+   "runs": 200,
+   "expected_runs": 200,
+   "duplicate_seeds": [],
+   "missing_seeds": [],
+   "unexpected_seeds": [],
+   "outcomes": {
+    "defeat": 54,
+    "victory": 146
+   },
+   "complete": 200,
+   "timeouts": 0,
+   "timeout_seeds": [],
+   "unfinished_seeds": [],
+   "wins": 146,
+   "win_rate": 0.73,
+   "fusion_total": 2485,
+   "fusion_recipes": {
+    "dark_fire": 263,
+    "earth_light": 782,
+    "fire_fire": 465,
+    "fire_wind": 533,
+    "water_earth": 156,
+    "wind_fire": 286
+   },
+   "storm_count": 533,
+   "storm_share": 0.214487,
+   "focus_count": 286,
+   "focus_share": 0.115091,
+   "turns_sum": 3730,
+   "turns_mean": 18.65,
+   "files": [
+    "F_roles__survival__0_200.jsonl"
+   ]
+  },
+  "F_roles_6_4|simple": {
+   "rows_in_files": 200,
+   "runs": 200,
+   "expected_runs": 200,
+   "duplicate_seeds": [],
+   "missing_seeds": [],
+   "unexpected_seeds": [],
+   "outcomes": {
+    "defeat": 197,
+    "victory": 3
+   },
+   "complete": 200,
+   "timeouts": 0,
+   "timeout_seeds": [],
+   "unfinished_seeds": [],
+   "wins": 3,
+   "win_rate": 0.015,
+   "fusion_total": 758,
+   "fusion_recipes": {
+    "dark_fire": 109,
+    "earth_light": 139,
+    "fire_fire": 117,
+    "fire_wind": 132,
+    "water_earth": 141,
+    "wind_fire": 120
+   },
+   "storm_count": 132,
+   "storm_share": 0.174142,
+   "focus_count": 120,
+   "focus_share": 0.158311,
+   "turns_sum": 2293,
+   "turns_mean": 11.465,
+   "files": [
+    "F_roles_6_4__simple__0_200.jsonl"
+   ]
+  },
+  "F_roles_6_4|greedy": {
+   "rows_in_files": 200,
+   "runs": 200,
+   "expected_runs": 200,
+   "duplicate_seeds": [],
+   "missing_seeds": [],
+   "unexpected_seeds": [],
+   "outcomes": {
+    "victory": 182,
+    "defeat": 18
+   },
+   "complete": 200,
+   "timeouts": 0,
+   "timeout_seeds": [],
+   "unfinished_seeds": [],
+   "wins": 182,
+   "win_rate": 0.91,
+   "fusion_total": 1935,
+   "fusion_recipes": {
+    "dark_fire": 439,
+    "earth_light": 286,
+    "fire_fire": 497,
+    "fire_wind": 170,
+    "water_earth": 181,
+    "wind_fire": 362
+   },
+   "storm_count": 170,
+   "storm_share": 0.087855,
+   "focus_count": 362,
+   "focus_share": 0.18708,
+   "turns_sum": 2532,
+   "turns_mean": 12.66,
+   "files": [
+    "F_roles_6_4__greedy__0_200.jsonl"
+   ]
+  },
+  "F_roles_6_4|survival": {
+   "rows_in_files": 200,
+   "runs": 200,
+   "expected_runs": 200,
+   "duplicate_seeds": [],
+   "missing_seeds": [],
+   "unexpected_seeds": [],
+   "outcomes": {
+    "defeat": 56,
+    "victory": 144
+   },
+   "complete": 200,
+   "timeouts": 0,
+   "timeout_seeds": [],
+   "unfinished_seeds": [],
+   "wins": 144,
+   "win_rate": 0.72,
+   "fusion_total": 2409,
+   "fusion_recipes": {
+    "dark_fire": 270,
+    "earth_light": 812,
+    "fire_fire": 496,
+    "fire_wind": 366,
+    "water_earth": 156,
+    "wind_fire": 309
+   },
+   "storm_count": 366,
+   "storm_share": 0.15193,
+   "focus_count": 309,
+   "focus_share": 0.128269,
+   "turns_sum": 3816,
+   "turns_mean": 19.08,
+   "files": [
+    "F_roles_6_4__survival__0_200.jsonl"
+   ]
+  }
+ },
+ "pairs": {
+  "simple|A|F_roles": {
+   "pairs": 200,
+   "loss_to_win": 0,
+   "loss_to_win_seeds": [],
+   "win_to_loss": 0,
+   "win_to_loss_seeds": [],
+   "net": 0,
+   "turns_changed": 22,
+   "result_changed": 24,
+   "turns_diff_sum": 27,
+   "turns_diff_mean": 0.135,
+   "both_win": 3,
+   "both_win_turns_mean_from": 17.333333,
+   "both_win_turns_mean_to": 17.333333
+  },
+  "simple|A|F_roles_6_4": {
+   "pairs": 200,
+   "loss_to_win": 0,
+   "loss_to_win_seeds": [],
+   "win_to_loss": 0,
+   "win_to_loss_seeds": [],
+   "net": 0,
+   "turns_changed": 21,
+   "result_changed": 23,
+   "turns_diff_sum": 20,
+   "turns_diff_mean": 0.1,
+   "both_win": 3,
+   "both_win_turns_mean_from": 17.333333,
+   "both_win_turns_mean_to": 17.333333
+  },
+  "simple|F_roles|F_roles_6_4": {
+   "pairs": 200,
+   "loss_to_win": 0,
+   "loss_to_win_seeds": [],
+   "win_to_loss": 0,
+   "win_to_loss_seeds": [],
+   "net": 0,
+   "turns_changed": 5,
+   "result_changed": 6,
+   "turns_diff_sum": -7,
+   "turns_diff_mean": -0.035,
+   "both_win": 3,
+   "both_win_turns_mean_from": 17.333333,
+   "both_win_turns_mean_to": 17.333333
+  },
+  "greedy|A|F_roles": {
+   "pairs": 200,
+   "loss_to_win": 5,
+   "loss_to_win_seeds": [
+    19,
+    36,
+    67,
+    74,
+    183
+   ],
+   "win_to_loss": 0,
+   "win_to_loss_seeds": [],
+   "net": 5,
+   "turns_changed": 32,
+   "result_changed": 137,
+   "turns_diff_sum": 1,
+   "turns_diff_mean": 0.005,
+   "both_win": 180,
+   "both_win_turns_mean_from": 12.633333,
+   "both_win_turns_mean_to": 12.655556
+  },
+  "greedy|A|F_roles_6_4": {
+   "pairs": 200,
+   "loss_to_win": 3,
+   "loss_to_win_seeds": [
+    19,
+    36,
+    183
+   ],
+   "win_to_loss": 1,
+   "win_to_loss_seeds": [
+    27
+   ],
+   "net": 2,
+   "turns_changed": 16,
+   "result_changed": 92,
+   "turns_diff_sum": 2,
+   "turns_diff_mean": 0.01,
+   "both_win": 179,
+   "both_win_turns_mean_from": 12.625698,
+   "both_win_turns_mean_to": 12.631285
+  },
+  "greedy|F_roles|F_roles_6_4": {
+   "pairs": 200,
+   "loss_to_win": 0,
+   "loss_to_win_seeds": [],
+   "win_to_loss": 3,
+   "win_to_loss_seeds": [
+    27,
+    67,
+    74
+   ],
+   "net": -3,
+   "turns_changed": 28,
+   "result_changed": 133,
+   "turns_diff_sum": 1,
+   "turns_diff_mean": 0.005,
+   "both_win": 182,
+   "both_win_turns_mean_from": 12.664835,
+   "both_win_turns_mean_to": 12.664835
+  },
+  "survival|A|F_roles": {
+   "pairs": 200,
+   "loss_to_win": 5,
+   "loss_to_win_seeds": [
+    7,
+    25,
+    137,
+    156,
+    180
+   ],
+   "win_to_loss": 3,
+   "win_to_loss_seeds": [
+    6,
+    131,
+    145
+   ],
+   "net": 2,
+   "turns_changed": 106,
+   "result_changed": 145,
+   "turns_diff_sum": -114,
+   "turns_diff_mean": -0.57,
+   "both_win": 141,
+   "both_win_turns_mean_from": 17.737589,
+   "both_win_turns_mean_to": 17.134752
+  },
+  "survival|A|F_roles_6_4": {
+   "pairs": 200,
+   "loss_to_win": 2,
+   "loss_to_win_seeds": [
+    7,
+    156
+   ],
+   "win_to_loss": 2,
+   "win_to_loss_seeds": [
+    131,
+    147
+   ],
+   "net": 0,
+   "turns_changed": 78,
+   "result_changed": 108,
+   "turns_diff_sum": -28,
+   "turns_diff_mean": -0.14,
+   "both_win": 142,
+   "both_win_turns_mean_from": 17.697183,
+   "both_win_turns_mean_to": 17.570423
+  },
+  "survival|F_roles|F_roles_6_4": {
+   "pairs": 200,
+   "loss_to_win": 2,
+   "loss_to_win_seeds": [
+    6,
+    145
+   ],
+   "win_to_loss": 4,
+   "win_to_loss_seeds": [
+    25,
+    137,
+    147,
+    180
+   ],
+   "net": -2,
+   "turns_changed": 63,
+   "result_changed": 102,
+   "turns_diff_sum": 86,
+   "turns_diff_mean": 0.43,
+   "both_win": 142,
+   "both_win_turns_mean_from": 17.133803,
+   "both_win_turns_mean_to": 17.626761
+  }
+ },
+ "opportunity": {
+  "A|greedy": {
+   "non_boss": {
+    "both": 0,
+    "focus_only": 360,
+    "focus_planned": 360,
+    "neither": 275,
+    "one_sided": 0,
+    "opp": 635,
+    "opp_two_pairs": 53,
+    "storm_only": 0,
+    "storm_planned": 0,
+    "turns": 1533
+   },
+   "boss": {
+    "both": 0,
+    "focus_only": 125,
+    "focus_planned": 125,
+    "neither": 304,
+    "one_sided": 0,
+    "opp": 429,
+    "opp_two_pairs": 40,
+    "storm_only": 0,
+    "storm_planned": 0,
+    "turns": 997
+   },
+   "all": {
+    "both": 0,
+    "focus_only": 485,
+    "focus_planned": 485,
+    "neither": 579,
+    "one_sided": 0,
+    "opp": 1064,
+    "opp_two_pairs": 93,
+    "storm_only": 0,
+    "storm_planned": 0,
+    "turns": 2530
+   }
+  },
+  "A|simple": {
+   "non_boss": {
+    "both": 1,
+    "focus_only": 100,
+    "focus_planned": 101,
+    "neither": 597,
+    "one_sided": 0,
+    "opp": 800,
+    "opp_two_pairs": 65,
+    "storm_only": 102,
+    "storm_planned": 103,
+    "turns": 1900
+   },
+   "boss": {
+    "both": 0,
+    "focus_only": 13,
+    "focus_planned": 13,
+    "neither": 111,
+    "one_sided": 0,
+    "opp": 149,
+    "opp_two_pairs": 12,
+    "storm_only": 25,
+    "storm_planned": 25,
+    "turns": 373
+   },
+   "all": {
+    "both": 1,
+    "focus_only": 113,
+    "focus_planned": 114,
+    "neither": 708,
+    "one_sided": 0,
+    "opp": 949,
+    "opp_two_pairs": 77,
+    "storm_only": 127,
+    "storm_planned": 128,
+    "turns": 2273
+   }
+  },
+  "A|survival": {
+   "non_boss": {
+    "both": 0,
+    "focus_only": 310,
+    "focus_planned": 310,
+    "neither": 446,
+    "one_sided": 0,
+    "opp": 756,
+    "opp_two_pairs": 64,
+    "storm_only": 0,
+    "storm_planned": 0,
+    "turns": 1831
+   },
+   "boss": {
+    "both": 0,
+    "focus_only": 115,
+    "focus_planned": 115,
+    "neither": 751,
+    "one_sided": 0,
+    "opp": 866,
+    "opp_two_pairs": 66,
+    "storm_only": 0,
+    "storm_planned": 0,
+    "turns": 2013
+   },
+   "all": {
+    "both": 0,
+    "focus_only": 425,
+    "focus_planned": 425,
+    "neither": 1197,
+    "one_sided": 0,
+    "opp": 1622,
+    "opp_two_pairs": 130,
+    "storm_only": 0,
+    "storm_planned": 0,
+    "turns": 3844
+   }
+  },
+  "F_roles_6_4|greedy": {
+   "non_boss": {
+    "both": 4,
+    "focus_only": 237,
+    "focus_planned": 241,
+    "neither": 246,
+    "one_sided": 0,
+    "opp": 636,
+    "opp_two_pairs": 53,
+    "storm_only": 149,
+    "storm_planned": 153,
+    "turns": 1538
+   },
+   "boss": {
+    "both": 1,
+    "focus_only": 120,
+    "focus_planned": 121,
+    "neither": 294,
+    "one_sided": 0,
+    "opp": 428,
+    "opp_two_pairs": 40,
+    "storm_only": 13,
+    "storm_planned": 14,
+    "turns": 994
+   },
+   "all": {
+    "both": 5,
+    "focus_only": 357,
+    "focus_planned": 362,
+    "neither": 540,
+    "one_sided": 0,
+    "opp": 1064,
+    "opp_two_pairs": 93,
+    "storm_only": 162,
+    "storm_planned": 167,
+    "turns": 2532
+   }
+  },
+  "F_roles_6_4|simple": {
+   "non_boss": {
+    "both": 1,
+    "focus_only": 100,
+    "focus_planned": 101,
+    "neither": 599,
+    "one_sided": 0,
+    "opp": 804,
+    "opp_two_pairs": 65,
+    "storm_only": 104,
+    "storm_planned": 105,
+    "turns": 1908
+   },
+   "boss": {
+    "both": 0,
+    "focus_only": 16,
+    "focus_planned": 16,
+    "neither": 112,
+    "one_sided": 0,
+    "opp": 153,
+    "opp_two_pairs": 11,
+    "storm_only": 25,
+    "storm_planned": 25,
+    "turns": 385
+   },
+   "all": {
+    "both": 1,
+    "focus_only": 116,
+    "focus_planned": 117,
+    "neither": 711,
+    "one_sided": 0,
+    "opp": 957,
+    "opp_two_pairs": 76,
+    "storm_only": 129,
+    "storm_planned": 130,
+    "turns": 2293
+   }
+  },
+  "F_roles_6_4|survival": {
+   "non_boss": {
+    "both": 1,
+    "focus_only": 241,
+    "focus_planned": 242,
+    "neither": 270,
+    "one_sided": 0,
+    "opp": 742,
+    "opp_two_pairs": 64,
+    "storm_only": 230,
+    "storm_planned": 231,
+    "turns": 1797
+   },
+   "boss": {
+    "both": 1,
+    "focus_only": 61,
+    "focus_planned": 62,
+    "neither": 674,
+    "one_sided": 0,
+    "opp": 867,
+    "opp_two_pairs": 65,
+    "storm_only": 131,
+    "storm_planned": 132,
+    "turns": 2019
+   },
+   "all": {
+    "both": 2,
+    "focus_only": 302,
+    "focus_planned": 304,
+    "neither": 944,
+    "one_sided": 0,
+    "opp": 1609,
+    "opp_two_pairs": 129,
+    "storm_only": 361,
+    "storm_planned": 363,
+    "turns": 3816
+   }
+  },
+  "F_roles|greedy": {
+   "non_boss": {
+    "both": 2,
+    "focus_only": 222,
+    "focus_planned": 224,
+    "neither": 189,
+    "one_sided": 0,
+    "opp": 639,
+    "opp_two_pairs": 52,
+    "storm_only": 226,
+    "storm_planned": 228,
+    "turns": 1546
+   },
+   "boss": {
+    "both": 2,
+    "focus_only": 50,
+    "focus_planned": 52,
+    "neither": 270,
+    "one_sided": 0,
+    "opp": 427,
+    "opp_two_pairs": 37,
+    "storm_only": 105,
+    "storm_planned": 107,
+    "turns": 985
+   },
+   "all": {
+    "both": 4,
+    "focus_only": 272,
+    "focus_planned": 276,
+    "neither": 459,
+    "one_sided": 0,
+    "opp": 1066,
+    "opp_two_pairs": 89,
+    "storm_only": 331,
+    "storm_planned": 335,
+    "turns": 2531
+   }
+  },
+  "F_roles|simple": {
+   "non_boss": {
+    "both": 1,
+    "focus_only": 100,
+    "focus_planned": 101,
+    "neither": 599,
+    "one_sided": 0,
+    "opp": 804,
+    "opp_two_pairs": 65,
+    "storm_only": 104,
+    "storm_planned": 105,
+    "turns": 1911
+   },
+   "boss": {
+    "both": 0,
+    "focus_only": 16,
+    "focus_planned": 16,
+    "neither": 112,
+    "one_sided": 0,
+    "opp": 155,
+    "opp_two_pairs": 12,
+    "storm_only": 27,
+    "storm_planned": 27,
+    "turns": 389
+   },
+   "all": {
+    "both": 1,
+    "focus_only": 116,
+    "focus_planned": 117,
+    "neither": 711,
+    "one_sided": 0,
+    "opp": 959,
+    "opp_two_pairs": 77,
+    "storm_only": 131,
+    "storm_planned": 132,
+    "turns": 2300
+   }
+  },
+  "F_roles|survival": {
+   "non_boss": {
+    "both": 1,
+    "focus_only": 230,
+    "focus_planned": 231,
+    "neither": 188,
+    "one_sided": 0,
+    "opp": 731,
+    "opp_two_pairs": 63,
+    "storm_only": 312,
+    "storm_planned": 313,
+    "turns": 1765
+   },
+   "boss": {
+    "both": 1,
+    "focus_only": 51,
+    "focus_planned": 52,
+    "neither": 592,
+    "one_sided": 0,
+    "opp": 846,
+    "opp_two_pairs": 64,
+    "storm_only": 202,
+    "storm_planned": 203,
+    "turns": 1965
+   },
+   "all": {
+    "both": 2,
+    "focus_only": 281,
+    "focus_planned": 283,
+    "neither": 780,
+    "one_sided": 0,
+    "opp": 1577,
+    "opp_two_pairs": 127,
+    "storm_only": 514,
+    "storm_planned": 516,
+    "turns": 3730
+   }
+  }
+ },
+ "effective_fusions": {
+  "A": {
+   "fire_wind": {
+    "value": 46,
+    "attack_reduce": null,
+    "attack_reduce_boss": null
+   },
+   "same_in_all_policies": true,
+   "from_meta": [
+    [
+     46,
+     null,
+     null
+    ],
+    [
+     46,
+     null,
+     null
+    ],
+    [
+     46,
+     null,
+     null
+    ]
+   ]
+  },
+  "F_roles": {
+   "fire_wind": {
+    "value": 44,
+    "attack_reduce": 8,
+    "attack_reduce_boss": 6
+   },
+   "same_in_all_policies": true,
+   "from_meta": [
+    [
+     44,
+     8,
+     6
+    ],
+    [
+     44,
+     8,
+     6
+    ],
+    [
+     44,
+     8,
+     6
+    ]
+   ]
+  },
+  "F_roles_6_4": {
+   "fire_wind": {
+    "value": 44,
+    "attack_reduce": 6,
+    "attack_reduce_boss": 4
+   },
+   "same_in_all_policies": true,
+   "from_meta": [
+    [
+     44,
+     6,
+     4
+    ],
+    [
+     44,
+     6,
+     4
+    ],
+    [
+     44,
+     6,
+     4
+    ]
+   ]
+  }
+ },
+ "storm": "fire_wind",
+ "focus": "wind_fire",
+ "total_rows": 1800,
+ "unexpected_groups": [],
+ "failed_or_unfinished": [],
+ "metrics_json_diffs": [],
+ "baseline": {
+  "A_outcome_turns": {
+   "ok": true,
+   "matched": 180,
+   "expected_keys": 180,
+   "reason": "키 180개 전부 outcome·turns 일치"
+  },
+  "A_all_common_fields": {
+   "ok": true,
+   "matched": 180,
+   "expected_keys": 180,
+   "compared_fields": 28,
+   "reason": "키 180개 전부 공통 필드 28개 일치"
+  },
+  "other_variants": {
+   "F_roles": {
+    "ok": true,
+    "matched": 180,
+    "expected_keys": 180,
+    "reason": "키 180개 전부 공통 필드 28개 일치"
+   },
+   "F_roles_6_4": {
+    "ok": null,
+    "matched": null,
+    "expected_keys": 180,
+    "reason": "기준 폴더에 F_roles_6_4__*.jsonl 원기록 없음: captures/sim_v13"
+   }
+  }
+ },
+ "report_missing_table_lines": [],
+ "checks": {
+  "recipe_ids_found_in_loaded_recipes": true,
+  "nine_groups_only": true,
+  "total_rows_eq_expected": true,
+  "each_seed_exactly_once": true,
+  "no_timeouts_all_complete": true,
+  "raw_recount_matches_metrics_json": true,
+  "aggregator_checks_ok": true,
+  "opportunity_denominator_eq_sum_of_four": true,
+  "experiments_default_fusion_roles_false": true,
+  "experiments_all_defaults_off": true,
+  "experiments_8_6_definition_kept": true,
+  "effective_recipes_44_with_8_6_and_6_4": true,
+  "baseline_A_seeds_0_59_match": true,
+  "baseline_no_variant_failed": true,
+  "report_tables_match_raw_recount": true
+ },
+ "checks_ok": true
+}

@@ -1,0 +1,124 @@
+{
+ "base_fusion_ids": [
+  "fire_wind",
+  "wind_fire",
+  "water_earth",
+  "dark_fire",
+  "fire_fire",
+  "earth_light"
+ ],
+ "card_ids": [
+  "fireball",
+  "flare",
+  "wave",
+  "erosion",
+  "gust",
+  "blade",
+  "wall",
+  "rock",
+  "heal",
+  "purify",
+  "mark",
+  "bolt"
+ ],
+ "def_overrides": {},
+ "effective_fusions": {
+  "dark_fire": {
+   "attack_reduce": null,
+   "attack_reduce_boss": null,
+   "ko": "흑염",
+   "value": 48
+  },
+  "earth_light": {
+   "attack_reduce": null,
+   "attack_reduce_boss": null,
+   "ko": "성역",
+   "value": 36
+  },
+  "fire_fire": {
+   "attack_reduce": null,
+   "attack_reduce_boss": null,
+   "ko": "대폭발",
+   "value": 54
+  },
+  "fire_wind": {
+   "attack_reduce": 8,
+   "attack_reduce_boss": 6,
+   "ko": "화염 폭풍",
+   "value": 44
+  },
+  "water_earth": {
+   "attack_reduce": null,
+   "attack_reduce_boss": null,
+   "ko": "침식 붕괴",
+   "value": 32
+  },
+  "wind_fire": {
+   "attack_reduce": null,
+   "attack_reduce_boss": null,
+   "ko": "집중 화염",
+   "value": 50
+  }
+ },
+ "enemy_ids_sorted": [
+  "abyss_wraith",
+  "flame_beast",
+  "lava_golem",
+  "undead_knight"
+ ],
+ "experiments": {
+  "card_roles": false,
+  "fusion_roles": true,
+  "golem_break": false,
+  "growth_relics": false,
+  "growth_relics_add": false,
+  "growth_rewards": false,
+  "recipe": "",
+  "resonance": false
+ },
+ "from": 0,
+ "growth_relic_ids": [
+  "phoenix_heart",
+  "ember_shard",
+  "frozen_heart",
+  "jade_whistle",
+  "sun_medallion",
+  "moon_pendant"
+ ],
+ "policy": "survival",
+ "relic_ids": [
+  "aether_crystal",
+  "armillary",
+  "fate_ring",
+  "healing_potion",
+  "hourglass",
+  "lantern",
+  "lucky_clover",
+  "phoenix_heart",
+  "shadow_cloak",
+  "spellbook",
+  "storm_crown",
+  "storm_feather",
+  "abyss_mirror",
+  "thorn_wreath",
+  "life_chalice",
+  "ember_shard",
+  "frozen_heart",
+  "shadow_shard",
+  "fate_compass",
+  "coral_pendant",
+  "stone_seal",
+  "jade_whistle",
+  "sun_medallion",
+  "moon_pendant",
+  "ritual_dagger",
+  "linked_rings",
+  "ivory_dice",
+  "guardian_crest",
+  "sealed_scroll",
+  "golden_scales"
+ ],
+ "strategy_search": true,
+ "to": 200,
+ "variant": "F_roles"
+}

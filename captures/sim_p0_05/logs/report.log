@@ -1,0 +1,18 @@
+command: python automation/tools/report_p0_05.py --raw captures/sim_p0_05/raw --opp captures/sim_p0_05/opportunity.json --metrics captures/sim_p0_05/metrics.json --baseline-check captures/sim_p0_05/baseline_check.json --out captures/sim_p0_05 --check-report docs/DEV_REPORT.md
+total_rows=1800 checks_ok=True
+  recipe_ids_found_in_loaded_recipes: True
+  nine_groups_only: True
+  total_rows_eq_expected: True
+  each_seed_exactly_once: True
+  no_timeouts_all_complete: True
+  raw_recount_matches_metrics_json: True
+  aggregator_checks_ok: True
+  opportunity_denominator_eq_sum_of_four: True
+  experiments_default_fusion_roles_false: True
+  experiments_all_defaults_off: True
+  experiments_8_6_definition_kept: True
+  effective_recipes_44_with_8_6_and_6_4: True
+  baseline_A_seeds_0_59_match: True
+  baseline_no_variant_failed: True
+  report_tables_match_raw_recount: True
+exit_code: 0

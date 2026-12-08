@@ -1,0 +1,5 @@
+command: "C:/tools/godot/Godot_v4.7.2-stable_win64_console.exe" --headless --path . --script res://tests/test_p0_05.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+RESULT: 55 passed, 0 failed
+exit_code: 0
